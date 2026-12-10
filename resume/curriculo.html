@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Currículo - Guilherme Estevam de Lima</title>
+<!--
+  Fonte do currículo em PDF (public/curriculo-guilherme-estevam.pdf).
+  Para regerar, rode: python scripts/build-resume.py
+  Mantenha o conteúdo alinhado com assets/js/data/*.js (experiência, formação e projetos).
+-->
+<style>
+ @page { size: A4; margin: 9mm 14mm 8mm; }
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9pt;
+  line-height: 1.37;
+  color: #2b2f36;
+ }
+ a { color: #2563eb; text-decoration: none; }
+ strong { color: #111827; }
+
+ header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 7pt;
+  border-bottom: 1.5pt solid #e5e7eb;
+  margin-bottom: 9pt;
+ }
+ h1 { font-size: 22pt; line-height: 1.1; color: #111827; letter-spacing: -0.3pt; }
+ .role { font-size: 11.5pt; font-weight: 700; color: #2563eb; margin-top: 4pt; }
+ .contact { text-align: right; font-size: 8.6pt; line-height: 1.55; color: #4b5563; }
+
+ h2 {
+  font-size: 10.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.4pt;
+  color: #111827;
+  border-left: 3pt solid #2563eb;
+  padding-left: 7pt;
+  margin: 8.5pt 0 4.5pt;
+ }
+ p { text-align: justify; }
+
+ .item { margin-bottom: 5pt; break-inside: avoid; }
+ .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+ .item-title { font-weight: 700; font-size: 10pt; color: #111827; }
+ .item-date { font-size: 8.6pt; color: #6b7280; white-space: nowrap; }
+ .item-sub { font-style: italic; font-weight: 400; font-size: 8.8pt; color: #4b5563; }
+ .item-stack { font-size: 8.4pt; color: #6b7280; font-weight: 400; }
+ ul { list-style: disc outside; padding-left: 11pt; }
+ li { text-align: justify; }
+ li::marker { color: #6b7280; }
+
+
+ .others li { margin-bottom: 1pt; }
+ .edu div { margin-bottom: 2pt; }
+ .muted { color: #6b7280; }
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <h1>Guilherme Estevam de Lima</h1>
+  <div class="role">Desenvolvedor Full Stack | Laravel · Vue.js · Python</div>
+ </div>
+ <div class="contact">
+  (11) 91343-8979 • Guarulhos, SP • Remoto<br />
+  <a href="mailto:contato.estevamdelima@gmail.com">contato.estevamdelima@gmail.com</a><br />
+  <a href="https://guiestevam.com.br/">guiestevam.com.br</a> •
+  <a href="https://github.com/GuiEstevam">GitHub</a> •
+  <a href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/">LinkedIn</a>
+ </div>
+</header>
+
+<h2>Resumo profissional</h2>
+<p>
+ Desenvolvo sistemas web que empresas usam para vender e operar no dia a dia. São <strong>9 projetos em produção</strong>,
+ entre <span style="white-space:nowrap">e-commerces</span>, um SaaS e sistemas internos, que conduzo do levantamento de requisitos ao deploy e sigo mantendo
+ depois da entrega. Trabalho principalmente com <strong>Laravel</strong>, <strong>Vue.js</strong> e <strong>Python</strong>.
+ Venho do suporte de TI, onde aprendi a tratar backup, monitoramento e estabilidade como parte do projeto, e não como etapa final.
+</p>
+
+<h2>Projetos em produção</h2>
+
+<div class="item">
+ <div class="item-head"><span class="item-title">Nerdola Miner <span class="item-stack">· PHP · Laravel · MySQL · Blade</span></span><a class="item-date" href="https://nerdolaminer.com.br/">nerdolaminer.com.br</a></div>
+ <ul>
+  <li>Loja virtual de equipamentos para mineração de Bitcoin (ASICs) que desenvolvi do zero e que já faturou <strong>mais de R$ 300 mil</strong>.</li>
+  <li>Pagamento via <strong>InfinitePay</strong>, frete pela <strong>SuperFrete</strong>, rastreio dos <strong>Correios</strong> e calculadoras de rentabilidade em tempo real.</li>
+ </ul>
+</div>
+
+<div class="item">
+ <div class="item-head"><span class="item-title">PontoCorte <span class="item-stack">· PHP · Laravel · Livewire · TailwindCSS · MySQL</span></span><a class="item-date" href="https://app.pontocorte.com.br/">app.pontocorte.com.br</a></div>
+ <ul>
+  <li>SaaS que organiza a rotina de barbearias de alto movimento: agenda em tempo real, fluxo de caixa e lembretes automáticos pelo WhatsApp, que reduzem as faltas.</li>
+ </ul>
+</div>
+
+<div class="item">
+ <div class="item-head"><span class="item-title">Frota Segura <span class="item-stack">· Python · Flask · PostgreSQL</span></span><span class="item-date">sistema interno, requer login</span></div>
+ <ul>
+  <li>Gestão de frota em que cada veículo tem ficha própria com QR Code, checklist e histórico de sinistros. Lê CRLV e CNH direto do PDF e funciona em português, inglês e chinês.</li>
+ </ul>
+</div>
+
+<div class="item">
+ <div class="item-title" style="margin-bottom:1.5pt">Outros projetos</div>
+ <ul class="others">
+  <li><strong>Pequeno Universo</strong> (<a href="https://pequenouniversokids.com.br/">pequenouniversokids.com.br</a>): loja de moda infantil com pagamento via PIX e painel para acompanhar os pedidos. <span class="muted">Laravel · Vue.js · Filament</span></li>
+  <li><strong>Conector WhatsApp API</strong>: envia notificações pela API oficial da Meta, confirma a entrega por webhook e impede envios duplicados. <span class="muted">Python · FastAPI · Docker</span></li>
+  <li><strong>SkyFashion</strong> (<a href="https://skyfashion.pt/">skyfashion.pt</a>): loja de moda em Portugal, com pagamento via MB WAY e painel administrativo. <span class="muted">Laravel · Livewire · Jetstream</span></li>
+  <li><strong>Átrio</strong> (<a href="https://atrio.ntinformatica.inf.br/">atrio.ntinformatica.inf.br</a>): chat e telefonia internos na mesma ferramenta, com busca no histórico e trilha de auditoria. <span class="muted">TypeScript · React · PostgreSQL</span></li>
+ </ul>
+</div>
+
+<h2>Experiência profissional</h2>
+
+<div class="item">
+ <div class="item-head"><span class="item-title">Desenvolvedor Full Stack <span class="item-sub">· Autônomo</span></span><span class="item-date">jun 2024 – Atual</span></div>
+ <ul>
+  <li>Atendo empresas de ponta a ponta: entendo a necessidade, defino a arquitetura, desenvolvo, publico e mantenho o sistema.</li>
+  <li>Uso Laravel, Vue.js, Python (Flask e FastAPI) e React, com MySQL, PostgreSQL e Docker.</li>
+ </ul>
+</div>
+
+<div class="item">
+ <div class="item-head"><span class="item-title">Suporte de TI <span class="item-sub">· NT Serviços e Comércio de Informática</span></span><span class="item-date">ago 2023 – Atual</span></div>
+ <ul>
+  <li>Suporte N1 e N2: atendo usuários, resolvo incidentes e monitoro servidores e estações para evitar paradas.</li>
+  <li>Desenvolvi o site institucional e o Átrio, usado hoje na comunicação interna da equipe.</li>
+ </ul>
+</div>
+
+<div class="item">
+ <div class="item-head"><span class="item-title">Desenvolvedor Full Stack <span class="item-sub">· UNIMAIS, Faculdade Educamais</span></span><span class="item-date">jan 2022 – nov 2022</span></div>
+ <ul>
+  <li>Em equipe remota, desenvolvi funcionalidades e corrigi bugs de um produto em implantação, com Laravel, Vue.js e MySQL.</li>
+  <li>Levantava regras de negócio com as áreas envolvidas e organizava as entregas no Trello e no Asana, versionando em Git.</li>
+ </ul>
+</div>
+
+<div class="item">
+ <div class="item-head"><span class="item-title">Assistente de TI <span class="item-sub">· Campos Contabilidade e Consultoria</span></span><span class="item-date">abr 2020 – jan 2022</span></div>
+</div>
+
+<div class="item">
+ <div class="item-head"><span class="item-title">Agente Certificador <span class="item-sub">· Online Certificadora</span></span><span class="item-date">abr 2020 – jan 2022</span></div>
+</div>
+
+<h2>Formação e idiomas</h2>
+<div class="edu">
+ <div><strong>Bacharelado em Engenharia da Computação</strong> • Instituto Federal de São Paulo (IFSP) • <span class="muted">2026 – 2029 (em andamento)</span></div>
+ <div><strong>Pós-graduação em Gestão de Sistemas de Informação</strong> • IFSP • <span class="muted">2024 – 2025</span><br />
+  <span class="muted">Artigo publicado (SDC Guarulhos):</span>
+  <a href="https://sdc.guarulhos.sp.gov.br/index.php/SDC/article/view/1785">Impacto de fatores socioeconômicos no desempenho acadêmico: uma análise preditiva com dados do NAEP</a></div>
+ <div><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas</strong> • IFSP • <span class="muted">2019 – 2022</span></div>
+ <div><strong>Técnico em Administração</strong> • SENAC • <span class="muted">2017 – 2018</span></div>
+ <div style="margin-top:4pt"><strong>Idiomas:</strong> Português (nativo) • Inglês (intermediário, foco em leitura técnica)</div>
+</div>
+
+</body>
+</html>

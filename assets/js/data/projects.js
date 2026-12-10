@@ -1,12 +1,15 @@
 /**
- * Fonte única de metadados de projetos (GitHub + externos + destaques)
+ * Fonte única dos projetos exibidos no portfólio (sem chamada à API do GitHub)
  *
  * featuredOrder: ordem na lista de projetos (menor = primeiro)
  * caseStudy: posição entre os estudos de caso (1 = primeiro); sem o campo = lista compacta
  * summary / highlights / mobileImage: usados só nos estudos de caso
+ * stats: até 3 números públicos ({ value, label }); no caso em destaque entram no lugar dos highlights
  * tagline: linha curta usada na lista compacta
  * linkLabel / linkNote: texto do botão do estudo de caso (padrão: "Visitar site")
  *   e nota ao lado (padrão: o domínio do site)
+ * production: false = acadêmico, de estudo ou em implantação (fora da contagem "Em produção")
+ * status: selo curto na lista compacta (ex.: "Em implantação")
  * ready: false = ainda não exibir (ex.: sem screenshot)
  */
 
@@ -16,26 +19,22 @@ const PROJECT_CATALOG = [
   name: 'PontoCorte',
   category: 'SaaS',
   description:
-   'SaaS de gestão integrada para barbearias de alto fluxo. Unifica agendamentos em tempo real, fluxo de caixa e envio automático de lembretes via API do WhatsApp.',
-  outcome: 'Reduziu ausências (no-shows) e otimizou o atendimento diário do estabelecimento.',
+   'SaaS de gestão integrada para barbearias de alto fluxo. Unifica agendamentos em tempo real, fluxo de caixa e lembretes automáticos por WhatsApp.',
+  outcome: 'Em produção na primeira barbearia, com agenda e caixa no mesmo sistema.',
   image: 'images/pontocorte.webp',
   demoUrl: 'https://app.pontocorte.com.br/',
   repoUrl: '',
   stack: ['PHP', 'Laravel', 'MySQL', 'Livewire', 'TailwindCSS'],
-  language: 'PHP',
-  topics: ['laravel', 'livewire', 'barbershop', 'saas', 'whatsapp'],
   updatedAt: '2026-07-01T00:00:00Z',
-  featured: true,
   featuredOrder: 2,
-  isExternal: true,
   caseStudy: 2,
   summary: 'SaaS de gestão para barbearias de alto fluxo, com a rotina do salão em um só lugar.',
   highlights: [
    'Agendamentos em tempo real',
    'Fluxo de caixa',
-   'Lembretes automáticos pela API do WhatsApp',
+   'Lembretes automáticos por WhatsApp',
   ],
-  mobileImage: 'images/pontocorte-mobile.png',
+  mobileImage: 'images/pontocorte-mobile.webp',
  },
  {
   id: 'nerdola-miner',
@@ -43,17 +42,13 @@ const PROJECT_CATALOG = [
   category: 'E-commerce',
   description:
    'E-commerce de alto volume especializado em hardwares de mineração de Bitcoin (ASICs). Conta com integração de pagamentos, catálogo estruturado e calculadoras dinâmicas de rentabilidade em tempo real.',
-  outcome: 'Canal direto de vendas faturando ativamente em ambiente de produção.',
+  outcome: 'As vendas saíram do WhatsApp para a loja, com pagamento e frete no próprio site.',
   image: 'images/nerdolaminer.webp',
   demoUrl: 'https://nerdolaminer.com.br/',
   repoUrl: '',
   stack: ['PHP', 'Laravel', 'MySQL', 'Blade'],
-  language: 'PHP',
-  topics: ['laravel', 'blade', 'sql', 'php'],
   updatedAt: '2026-04-15T00:00:00Z',
-  featured: true,
   featuredOrder: 1,
-  isExternal: true,
   caseStudy: 1,
   summary: 'E-commerce especializado em hardwares de mineração de Bitcoin (ASICs).',
   highlights: [
@@ -61,7 +56,13 @@ const PROJECT_CATALOG = [
    'Catálogo estruturado de equipamentos',
    'Calculadoras de rentabilidade em tempo real',
   ],
-  mobileImage: 'images/nerdolaminer-mobile.png',
+  // Números públicos (conferidos no site e no código). Atualize o catálogo quando mudar.
+  stats: [
+   { value: '3', label: 'pagamentos: PIX, cartão e USDT' },
+   { value: '19', label: 'produtos no catálogo' },
+   { value: '2026', label: 'no ar, feito do zero' },
+  ],
+  mobileImage: 'images/nerdolaminer-mobile.webp',
  },
  {
   id: 'pequeno-universo',
@@ -75,12 +76,8 @@ const PROJECT_CATALOG = [
   demoUrl: 'https://pequenouniversokids.com.br/',
   repoUrl: '',
   stack: ['Laravel', 'Vue.js', 'Filament', 'MySQL'],
-  language: 'PHP',
-  topics: ['laravel', 'vue', 'inertia', 'filament', 'ecommerce'],
   updatedAt: '2026-11-12T00:00:00Z',
-  featured: true,
   featuredOrder: 4,
-  isExternal: true,
  },
  {
   id: 'whatsapp-api',
@@ -94,12 +91,8 @@ const PROJECT_CATALOG = [
   demoUrl: '',
   repoUrl: '',
   stack: ['Python', 'FastAPI', 'Docker'],
-  language: 'Python',
-  topics: ['python', 'fastapi', 'docker', 'whatsapp', 'webhook'],
   updatedAt: '2026-10-30T00:00:00Z',
-  featured: true,
   featuredOrder: 5,
-  isExternal: true,
  },
  {
   id: 'skyfashion',
@@ -113,31 +106,23 @@ const PROJECT_CATALOG = [
   demoUrl: 'https://skyfashion.pt/',
   repoUrl: '',
   stack: ['Laravel', 'Livewire', 'Jetstream', 'MySQL'],
-  language: 'PHP',
-  topics: ['laravel', 'livewire', 'jetstream', 'mysql', 'ecommerce'],
   updatedAt: '2026-04-15T00:00:00Z',
-  featured: true,
   featuredOrder: 6,
-  isExternal: true,
  },
  {
   id: 'ntinformatica',
   tagline: 'Portal de captação para empresa de suporte de TI',
-  name: 'Ntinformatica',
+  name: 'NT Informática',
   category: 'Institucional',
   description:
    'Portal institucional e de captação de clientes para empresa de suporte e gestão de infraestrutura de TI corporativa, integrado a sistemas de chamados.',
-  outcome: 'Aumento na captura de leads de suporte de TI e melhoria no fluxo de incidentes.',
+  outcome: 'Site da empresa no ar, com canal direto para pedir suporte.',
   image: 'images/ntinformatica.webp',
   demoUrl: 'https://ntinformatica.inf.br/',
   repoUrl: '',
   stack: ['HTML', 'CSS', 'JavaScript'],
-  language: 'JavaScript',
-  topics: ['html', 'css', 'javascript', 'institucional'],
   updatedAt: '2026-04-15T00:00:00Z',
-  featured: true,
   featuredOrder: 8,
-  isExternal: true,
  },
  {
   id: 'frota-segura',
@@ -147,19 +132,13 @@ const PROJECT_CATALOG = [
    'Sistema de gestão de frota com ficha por veículo, QR Code, checklist, sinistros e leitura de CRLV e CNH em PDF, em português, inglês e chinês.',
   outcome: 'Cadastro, checklist e consulta da frota no mesmo sistema, em produção.',
   image: 'images/frota-segura.webp',
-  demoUrl: 'https://frota.brginvestigacoes.com.br/admin/login',
+  demoUrl: 'https://frota.brginvestigacoes.com.br/',
   repoUrl: '',
   stack: ['Python', 'Flask', 'PostgreSQL'],
-  language: 'Python',
-  topics: ['python', 'flask', 'postgresql', 'fleet'],
   updatedAt: '2026-11-01T00:00:00Z',
-  featured: true,
   featuredOrder: 3,
-  isExternal: true,
   caseStudy: 3,
   summary: 'Sistema web para a gestão de uma frota de veículos.',
-  linkLabel: 'Acessar sistema',
-  linkNote: 'Requer login',
   highlights: [
    'Ficha por veículo com QR Code',
    'Leitura de CRLV e CNH em PDF',
@@ -178,12 +157,42 @@ const PROJECT_CATALOG = [
   demoUrl: 'https://intranet.ntinformatica.inf.br/',
   repoUrl: '',
   stack: ['TypeScript', 'React', 'PostgreSQL'],
-  language: 'TypeScript',
-  topics: ['typescript', 'react', 'postgresql', 'atrio'],
   updatedAt: '2026-11-01T00:00:00Z',
-  featured: true,
   featuredOrder: 7,
-  isExternal: true,
+ },
+ {
+  id: 'comanda',
+  tagline: 'Pedido do garçom à cozinha e ao caixa, ao vivo',
+  name: 'Comanda',
+  category: 'Operação',
+  status: 'Em implantação',
+  description:
+   'Sistema de restaurante: o garçom lança o pedido no celular, a cozinha vê e marca Pronto, o caixa fecha a conta. Inclui cardápio público por QR Code.',
+  outcome: 'Em implantação numa lanchonete do Brás, com demonstração no ar.',
+  image: 'images/comanda.webp',
+  demoUrl: 'https://paixao.guiestevam.com.br/cardapio/paixao-do-bairro',
+  repoUrl: '',
+  stack: ['Laravel', 'React', 'Reverb'],
+  updatedAt: '2026-12-09T00:00:00Z',
+  featuredOrder: 7.1,
+  production: false,
+ },
+ {
+  id: 'bucka',
+  tagline: 'Portaria e pátio com aviso aos setores em tempo real',
+  name: 'Portaria Bucka',
+  category: 'Operação',
+  status: 'Em implantação',
+  description:
+   'Controle de portaria da chegada à saída: leitura da DANFE no portão, aviso ao setor, liberação de doca, pátio ao vivo e chat entre setores.',
+  outcome: 'Em implantação, com a base de cadastros real do cliente.',
+  image: 'images/bucka.webp',
+  demoUrl: 'https://bucka.ntinformatica.inf.br/',
+  repoUrl: '',
+  stack: ['Laravel', 'React', 'Reverb'],
+  updatedAt: '2026-12-08T00:00:00Z',
+  featuredOrder: 7.2,
+  production: false,
  },
  {
   id: 'lgf-contabilidade',
@@ -192,17 +201,13 @@ const PROJECT_CATALOG = [
   category: 'Institucional',
   description:
    'Site do escritório com páginas de serviço, contato e guias sobre abertura de MEI, saída do MEI, obrigações do Simples e organização de documentos.',
-  outcome: 'Conversão ativa de novos clientes corporativos a partir de tráfego de busca.',
+  outcome: 'Site do escritório no ar, com guias para quem procura um contador.',
   image: 'images/lgf-contabilidade.webp',
   demoUrl: 'https://lgfcontabilidade.com.br/',
   repoUrl: '',
   stack: ['HTML', 'CSS', 'JavaScript'],
-  language: 'JavaScript',
-  topics: ['html', 'css', 'javascript', 'institucional'],
   updatedAt: '2026-04-15T00:00:00Z',
-  featured: true,
   featuredOrder: 9,
-  isExternal: true,
  },
  {
   id: 'transcende',
@@ -216,281 +221,76 @@ const PROJECT_CATALOG = [
   demoUrl: 'https://transcende.vercel.app/',
   repoUrl: '',
   stack: ['HTML', 'CSS', 'JavaScript'],
-  language: 'JavaScript',
-  topics: ['html', 'css', 'javascript', 'landing-page'],
   updatedAt: '2026-04-15T00:00:00Z',
-  featured: false,
   featuredOrder: 10,
-  isExternal: true,
+ },
+ {
+  id: 'conecta-ifsp',
+  tagline: 'Site do projeto de extensão do IFSP Guarulhos',
+  name: 'Conecta IFSP',
+  category: 'Extensão',
+  description:
+   'Site do projeto de extensão Conecta IFSP Guarulhos, da Engenharia da Computação, que aproxima o campus da comunidade e reúne as demandas da região.',
+  outcome: 'Site do projeto no ar, desenvolvido em grupo na Engenharia da Computação.',
+  image: 'images/conecta-ifsp.webp',
+  demoUrl: 'https://g02.extencom.gru.br/',
+  repoUrl: 'https://github.com/GuiEstevam/g02',
+  stack: ['HTML', 'CSS', 'JavaScript'],
+  updatedAt: '2026-12-09T00:00:00Z',
+  featuredOrder: 11,
+  production: false,
+ },
+ {
+  id: 'horientando',
+  tagline: 'TCC que aproxima alunos e orientadores no IFSP',
+  name: 'Horientando',
+  category: 'TCC',
+  description:
+   'Plataforma do TCC que aproxima alunos e orientadores do IFSP Guarulhos, com busca, afinidade por perfil e acompanhamento das etapas.',
+  outcome: 'TCC com sistema completo em Laravel.',
+  image: 'images/horientando.webp',
+  demoUrl: '',
+  repoUrl: 'https://github.com/GuiEstevam/Horientando',
+  stack: ['Laravel', 'Livewire', 'Jetstream'],
+  updatedAt: '2022-12-05T00:00:00Z',
+  featuredOrder: 12,
+  production: false,
+ },
+ {
+  id: 'syncfinance',
+  tagline: 'Finanças compartilhadas entre duas pessoas',
+  name: 'SyncFinance',
+  category: 'Open source',
+  description:
+   'Sistema financeiro colaborativo para duas pessoas, com transações, categorias, metas, painel e relatórios.',
+  outcome: 'App Laravel e Vue.js para organizar finanças a dois.',
+  image: 'images/syncfinance.webp',
+  demoUrl: '',
+  repoUrl: 'https://github.com/GuiEstevam/SyncFinance',
+  stack: ['Laravel', 'Vue.js', 'Inertia'],
+  updatedAt: '2025-09-09T00:00:00Z',
+  featuredOrder: 13,
+  production: false,
  },
 ];
 
 const VISIBLE_CATALOG = PROJECT_CATALOG.filter(
  (project) => project.ready !== false
-);
-
-/** Repositórios GitHub com metadados customizados (fora do catálogo externo) */
-const GITHUB_REPO_OVERRIDES = {
- Syncfinance: {
-  tagline: 'Controle de finanças pessoais em Laravel',
-  image: 'images/syncfinance.webp',
-  category: 'Open source',
-  description:
-   'Aplicação web para organização e acompanhamento de finanças pessoais com Laravel.',
-  outcome: 'App Laravel para organizar e acompanhar finanças pessoais.',
-  stack: ['PHP', 'Laravel', 'MySQL'],
-  language: 'PHP',
-  topics: ['laravel', 'php', 'finance'],
- },
- Horientando: {
-  tagline: 'TCC com sistema completo em Laravel',
-  image: 'images/horientando.webp',
-  category: 'Open source',
-  description:
-   'Trabalho de conclusão de curso com sistema completo desenvolvido em Laravel.',
-  outcome: 'TCC com sistema completo em Laravel.',
-  stack: ['PHP', 'Laravel', 'MySQL'],
-  language: 'PHP',
-  topics: ['laravel', 'tcc', 'php'],
- },
-};
-
-/** Repositórios que não devem aparecer no carrossel / listagem */
-export const EXCLUDED_PROJECT_NAMES = [
- 'guiestevam.github.io',
- 'guiestevam',
- 'riftfinder',
- 'guicodex',
-];
-
-export const FEATURED_PROJECTS = VISIBLE_CATALOG.filter(
- (project) => project.featured
-).sort(
- (a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99)
-);
-
-const FEATURED_NAMES = new Set(
- FEATURED_PROJECTS.map((project) => project.name.toLowerCase())
-);
+).sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
 
 /** Projetos contados em detalhe na seção Projetos (Nerdola Miner primeiro) */
 export const CASE_STUDIES = VISIBLE_CATALOG.filter(
  (project) => project.caseStudy
 ).sort((a, b) => a.caseStudy - b.caseStudy);
 
-/** Posição do projeto no catálogo (featuredOrder), para ordenar listas */
-export function getCatalogOrder(name) {
- return findProjectByName(name)?.featuredOrder ?? null;
-}
-
-/** Linha curta para a lista compacta (catálogo ou override do GitHub) */
-export function resolveProjectTagline(name) {
- const project = findProjectByName(name);
- if (project?.tagline) return project.tagline;
-
- const override = findGithubOverride(name);
- return override?.tagline || null;
-}
-
-function findProjectByName(name) {
- if (!name) return null;
- const normalized = name.toLowerCase();
- return (
-  VISIBLE_CATALOG.find((project) => project.name.toLowerCase() === normalized) ||
-  null
- );
-}
-
-function findGithubOverride(name) {
- if (!name) return null;
- if (GITHUB_REPO_OVERRIDES[name]) {
-  return GITHUB_REPO_OVERRIDES[name];
- }
- const normalized = name.toLowerCase();
- const entry = Object.entries(GITHUB_REPO_OVERRIDES).find(
-  ([key]) => key.toLowerCase() === normalized
- );
- return entry ? entry[1] : null;
-}
-
-export function isFeaturedProject(name) {
- if (!name) return false;
- return FEATURED_NAMES.has(name.toLowerCase());
-}
-
-export function getProjectCategory(name) {
- const project = findProjectByName(name);
- if (project?.category) return project.category;
-
- const override = findGithubOverride(name);
- return override?.category || null;
-}
-
-export function resolveProjectOutcome(name) {
- const project = findProjectByName(name);
- if (project?.outcome) return project.outcome;
-
- const override = findGithubOverride(name);
- return override?.outcome || null;
-}
-
-export function resolveProjectImage(name) {
- const project = findProjectByName(name);
- if (project?.image) return project.image;
-
- const override = findGithubOverride(name);
- if (override?.image) return override.image;
-
- return null;
-}
-
-export function resolveProjectHomepage(name, githubHomepage = null) {
- const project = findProjectByName(name);
- if (project?.demoUrl) return project.demoUrl;
-
- const override = findGithubOverride(name);
- if (override?.demoUrl) return override.demoUrl;
-
- return githubHomepage || null;
-}
-
-export function resolveProjectDescription(name, apiDescription = '') {
- if (apiDescription?.trim()) return apiDescription.trim();
-
- const project = findProjectByName(name);
- if (project?.description) return project.description;
-
- const override = findGithubOverride(name);
- if (override?.description) return override.description;
-
- return '';
-}
-
-export function resolveProjectStack(name, fallbackLanguages = []) {
- const project = findProjectByName(name);
- if (project?.stack?.length) return [...project.stack];
-
- const override = findGithubOverride(name);
- if (override?.stack?.length) return [...override.stack];
-
- if (!Array.isArray(fallbackLanguages)) return [];
-
- return fallbackLanguages
-  .filter((lang) => lang && typeof lang === 'string')
-  .map((lang) => lang.trim())
-  .filter(Boolean)
-  .slice(0, 5);
-}
-
-export function isProductionProject(name, htmlUrl = '', homepage = null) {
- const project = findProjectByName(name);
- if (project?.isExternal) return true;
-
- const resolvedHomepage = resolveProjectHomepage(name, homepage);
- if (resolvedHomepage && !resolvedHomepage.includes('github.com')) return true;
-
- if (htmlUrl && !htmlUrl.includes('github.com')) return true;
-
- return false;
-}
-
-export function toGitHubRepoShape(project) {
- return {
-  name: project.name,
-  description: project.description,
-  html_url: project.repoUrl || project.demoUrl,
-  homepage: project.demoUrl,
-  stargazers_count: 0,
-  forks_count: 0,
-  language: project.language,
-  topics: project.topics || [],
-  updated_at: project.updatedAt || new Date().toISOString(),
-  fork: false,
-  private: false,
- };
-}
-
-export const EXTERNAL_PROJECTS = VISIBLE_CATALOG.filter(
- (project) => project.isExternal
-).map(toGitHubRepoShape);
-
-const GITHUB_USERNAME = 'GuiEstevam';
-
-/**
- * Monta shape de repositório GitHub para fallback offline
- */
-function buildGithubFallbackRepo(name, extras = {}) {
- return {
-  name,
-  description: extras.description || '',
-  html_url: `https://github.com/${GITHUB_USERNAME}/${name}`,
-  homepage: extras.demoUrl || extras.homepage || null,
-  stargazers_count: extras.stargazers_count ?? 0,
-  forks_count: extras.forks_count ?? 0,
-  language: extras.language || null,
-  topics: extras.topics || [],
-  updated_at: extras.updatedAt || '2024-06-01T00:00:00Z',
-  fork: false,
-  private: false,
- };
-}
-
-/** Repositórios GitHub conhecidos para exibição sem API */
-export const LOCAL_GITHUB_REPOS = Object.entries(GITHUB_REPO_OVERRIDES).map(
- ([name, override]) => buildGithubFallbackRepo(name, override)
+/** Lista compacta: o restante, na ordem do catálogo (produção antes dos acadêmicos) */
+export const OTHER_PROJECTS = VISIBLE_CATALOG.filter(
+ (project) => !project.caseStudy
 );
 
-/**
- * Contagens do portfólio para métricas do hero (fonte única)
- */
-export function getPortfolioStats() {
- const catalogNames = new Set(
-  VISIBLE_CATALOG.map((project) => project.name.toLowerCase())
- );
-
- const githubOnlyCount = LOCAL_GITHUB_REPOS.filter(
-  (repo) => !catalogNames.has(repo.name.toLowerCase())
+/** Projetos com site ou sistema no ar para clientes (número do hero) */
+export function countLiveProjects() {
+ return VISIBLE_CATALOG.filter(
+  (project) => project.production !== false && project.demoUrl
  ).length;
-
- const portfolioTotal = VISIBLE_CATALOG.length + githubOnlyCount;
-
- const liveSites = VISIBLE_CATALOG.filter(
-  (project) =>
-   project.isExternal &&
-   project.demoUrl &&
-   !project.demoUrl.includes('github.com')
- ).length;
-
- return {
-  portfolioTotal,
-  liveSites,
-  featuredCount: FEATURED_PROJECTS.length,
- };
-}
-
-function formatMetricValue(count) {
- if (count >= 10) return `${count}+`;
- return String(count);
-}
-
-export function getLiveSitesMetricValue() {
- return formatMetricValue(getPortfolioStats().liveSites);
-}
-
-function mergeReposByName(...repoGroups) {
- const byName = new Map();
-
- repoGroups.flat().forEach((repo) => {
-  if (!repo?.name) return;
-  byName.set(repo.name.toLowerCase(), repo);
- });
-
- return Array.from(byName.values());
-}
-
-/**
- * Catálogo local usado quando a API do GitHub não responde
- */
-export function getPortfolioProjectsFallback() {
- return mergeReposByName(LOCAL_GITHUB_REPOS, EXTERNAL_PROJECTS);
 }

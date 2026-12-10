@@ -60,6 +60,13 @@
     try {
       const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
 
+      // Sobe o botão quando o rodapé entra na tela, para não cobrir os links dele
+      const footer = document.getElementById('footer');
+      if (footer) {
+        const overlap = window.innerHeight - footer.getBoundingClientRect().top;
+        backToTopButton.style.setProperty('--btt-lift', `${Math.max(0, overlap)}px`);
+      }
+
       if (scrollY > SCROLL_THRESHOLD) {
         backToTopButton.classList.add('visible');
         backToTopButton.setAttribute('aria-hidden', 'false');

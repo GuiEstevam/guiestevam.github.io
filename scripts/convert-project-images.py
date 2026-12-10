@@ -17,7 +17,9 @@ FILES = [
     "whatsapp-api.png",
     "syncfinance.png",
     "horientando.png",
-    "guicodex.png",
+    "conecta-ifsp.png",
+    "comanda.png",
+    "bucka.png",
 ]
 # Capturas que ficam na proporção original (sem corte lateral nem preenchimento).
 # O valor é (esquerda, topo, direita): quantos px cortar de cada borda

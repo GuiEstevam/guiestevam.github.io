@@ -26,12 +26,17 @@ function el(tag, className, text) {
  return node;
 }
 
-function createMarker(iconName) {
+/** Ícone do Font Awesome (ex.: 'solid fa-briefcase') */
+function faIcon(classes) {
+ const icon = el('i', `icon ${classes}`);
+ icon.setAttribute('aria-hidden', 'true');
+ return icon;
+}
+
+function createMarker(iconClasses) {
  const marker = el('span', 'journey-marker');
  marker.setAttribute('aria-hidden', 'true');
- const icon = document.createElement('ion-icon');
- icon.setAttribute('name', iconName);
- marker.appendChild(icon);
+ marker.appendChild(faIcon(iconClasses));
  return marker;
 }
 
@@ -55,7 +60,7 @@ function createShell(item, iconName) {
 }
 
 function createExperienceItem(item) {
- const { li, card } = createShell(item, 'briefcase-outline');
+ const { li, card } = createShell(item, 'solid fa-briefcase');
 
  const duration = item.startDate ? formatDuration(item.startDate, item.endDate || null) : '';
  card.appendChild(createMeta(item.period, duration, item.current));
@@ -80,7 +85,7 @@ function createExperienceItem(item) {
 }
 
 function createEducationItem(item) {
- const { li, card } = createShell(item, item.current ? 'school-outline' : 'ribbon-outline');
+ const { li, card } = createShell(item, item.current ? 'solid fa-graduation-cap' : 'solid fa-award');
 
  card.appendChild(createMeta(item.period, item.current ? '' : item.status, item.current));
  card.appendChild(el('h4', 'journey-title', item.title));
@@ -101,9 +106,7 @@ function createPublication(pub) {
 
  const iconWrap = el('span', 'journey-publication-icon');
  iconWrap.setAttribute('aria-hidden', 'true');
- const doc = document.createElement('ion-icon');
- doc.setAttribute('name', 'document-text-outline');
- iconWrap.appendChild(doc);
+ iconWrap.appendChild(faIcon('fa-file-alt'));
  a.appendChild(iconWrap);
 
  const body = el('span', 'journey-publication-body');

@@ -6,8 +6,7 @@ Portfólio pessoal de **Guilherme Estevam**, Desenvolvedor Full Stack (Laravel e
 
 - **HTML5 + CSS3 + JavaScript (ES6+)** — sem frameworks de UI
 - **Vite 5** — dev server e build
-- **Font Awesome + Ionicons** — ícones
-- **GitHub API** — projetos open source carregados dinamicamente (com fallback local)
+- **Font Awesome** — ícones (servidos localmente)
 - **GitHub Pages** — hospedagem (deploy via GitHub Actions)
 
 ## Como rodar
@@ -24,22 +23,26 @@ npm run preview  # preview do build
 ```
 ├── index.html              # Página única (todas as seções)
 ├── assets/
-│   ├── css/                # Estilos (base, custom, dev-theme, toast, about)
+│   ├── css/                # Estilos (base, custom, dev-theme, hero, projects, sections, about, toast)
 │   ├── js/                 # Módulos ES6 (entry: app.js)
-│   │   ├── data/           # Dados: projetos, métricas, experiência, formação
-│   │   ├── services/       # Integração GitHub API (com cache)
-│   │   └── utils/          # Utilitários (formatters, stack-icons, ...)
-│   └── sass/               # Fonte SASS do template original (legado)
+│   │   ├── data/           # Dados: projetos (catálogo fixo), experiência, formação
+│   │   └── utils/          # Utilitários (formatters)
 ├── public/                 # Assets estáticos copiados como estão para o build
 │   ├── images/             # Imagens web (WebP otimizado)
-│   ├── curriculo-*.pdf     # Currículo para download
+│   ├── curriculo-guilherme-estevam.pdf  # Currículo para download
 │   ├── CNAME               # Domínio customizado do Pages
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── images-src/             # Fontes das imagens (PNG/JPG originais, fora do deploy)
+├── resume/curriculo.html   # Fonte do currículo em PDF
 └── scripts/
+    ├── build-resume.py            # Gera o PDF do currículo a partir de resume/
     └── convert-project-images.py  # Converte images-src/ → public/images/ (WebP)
 ```
+
+## Projetos
+
+Todos os projetos exibidos vêm de `assets/js/data/projects.js`. Só aparece no site o que estiver listado lá; para incluir um projeto, adicione uma entrada com o print em `images-src/`.
 
 ## Imagens de projetos
 

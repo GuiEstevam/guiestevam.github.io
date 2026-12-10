@@ -1,29 +1,12 @@
 /**
  * Seção Projetos
  * - Estudos de caso: os projetos com `caseStudy` no catálogo (Nerdola Miner primeiro)
- * - Lista compacta: o restante do catálogo + repositórios do GitHub
+ * - Lista compacta: o restante do catálogo, na ordem definida em data/projects.js
  *
- * Tudo é montado de forma síncrona a partir do catálogo local, sem depender de
- * animação de scroll. A API do GitHub só atualiza a lista compacta quando responde.
+ * Tudo vem do catálogo local: só aparece no site o que estiver listado lá.
  */
 
-import { fetchRepositories } from './services/github-service.js';
-import {
-  CASE_STUDIES,
-  EXCLUDED_PROJECT_NAMES,
-  getCatalogOrder,
-  getPortfolioProjectsFallback,
-  getProjectCategory,
-  isProductionProject,
-  resolveProjectDescription,
-  resolveProjectHomepage,
-  resolveProjectImage,
-  resolveProjectStack,
-  resolveProjectTagline,
-} from './data/projects.js';
-
-const EXCLUDED = new Set(EXCLUDED_PROJECT_NAMES.map((name) => name.toLowerCase()));
-const CASE_NAMES = new Set(CASE_STUDIES.map((project) => project.name.toLowerCase()));
+import { CASE_STUDIES, OTHER_PROJECTS } from './data/projects.js';
 
 /* ---------- Utilidades ---------- */
 
@@ -128,7 +111,16 @@ function createCaseStudy(project, index) {
 
   body.append(meta, title, summary);
 
-  if (project.highlights?.length) {
+  if (index === 0 && project.stats?.length) {
+    // Destaque: números no lugar da lista de tópicos
+    const stats = el('dl', 'case-stats');
+    project.stats.forEach(({ value, label }) => {
+      const item = el('div', 'case-stat');
+      item.append(el('dt', 'case-stat-value', value), el('dd', 'case-stat-label', label));
+      stats.append(item);
+    });
+    body.append(stats);
+  } else if (project.highlights?.length) {
     const list = el('ul', 'case-highlights');
     list.setAttribute('aria-label', 'O que foi desenvolvido');
     project.highlights.forEach((item) => list.append(el('li', null, item)));
@@ -182,42 +174,17 @@ function renderCaseStudies(container) {
 
 /* ---------- Lista compacta ---------- */
 
-function toListItem(repo) {
-  const homepage = resolveProjectHomepage(repo.name, repo.homepage);
-  const htmlUrl = repo.html_url || '';
-  const isProduction = isProductionProject(repo.name, htmlUrl, homepage);
-  const url = homepage || htmlUrl;
-
+function toListItem(project) {
   return {
-    name: repo.name,
-    category: getProjectCategory(repo.name) || (isProduction ? 'Site' : 'Open source'),
-    tagline:
-      resolveProjectTagline(repo.name) ||
-      truncate(resolveProjectDescription(repo.name, repo.description)),
-    stack: resolveProjectStack(repo.name, repo.language ? [repo.language] : []).slice(0, 3),
-    image: resolveProjectImage(repo.name) || '',
-    url,
-    linkLabel: !url ? null : url.includes('github.com') ? 'Código' : 'Ver site',
-    isProduction,
-    updatedAt: repo.updated_at,
+    name: project.name,
+    category: project.category,
+    status: project.status || '',
+    tagline: project.tagline || truncate(project.description),
+    stack: (project.stack || []).slice(0, 3),
+    image: project.image || '',
+    demoUrl: project.demoUrl || '',
+    repoUrl: project.repoUrl || '',
   };
-}
-
-function buildOtherProjects(repos) {
-  return (Array.isArray(repos) ? repos : [])
-    .filter((repo) => {
-      const key = repo?.name?.toLowerCase();
-      return key && !EXCLUDED.has(key) && !CASE_NAMES.has(key);
-    })
-    .map(toListItem)
-    .sort((a, b) => {
-      // Produção primeiro (na ordem do catálogo), depois open source pelo mais recente
-      if (a.isProduction !== b.isProduction) return a.isProduction ? -1 : 1;
-      const orderA = getCatalogOrder(a.name) ?? 99;
-      const orderB = getCatalogOrder(b.name) ?? 99;
-      if (orderA !== orderB) return orderA - orderB;
-      return new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0);
-    });
 }
 
 function createProjectThumb(item) {
@@ -250,21 +217,34 @@ function createProjectTile(item) {
 
   const head = el('div', 'project-tile-head');
   head.append(el('h4', 'project-tile-title', item.name), el('span', 'project-tile-category', item.category));
+  if (item.status) head.append(el('span', 'project-tile-status', item.status));
 
   const desc = el('p', 'project-tile-desc', item.tagline);
   const stack = el('p', 'project-tile-stack', item.stack.join(' · '));
 
-  const action = item.url
-    ? externalLink(item.url, 'project-tile-link', item.linkLabel, `do ${item.name}`)
-    : el('span', 'project-tile-note', 'Uso interno');
+  const actions = el('div', 'project-tile-actions');
+  if (item.demoUrl) {
+    actions.append(externalLink(item.demoUrl, 'project-tile-link', 'Ver site', `do ${item.name}`));
+  }
+  if (item.repoUrl) {
+    actions.append(externalLink(item.repoUrl, 'project-tile-link', 'Código', `do ${item.name}`));
+  }
+  if (!item.demoUrl && !item.repoUrl) {
+    // Sem link público: aviso com cadeado, para não parecer link quebrado
+    const note = el('span', 'project-tile-note');
+    const lock = el('i', 'icon solid fa-lock');
+    lock.setAttribute('aria-hidden', 'true');
+    note.append(lock, document.createTextNode('Uso interno, sem link público'));
+    actions.append(note);
+  }
 
-  body.append(head, desc, stack, action);
+  body.append(head, desc, stack, actions);
   tile.append(createProjectThumb(item), body);
   return tile;
 }
 
-function renderOtherProjects(list, repos) {
-  const items = buildOtherProjects(repos);
+function renderOtherProjects(list) {
+  const items = OTHER_PROJECTS.map(toListItem);
   list.textContent = '';
   items.forEach((item) => list.append(createProjectTile(item)));
   list.closest('.projects-more')?.toggleAttribute('hidden', items.length === 0);
@@ -309,23 +289,10 @@ function setupCarousel(list) {
 
 /* ---------- Init ---------- */
 
-export async function initProjectsSection() {
+export function initProjectsSection() {
   const cases = document.getElementById('projects-cases');
   const list = document.getElementById('projects-list');
-  if (!cases && !list) return;
 
   if (cases) renderCaseStudies(cases);
-  if (!list) return;
-
-  // Mostra o catálogo local na hora; a API do GitHub só complementa
-  renderOtherProjects(list, getPortfolioProjectsFallback());
-
-  try {
-    const { repos } = await fetchRepositories();
-    if (Array.isArray(repos) && repos.length) {
-      renderOtherProjects(list, repos);
-    }
-  } catch (error) {
-    console.warn('GitHub indisponível; mantendo a lista local de projetos.', error);
-  }
+  if (list) renderOtherProjects(list);
 }

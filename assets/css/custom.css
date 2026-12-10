@@ -134,52 +134,6 @@
  }
 }
 
-/* Estilos para loading e error states */
-.loading-state,
-.error-state {
- padding: 2rem;
- text-align: center;
-}
-
-.loading-state p {
- margin: 0;
- color: var(--color-text-muted);
-}
-
-.error-state {
- color: var(--color-error);
-}
-
-.error-state p {
- margin: 0.5rem 0;
-}
-
-.error-state small {
- display: block;
- margin-top: 0.5rem;
- opacity: 0.8;
-}
-
-/* ============================================
-   SKELETON LOADERS
-   ============================================ */
-
-.project-skeleton {
- border-radius: var(--radius-lg);
- overflow: hidden;
- background-color: var(--bg-white);
- border: 1px solid var(--divider-color);
- box-shadow: var(--shadow-sm);
- margin: 0;
- width: 100%;
- position: relative;
- display: flex;
- flex-direction: column;
- padding: 0;
- height: 100%;
- animation: skeleton-pulse 1.5s ease-in-out infinite;
-}
-
 @keyframes skeleton-pulse {
  0%,
  100% {
@@ -188,19 +142,6 @@
  50% {
   opacity: 0.7;
  }
-}
-
-.skeleton-image {
- width: 100%;
- height: 280px;
- background: linear-gradient(
-  90deg,
-  var(--bg-light) 0%,
-  var(--bg-medium) 50%,
-  var(--bg-light) 100%
- );
- background-size: 200% 100%;
- animation: skeleton-shimmer 1.5s ease-in-out infinite;
 }
 
 @keyframes skeleton-shimmer {
@@ -212,539 +153,9 @@
  }
 }
 
-.skeleton-content {
- padding: var(--spacing-md);
- display: flex;
- flex-direction: column;
- gap: var(--spacing-sm);
-}
-
-.skeleton-title {
- height: 1.5rem;
- width: 70%;
- background: linear-gradient(
-  90deg,
-  var(--bg-light) 0%,
-  var(--bg-medium) 50%,
-  var(--bg-light) 100%
- );
- background-size: 200% 100%;
- animation: skeleton-shimmer 1.5s ease-in-out infinite;
- border-radius: var(--radius-sm);
-}
-
-.skeleton-text {
- height: 0.875rem;
- width: 100%;
- background: linear-gradient(
-  90deg,
-  var(--bg-light) 0%,
-  var(--bg-medium) 50%,
-  var(--bg-light) 100%
- );
- background-size: 200% 100%;
- animation: skeleton-shimmer 1.5s ease-in-out infinite;
- border-radius: var(--radius-sm);
-}
-
-.skeleton-text-short {
- width: 80%;
-}
-
-.skeleton-badges {
- display: flex;
- gap: var(--spacing-sm);
- margin-top: var(--spacing-xs);
-}
-
-.skeleton-badge {
- height: 1.5rem;
- width: 4rem;
- background: linear-gradient(
-  90deg,
-  var(--bg-light) 0%,
-  var(--bg-medium) 50%,
-  var(--bg-light) 100%
- );
- background-size: 200% 100%;
- animation: skeleton-shimmer 1.5s ease-in-out infinite;
- border-radius: var(--radius-md);
-}
-
-.skeleton-button {
- height: 2.5rem;
- width: 100%;
- background: linear-gradient(
-  90deg,
-  var(--bg-light) 0%,
-  var(--bg-medium) 50%,
-  var(--bg-light) 100%
- );
- background-size: 200% 100%;
- animation: skeleton-shimmer 1.5s ease-in-out infinite;
- border-radius: var(--radius-md);
- margin-top: var(--spacing-sm);
-}
-
-/* ============================================
-   ESTADO VAZIO
-   ============================================ */
-
-.empty-state {
- grid-column: 1 / -1;
- display: flex;
- align-items: center;
- justify-content: center;
- min-height: 400px;
- padding: var(--spacing-xl);
-}
-
-.empty-state-content {
- text-align: center;
- max-width: 400px;
-}
-
-.empty-state-icon {
- font-size: 4rem;
- color: var(--text-muted);
- margin-bottom: var(--spacing-md);
- opacity: 0.5;
-}
-
-.empty-state-content h3 {
- font-size: var(--font-size-h3);
- color: var(--text-dark);
- margin: 0 0 var(--spacing-sm) 0;
-}
-
-.empty-state-content p {
- color: var(--text-light);
- font-size: var(--font-size-body);
- margin: 0;
- line-height: 1.6;
-}
-
-/* Estilos para informações do projeto */
-.project-language,
-.project-updated {
- margin-top: 0.5rem;
- color: var(--color-text-muted);
- font-style: italic;
-}
-
-.project-language small,
-.project-updated small {
- font-size: 0.9em;
-}
-
-/* Wrapper para imagem e placeholder - regras específicas para cards de projeto */
-.posts article .image-wrapper {
- position: relative !important;
- width: 100% !important;
- height: 100% !important;
- min-height: 100% !important;
- max-height: none !important;
- overflow: hidden !important;
- display: block !important;
- background-color: var(--bg-light);
- padding: 0 !important;
- margin: 0 !important;
- box-sizing: border-box !important;
- transform: translateZ(0); /* GPU acceleration */
- backface-visibility: hidden;
- -webkit-backface-visibility: hidden;
-}
-
-.posts article .project-image {
- position: absolute;
- inset: 0;
- width: 100%;
- height: 100%;
- min-width: 100%;
- min-height: 100%;
- max-width: 100%;
- max-height: none;
- object-fit: cover;
- object-position: center center;
- margin: 0;
- padding: 0;
- display: none;
- opacity: 0;
- z-index: 1;
- background-color: var(--bg-light);
- border-radius: 0;
- box-sizing: border-box;
- transition:
-  opacity 0.4s ease-in-out,
-  transform var(--transition-slow);
- transform: translateZ(0) scale(1);
- will-change: transform;
-}
-
-.posts article .project-image.is-visible {
- display: block;
- opacity: 1;
-}
-
-@media screen and (min-width: 768px) {
- .posts article .project-image {
-  object-position: center top;
- }
-}
-
-@media screen and (min-width: 1024px) {
- .posts article .project-image {
-  object-position: center center;
- }
-}
-
-/* Placeholder bonito com gradiente e ícone */
-.image-placeholder-wrapper {
- position: absolute;
- top: 0;
- left: 0;
- width: 100%;
- height: 100%;
- min-height: 200px;
- max-height: 280px;
- display: flex;
- flex-direction: column;
- align-items: center;
- justify-content: center;
- background: var(--gradient-accent);
- color: var(--color-text-inverse);
- gap: 8px;
- padding: 16px;
- box-sizing: border-box;
- z-index: 2;
- transition: opacity 0.3s ease;
-}
-
-.image-placeholder-wrapper.is-hidden {
- display: none !important;
-}
-
-@media screen and (min-width: 768px) {
- .image-placeholder-wrapper {
-  min-height: 220px;
-  max-height: 300px;
-  gap: 10px;
-  padding: 18px;
- }
-}
-
-@media screen and (min-width: 1024px) {
- .image-placeholder-wrapper {
-  min-height: 240px;
-  max-height: 320px;
-  gap: 12px;
-  padding: 20px;
- }
-}
-
-@media screen and (max-width: 767px) {
- .image-placeholder-wrapper {
-  min-height: 180px;
-  max-height: 180px;
-  gap: 8px;
-  padding: 14px;
- }
-}
-
-.image-placeholder-wrapper[style*='display: none'] {
- display: none !important;
-}
-
-.image-placeholder-wrapper .placeholder-icon {
- font-size: 40px;
- color: var(--color-text-inverse);
- opacity: 0.9;
- width: 40px;
- height: 40px;
- display: block;
- flex-shrink: 0;
-}
-
-@media screen and (min-width: 768px) {
- .image-placeholder-wrapper .placeholder-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
- }
-}
-
-@media screen and (min-width: 1024px) {
- .image-placeholder-wrapper .placeholder-icon {
-  font-size: 56px;
-  width: 56px;
-  height: 56px;
- }
-}
-
-/* Garantir que o ícone Ionicons seja visível mesmo com Shadow DOM */
-.image-placeholder-wrapper ion-icon {
- --ionicon-stroke-width: 32px;
- width: 48px;
- height: 48px;
- display: block !important;
- color: white !important;
-}
-
-/* Fallback se o ícone não aparecer - usar CSS para criar um ícone */
-.image-placeholder-wrapper::before {
- content: '</>';
- font-size: 48px;
- font-weight: bold;
- color: var(--color-text-inverse);
- opacity: 0.9;
- display: none; /* Escondido por padrão, mostrado apenas se o ícone não aparecer */
-}
-
-.image-placeholder-wrapper .placeholder-text {
- font-size: 14px;
- font-weight: 500;
- text-align: center;
- opacity: 0.95;
- max-width: 100%;
- overflow: hidden;
- text-overflow: ellipsis;
- white-space: nowrap;
-}
-
-@media screen and (min-width: 768px) {
- .image-placeholder-wrapper .placeholder-text {
-  font-size: 16px;
- }
-}
-
-@media screen and (min-width: 1024px) {
- .image-placeholder-wrapper .placeholder-text {
-  font-size: 18px;
- }
-}
-
-/* Estilos para informações padronizadas dos projetos */
-.project-info {
- margin: 0.5em 0;
- color: var(--color-text-tertiary);
-}
-
-.project-info small {
- display: block;
- font-size: 0.875em;
-}
-
-/* Subtítulo/controles de projetos → dev-theme.css (Sprint 5) */
-
-/* Estilos para botões de paginação */
-.pagination-buttons {
- grid-column: 1 / -1;
- margin-top: var(--spacing-md);
- margin-bottom: var(--spacing-md);
- text-align: center;
- width: 100%;
- display: flex;
- flex-direction: row;
- justify-content: center;
- align-items: center;
- gap: var(--spacing-sm);
- flex-wrap: wrap;
- padding: var(--spacing-sm) 0;
-}
-
-/* Indicador de quantidade de projetos - removido da visualização, mantido apenas para acessibilidade */
-.pagination-info {
- position: absolute;
- left: -9999px;
- width: 1px;
- height: 1px;
- overflow: hidden;
-}
-
-/* Botões de ação unificados - Tecnologias e Projetos */
-.btn-action,
-.pagination-buttons .button {
- margin: 0;
- display: inline-flex;
- align-items: center;
- justify-content: center;
- gap: 0.75rem;
- padding: 1rem 2rem;
- border-radius: var(--radius-md);
- font-size: 1.125rem;
- font-weight: 600;
- font-family: 'Roboto Slab', serif;
- letter-spacing: 0.025em;
- transition: all var(--transition-normal);
- border: 2px solid var(--divider-color);
- background-color: transparent;
- color: var(--text-dark);
- cursor: pointer;
- min-width: 180px;
- pointer-events: auto;
- position: relative;
- z-index: 10;
- box-shadow: none !important;
- text-transform: none !important;
- height: auto !important;
- line-height: normal !important;
-}
-
-.btn-action:hover,
-.pagination-buttons .button:hover {
- background-color: var(--color-accent-primary) !important;
- border-color: var(--color-accent-primary) !important;
- color: var(--color-text-inverse) !important;
- font-family: 'Roboto Slab', serif !important;
- font-size: 1.125rem !important;
- font-weight: 600 !important;
- letter-spacing: 0.025em !important;
- transform: translateY(-2px);
- box-shadow: 0 4px 12px var(--color-shadow-accent);
-}
-
-.btn-action:active,
-.pagination-buttons .button:active {
- transform: translateY(0);
-}
-
-.btn-action .icon,
-.pagination-buttons .button .icon {
- font-size: 1rem;
- color: inherit !important;
-}
-
-.btn-action:hover .icon,
-.pagination-buttons .button:hover .icon {
- color: inherit !important;
-}
-
-/* Responsividade para botões de ação unificados */
-@media screen and (max-width: 767px) {
- .pagination-buttons {
-  flex-direction: column;
-  gap: var(--spacing-xs);
- }
-
- .btn-action,
- .pagination-buttons .button {
-  width: 100%;
-  min-width: unset;
-  padding: 0.875rem 1.5rem;
-  font-size: 1rem;
-  min-width: 160px;
-  gap: 0.625rem;
- }
-
- .btn-action .icon,
- .pagination-buttons .button .icon {
-  font-size: 0.9375rem;
- }
-}
-
-@media screen and (min-width: 768px) {
- .btn-action,
- .pagination-buttons .button {
-  padding: 1rem 2rem;
-  font-size: 1.125rem;
-  min-width: 180px;
- }
-
- .btn-action .icon,
- .pagination-buttons .button .icon {
-  font-size: 1rem;
- }
-}
-
-/* Reduzir movimento para botões de ação */
-@media (prefers-reduced-motion: reduce) {
- .btn-action,
- .pagination-buttons .button {
-  transition: none !important;
- }
-}
-
-/* ============================================
-   MELHORIAS VISUAIS
-   ============================================ */
-
-/* ============================================
-   PROJETOS SECTION → dev-theme.css
-   Slider legado (.slider-btn) removido
-   ============================================ */
-
-/* Grid padrão quando não é slider (fallback) */
-.features {
- display: grid !important;
- grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
- gap: var(--spacing-lg);
- margin: var(--spacing-lg) 0 0 0 !important;
- padding: 0;
- width: 100% !important;
- flex-wrap: unset !important;
-}
-
-/* Resetar estilos do .features quando usado como .technologies-grid */
-.technologies-grid.features {
- margin: 0 !important;
- margin-bottom: 0 !important;
- padding: 0 !important;
-}
-
-/* Remover todos os pseudo-elementos e estilos antigos do template */
-.features article::before,
-.features article::after {
- display: none !important;
- content: none !important;
-}
-
-/* Resetar estilos flexbox antigos do template */
-.features article {
- display: flex !important;
- flex-direction: column !important;
- align-items: flex-start !important;
- margin: 0 !important;
- width: 100% !important;
- flex-grow: unset !important;
- flex-shrink: unset !important;
-}
-
-/* Resetar estilos dos ícones antigos - manter apenas o ícone visível */
-.features article .icon::before {
- /* Manter o ícone Font Awesome via ::before */
- display: block !important;
-}
-
-.features article .icon::after {
- /* Remover apenas o decoração rotacionada do template */
- display: none !important;
- content: none !important;
-}
-
-.features article .icon {
- margin-right: 0 !important;
- margin-left: 0 !important;
- width: auto !important;
- height: auto !important;
- line-height: normal !important;
- display: inline-block !important;
-}
-
 /* Destaque sem gradiente global — acentos via .text-accent ou contexto específico */
 strong {
  font-weight: 700;
-}
-
-.text-accent {
- color: var(--color-accent-primary);
-}
-
-/* Responsividade melhorada */
-@media screen and (max-width: 736px) {
- /* Remover estilos de h2.major em mobile */
- h2.major::after {
-  display: none !important;
- }
 }
 
 /* ============================================
@@ -1012,13 +423,6 @@ strong {
  cursor: pointer !important;
 }
 
-/* Garantir que o botão funcione na navbar desktop */
-.nav-icons #dark-mode-toggle {
- pointer-events: auto !important;
- z-index: 1011 !important;
- cursor: pointer !important;
-}
-
 .nav-link {
  color: var(--text-medium);
  text-decoration: none;
@@ -1144,28 +548,6 @@ html:not(.dark-mode) .nav-overlay {
  }
 }
 
-.nav-icons {
- display: flex;
- align-items: center;
-}
-
-/* Esconder ícones da navbar no mobile/tablet */
-@media screen and (max-width: 1023px) {
- .nav-icons {
-  display: none !important;
- }
-}
-
-.nav-icons .icons {
- margin: 0;
- padding: 0;
- display: flex;
- flex-direction: row;
- align-items: center;
- gap: var(--spacing-sm);
- list-style: none;
-}
-
 /* ============================================
    NAVEGAÇÃO DESKTOP (1024px+)
    ============================================ */
@@ -1263,42 +645,6 @@ html:not(.dark-mode) .nav-overlay {
   transform: scaleX(1);
  }
 
- /* Ícones da navbar alinhados horizontalmente no desktop */
- .nav-icons {
-  display: flex;
-  align-items: center;
- }
-
- .nav-icons .icons {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: var(--spacing-sm);
-  margin: 0;
-  padding: 0;
- }
-
- .nav-icons .icons li {
-  margin: 0;
-  padding: 0;
-  list-style: none;
- }
-
- .nav-icons .icons a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  color: var(--text-medium);
-  transition: all var(--transition-normal);
- }
-
- .nav-icons .icons a:hover {
-  color: var(--accent-blue);
-  transform: translateY(-2px);
- }
-
  /* Garantir que links do menu sejam clicáveis no desktop */
  .nav-menu .nav-link {
   cursor: pointer !important;
@@ -1312,13 +658,6 @@ html:not(.dark-mode) .nav-overlay {
   position: static !important;
   z-index: auto !important;
   isolation: auto !important;
- }
-
- /* Garantir que os ícones sejam clicáveis no desktop */
- .nav-icons .icons a {
-  cursor: pointer !important;
-  pointer-events: auto !important;
-  text-decoration: none !important;
  }
 }
 
@@ -1517,16 +856,6 @@ section {
  }
 }
 
-/* Lazy Load Classes */
-.lazy-load {
- opacity: 0;
- transition: opacity 0.4s ease-in-out;
-}
-
-.lazy-load.loaded {
- opacity: 1;
-}
-
 /* SOBRE → dev-theme.css (Sprint 4) */
 
 /* Classe para ocultar visualmente mas manter acessível para leitores de tela */
@@ -1582,34 +911,6 @@ section {
  text-align: center;
 }
 
-.footer-content {
- max-width: 100%;
- margin: 0;
- padding: 0 var(--spacing-md);
-}
-
-.footer-content .copyright {
- color: var(--text-light);
- font-size: 0.9rem;
- margin: 0 0 0.5rem 0;
-}
-
-.footer-credit {
- color: var(--text-muted);
- font-size: 0.85rem;
- margin: 0;
-}
-
-.footer-credit a {
- color: var(--text-light);
- text-decoration: none;
- transition: color var(--transition-normal);
-}
-
-.footer-credit a:hover {
- color: var(--accent-blue);
-}
-
 /* ============================================
    RESPONSIVIDADE
    ============================================ */
@@ -1640,13 +941,6 @@ section {
   flex-wrap: wrap;
  }
 
- /* Não sobrescrever estilos do menu mobile drawer */
- /* .nav-menu mantém position: fixed, right: -100%, etc. do estilo base */
-
- .nav-icons {
-  order: 2;
- }
-
  .full-viewport-section {
   padding: 6rem 1rem 3rem;
   min-height: auto; /* Auto no mobile */
@@ -1662,60 +956,6 @@ section {
   --spacing-xl: 3rem;
   --spacing-lg: 2rem;
   --spacing-md: 1.5rem;
- }
-
- /* Ajustes de skeleton em mobile */
- .skeleton-image {
-  height: 200px;
- }
-
- /* Ajustes de badges em mobile */
- .project-badges {
-  flex-direction: column;
-  align-items: flex-start;
- }
-
- .project-tech-metadata {
-  gap: var(--spacing-md);
- }
-
- .project-tech-title,
- .project-stats-title {
-  font-size: 0.8125rem;
- }
-
- .project-language-badge {
-  font-size: 0.8125rem;
-  padding: 0.5rem 0.875rem;
- }
-
- .project-language-badge i {
-  font-size: 0.875rem;
- }
-
- .project-stats {
-  width: 100%;
-  justify-content: flex-start;
-  gap: var(--spacing-sm);
- }
-
- .project-stat-item {
-  font-size: 0.875rem;
-  padding: 0.375rem 0.625rem;
- }
-
- .project-stat-item i {
-  font-size: 0.875rem;
- }
-
- /* Empty state em mobile */
- .empty-state {
-  min-height: 300px;
-  padding: var(--spacing-lg);
- }
-
- .empty-state-icon {
-  font-size: 3rem;
  }
 
  /* Ajustes de espaçamento */
@@ -1734,9 +974,10 @@ section {
  right: 2rem;
  width: 3rem;
  height: 3rem;
- background: var(--color-accent-primary);
- color: var(--color-text-inverse);
- border: none;
+ margin-bottom: var(--btt-lift, 0px);
+ background: var(--color-bg-secondary, #0f1720);
+ color: var(--color-accent-primary);
+ border: 1px solid var(--color-border-primary);
  border-radius: 50%;
  cursor: pointer;
  display: flex;
@@ -1747,7 +988,7 @@ section {
  opacity: 0;
  visibility: hidden;
  transform: translateY(20px);
- transition: all 0.3s ease;
+ transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, border-color 0.2s ease;
  z-index: 1003; /* Acima do overlay (1001), abaixo do menu quando aberto (1004-1005) */
  /* Garantir que acompanhe o scroll */
  transform-origin: center;
@@ -1759,7 +1000,8 @@ section {
 
 .back-to-top-button:hover,
 .back-to-top-button:focus {
- background: var(--color-accent-hover);
+ background: var(--color-bg-secondary, #0f1720);
+ border-color: var(--color-accent-primary);
  transform: translateY(-4px);
  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
  outline: 2px solid var(--color-accent-primary);
@@ -1783,13 +1025,13 @@ section {
 
 /* Dark Mode — alinhado ao toggle .dark-mode (S5.7) */
 .dark-mode .back-to-top-button {
- background: var(--color-accent-primary);
+ background: var(--color-bg-secondary, #0f1720);
  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .dark-mode .back-to-top-button:hover,
 .dark-mode .back-to-top-button:focus {
- background: var(--color-accent-hover);
+ background: var(--color-bg-secondary, #0f1720);
  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
 }
 

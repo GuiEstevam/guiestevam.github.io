@@ -59,7 +59,7 @@
     "@type": "Person",
     "name": "Guilherme Estevam",
     "url": "https://guiestevam.com.br/",
-    "image": "https://guiestevam.com.br/images/guilherme-lima.webp",
+    "image": "https://guiestevam.com.br/images/guilherme-estevam.webp",
     "jobTitle": "Desenvolvedor Full Stack",
     "description": "Desenvolvedor Full Stack especializado em Laravel e Vue.js — do backend ao deploy — com trajetória em suporte de TI e projetos em produção.",
     "email": "mailto:contato.estevamdelima@gmail.com",
@@ -89,14 +89,6 @@
   <link rel="stylesheet" href="assets/css/projects.css" />
   <link rel="stylesheet" href="assets/css/sections.css" />
   <link rel="stylesheet" href="assets/css/about.css" />
-  <script
-   type="module"
-   src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"
-  ></script>
-  <script
-   nomodule
-   src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"
-  ></script>
  </head>
  <body class="is-preload">
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -125,37 +117,37 @@
         type="button"
        >
         <span class="menu-toggle-icon">
-         <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+         <i class="icon solid fa-bars" aria-hidden="true"></i>
         </span>
        </button>
        <ul class="nav-menu" id="nav-menu">
         <li class="nav-link-item--mobile-only">
          <a href="#hero" class="nav-link" aria-label="Ir para início">
-          <ion-icon name="home-outline" class="nav-link-icon" aria-hidden="true"></ion-icon>
+          <i class="icon solid fa-home nav-link-icon" aria-hidden="true"></i>
           <span>Início</span>
          </a>
         </li>
         <li>
          <a href="#projetos" class="nav-link" aria-label="Ir para projetos">
-          <ion-icon name="folder-open-outline" class="nav-link-icon" aria-hidden="true"></ion-icon>
+          <i class="icon fa-folder-open nav-link-icon" aria-hidden="true"></i>
           <span>Projetos</span>
          </a>
         </li>
         <li>
          <a href="#sobre" class="nav-link" aria-label="Ir para sobre">
-          <ion-icon name="person-outline" class="nav-link-icon" aria-hidden="true"></ion-icon>
+          <i class="icon fa-user nav-link-icon" aria-hidden="true"></i>
           <span>Sobre</span>
          </a>
         </li>
         <li>
          <a href="#trajetoria" class="nav-link" aria-label="Ir para trajetória">
-          <ion-icon name="git-commit-outline" class="nav-link-icon" aria-hidden="true"></ion-icon>
+          <i class="icon solid fa-code-branch nav-link-icon" aria-hidden="true"></i>
           <span>Trajetória</span>
          </a>
         </li>
         <li>
          <a href="#contato" class="nav-link" aria-label="Ir para contato">
-          <ion-icon name="mail-outline" class="nav-link-icon" aria-hidden="true"></ion-icon>
+          <i class="icon fa-envelope nav-link-icon" aria-hidden="true"></i>
           <span>Contato</span>
          </a>
         </li>
@@ -208,7 +200,7 @@
         <div class="hero-identity hero-enter" style="--enter-delay: 0ms">
          <img
           class="hero-avatar"
-          src="images/guilherme-lima.webp"
+          src="images/guilherme-estevam.webp"
           alt="Foto de Guilherme Estevam"
           width="640"
           height="640"
@@ -270,7 +262,7 @@
          </div>
          <ul class="hero-links" aria-label="Currículo e perfis">
           <li>
-           <a href="curriculo-guilherme-lima.pdf" download="curriculo-guilherme-lima.pdf">
+           <a href="curriculo-guilherme-estevam.pdf" download="curriculo-guilherme-estevam.pdf">
             <i class="icon solid fa-file-pdf" aria-hidden="true"></i> Currículo
            </a>
           </li>
@@ -315,7 +307,7 @@
        <header class="section-header projects-header">
         <h2 id="projects-heading" class="section-title">Projetos</h2>
         <p class="section-subtitle">
-         Sistemas reais em produção — do planejamento e arquitetura ao deploy — seguidos pelos demais projetos que já publiquei.
+         Sistemas reais em produção, do planejamento ao deploy. Depois deles, os demais projetos que já publiquei.
         </p>
        </header>
 
@@ -368,11 +360,13 @@
         </div>
 
         <div class="about-stack" aria-labelledby="about-stack-title">
-         <h3 id="about-stack-title" class="page-label">Também no dia a dia</h3>
+         <h3 id="about-stack-title" class="page-label">Ferramentas do dia a dia</h3>
          <div class="about-stack-group">
           <span class="about-stack-name">Backend</span>
           <ul class="about-chips" role="list">
+           <li><i class="icon brands fa-laravel" aria-hidden="true"></i>Laravel</li>
            <li><i class="icon brands fa-php" aria-hidden="true"></i>PHP</li>
+           <li><i class="icon brands fa-python" aria-hidden="true"></i>Python</li>
            <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Livewire</li>
            <li><i class="icon solid fa-flask" aria-hidden="true"></i>Flask</li>
            <li><i class="icon solid fa-database" aria-hidden="true"></i>MySQL</li>
@@ -382,6 +376,7 @@
          <div class="about-stack-group">
           <span class="about-stack-name">Frontend</span>
           <ul class="about-chips" role="list">
+           <li><i class="icon brands fa-vuejs" aria-hidden="true"></i>Vue.js</li>
            <li><i class="icon brands fa-react" aria-hidden="true"></i>React</li>
            <li><i class="icon brands fa-js-square" aria-hidden="true"></i>TypeScript</li>
            <li><i class="icon brands fa-js" aria-hidden="true"></i>JavaScript</li>
@@ -401,17 +396,17 @@
 
         <ul class="about-traits" role="list" aria-label="Como trabalho">
          <li class="about-trait">
-          <span class="about-trait-icon" aria-hidden="true"><ion-icon name="pulse-outline"></ion-icon></span>
+          <span class="about-trait-icon" aria-hidden="true"><i class="icon solid fa-heartbeat"></i></span>
           <h3 class="about-trait-title">Olhar de quem já fez suporte</h3>
           <p>Antes de publicar, já penso em backup, monitoramento e no que fazer se algo sair do ar.</p>
          </li>
          <li class="about-trait">
-          <span class="about-trait-icon" aria-hidden="true"><ion-icon name="chatbubbles-outline"></ion-icon></span>
+          <span class="about-trait-icon" aria-hidden="true"><i class="icon fa-comments"></i></span>
           <h3 class="about-trait-title">Comunicação clara</h3>
           <p>Explico o andamento e as decisões técnicas de forma simples, para que todos acompanhem o projeto.</p>
          </li>
          <li class="about-trait">
-          <span class="about-trait-icon" aria-hidden="true"><ion-icon name="construct-outline"></ion-icon></span>
+          <span class="about-trait-icon" aria-hidden="true"><i class="icon solid fa-tools"></i></span>
           <h3 class="about-trait-title">Código pensado para durar</h3>
           <p>Escrevo código organizado, fácil de ajustar e de evoluir, por mim ou por outra pessoa.</p>
          </li>
@@ -488,7 +483,7 @@
          <li class="contact-channel">
           <span class="page-label contact-channel-label">E-mail</span>
           <a href="mailto:contato.estevamdelima@gmail.com" class="contact-channel-value">
-           contato.estevamdelima@gmail.com
+           contato.estevamdelima<wbr>@gmail.com
           </a>
           <button
            type="button"
@@ -497,7 +492,7 @@
            aria-label="Copiar e-mail"
            title="Copiar e-mail"
           >
-           <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
+           <i class="icon fa-copy" aria-hidden="true"></i>
           </button>
          </li>
          <li class="contact-channel">
