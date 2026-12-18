@@ -95,21 +95,6 @@ const PROJECT_CATALOG = [
   featuredOrder: 5,
  },
  {
-  id: 'skyfashion',
-  tagline: 'E-commerce de moda com checkout e painel de pedidos',
-  name: 'SkyFashion',
-  category: 'E-commerce',
-  description:
-   'E-commerce de moda com vitrine, categorias, marcas, carrinho, checkout e painel administrativo para pedidos e permissões.',
-  outcome: 'Canal próprio de vendas 24/7, com a operação do dia a dia no mesmo sistema.',
-  image: 'images/skyfashion.webp',
-  demoUrl: 'https://skyfashion.pt/',
-  repoUrl: '',
-  stack: ['Laravel', 'Livewire', 'Jetstream', 'MySQL'],
-  updatedAt: '2026-04-15T00:00:00Z',
-  featuredOrder: 6,
- },
- {
   id: 'ntinformatica',
   tagline: 'Portal de captação para empresa de suporte de TI',
   name: 'NT Informática',
