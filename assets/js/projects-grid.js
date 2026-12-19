@@ -192,6 +192,7 @@ function toListItem(project) {
     image: project.image || '',
     demoUrl: project.demoUrl || '',
     repoUrl: project.repoUrl || '',
+    caseUrl: project.caseUrl || '',
   };
 }
 
@@ -236,6 +237,16 @@ function createProjectTile(item) {
   }
   if (item.repoUrl) {
     actions.append(externalLink(item.repoUrl, 'project-tile-link', 'Código', `do ${item.name}`));
+  }
+  if (item.caseUrl) {
+    // Página própria do estudo de caso (mesma aba)
+    const caseLink = el('a', 'project-tile-link', 'Estudo de caso ');
+    caseLink.href = item.caseUrl;
+    caseLink.setAttribute('aria-label', `Ler o estudo de caso do ${item.name}`);
+    const arrow = el('i', 'icon solid fa-arrow-right');
+    arrow.setAttribute('aria-hidden', 'true');
+    caseLink.append(arrow);
+    actions.append(caseLink);
   }
   if (!item.demoUrl && !item.repoUrl) {
     // Sem link público: aviso com cadeado, para não parecer link quebrado

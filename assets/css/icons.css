@@ -15,6 +15,7 @@
 .fa-bolt:before{content:"\f0e7"}
 .fa-book:before{content:"\f02d"}
 .fa-box:before{content:"\f466"}
+.fa-boxes:before{content:"\f468"}
 .fa-briefcase:before{content:"\f0b1"}
 .fa-calculator:before{content:"\f1ec"}
 .fa-calendar-check:before{content:"\f274"}
@@ -43,6 +44,7 @@
 .fa-folder-open:before{content:"\f07c"}
 .fa-git-alt:before{content:"\f841"}
 .fa-github:before{content:"\f09b"}
+.fa-google:before{content:"\f1a0"}
 .fa-graduation-cap:before{content:"\f19d"}
 .fa-heartbeat:before{content:"\f21e"}
 .fa-home:before{content:"\f015"}
@@ -55,6 +57,7 @@
 .fa-linkedin:before{content:"\f08c"}
 .fa-lock:before{content:"\f023"}
 .fa-long-arrow-alt-right:before{content:"\f30b"}
+.fa-map-marker-alt:before{content:"\f3c5"}
 .fa-mobile-alt:before{content:"\f3cd"}
 .fa-money-bill-wave:before{content:"\f53a"}
 .fa-network-wired:before{content:"\f6ff"}
@@ -66,15 +69,20 @@
 .fa-react:before{content:"\f41b"}
 .fa-search:before{content:"\f002"}
 .fa-shield-alt:before{content:"\f3ed"}
+.fa-shopping-bag:before{content:"\f290"}
+.fa-star:before{content:"\f005"}
 .fa-stopwatch:before{content:"\f2f2"}
 .fa-store:before{content:"\f54e"}
+.fa-th-large:before{content:"\f009"}
 .fa-ticket-alt:before{content:"\f3ff"}
 .fa-tiktok:before{content:"\e07b"}
 .fa-times:before{content:"\f00d"}
 .fa-tools:before{content:"\f7d9"}
 .fa-truck:before{content:"\f0d1"}
+.fa-tshirt:before{content:"\f553"}
 .fa-user:before{content:"\f007"}
 .fa-user-cog:before{content:"\f4fe"}
 .fa-vial:before{content:"\f492"}
 .fa-vuejs:before{content:"\f41f"}
 .fa-whatsapp:before{content:"\f232"}
+.fa-wind:before{content:"\f72e"}

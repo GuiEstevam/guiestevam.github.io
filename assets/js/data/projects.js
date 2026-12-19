@@ -74,13 +74,14 @@ const PROJECT_CATALOG = [
   category: 'E-commerce',
   description:
    'E-commerce de moda infantil com vitrine completa, carrinho, checkout via PIX, confirmação de pagamento e gestão de pedidos no painel administrativo.',
-  outcome: 'Loja própria em produção, da escolha das peças ao acompanhamento do pedido.',
+  outcome: 'Loja da família em produção, da escolha das peças ao acompanhamento do pedido.',
   image: 'images/pequeno-universo.webp',
   demoUrl: 'https://pequenouniversokids.com.br/',
   repoUrl: '',
   stack: ['Laravel', 'Vue.js', 'Filament', 'MySQL'],
   updatedAt: '2026-11-12T00:00:00Z',
   featuredOrder: 4,
+  caseUrl: '/projetos/pequeno-universo/',
  },
  {
   id: 'whatsapp-api',

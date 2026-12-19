@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark-mode">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pequeno Universo, estudo de caso | Guilherme Estevam</title>
+  <meta
+   name="description"
+   content="Como foi feita a Pequeno Universo, loja de roupa infantil com coleções por fase, sacola na conta e pagamento por PIX. Feita do zero em Laravel e Vue."
+  />
+  <meta name="theme-color" content="#0a0f16" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="canonical" href="https://guiestevam.com.br/projetos/pequeno-universo/" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Guilherme Estevam, portfólio" />
+  <meta property="og:url" content="https://guiestevam.com.br/projetos/pequeno-universo/" />
+  <meta property="og:title" content="Pequeno Universo, estudo de caso" />
+  <meta
+   property="og:description"
+   content="Loja de roupa infantil com coleções por fase, cupom, PIX com QR do valor do pedido e acompanhamento até a entrega."
+  />
+  <meta property="og:image" content="https://guiestevam.com.br/images/pequeno-universo.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+   rel="stylesheet"
+   href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+  <link rel="stylesheet" href="../../assets/css/case-page.css" />
+ </head>
+ <body>
+  <a class="cp-skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cp-topbar">
+   <div class="cp-wrap cp-topbar-inner">
+    <a class="cp-brand" href="/">
+     <span class="cp-brand-mark" aria-hidden="true">&lt;/&gt;</span> Guilherme Estevam
+    </a>
+    <a class="cp-back" href="/#projetos">
+     <i class="icon solid fa-arrow-left" aria-hidden="true"></i> <span>Voltar<span class="cp-back-long"> aos projetos</span></span>
+    </a>
+   </div>
+  </header>
+
+  <main id="conteudo">
+   <section class="cp-hero cp-wrap" aria-labelledby="cp-title">
+    <div class="cp-hero-text">
+     <p class="cp-eyebrow">Estudo de caso <span aria-hidden="true">·</span> E-commerce</p>
+     <h1 id="cp-title" class="cp-title">Pequeno Universo</h1>
+     <p class="cp-lead">
+      Loja de roupa infantil da minha irmã. Fiz do zero a loja, das coleções por fase ao pagamento
+      por PIX e ao painel de pedidos.
+     </p>
+
+     <dl class="cp-stats">
+      <div class="cp-stat">
+       <dt>4</dt>
+       <dd>fases, da chegada à exploração</dd>
+      </div>
+      <div class="cp-stat">
+       <dt>36</dt>
+       <dd>arquivos de testes, mais testes no navegador</dd>
+      </div>
+      <div class="cp-stat">
+       <dt>2026</dt>
+       <dd>no ar desde novembro</dd>
+      </div>
+     </dl>
+
+     <div class="cp-actions">
+      <a class="cp-button cp-button--primary" href="https://pequenouniversokids.com.br/" target="_blank" rel="noopener noreferrer">
+       Visitar a loja <i class="icon solid fa-external-link-alt" aria-hidden="true"></i>
+       <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+      <span class="cp-host">pequenouniversokids.com.br</span>
+     </div>
+    </div>
+
+    <figure class="cp-shot">
+     <img
+      src="/images/pequeno-universo.webp"
+      alt="Capa da loja Pequeno Universo com o mascote astronauta no computador"
+      width="1280"
+      height="800"
+      decoding="async"
+     />
+     <img
+      class="cp-shot-phone"
+      src="/images/pequeno-universo-mobile.webp"
+      alt="A mesma capa no celular"
+      width="414"
+      height="815"
+      decoding="async"
+      loading="lazy"
+     />
+    </figure>
+   </section>
+
+   <!-- Ficha rápida -->
+   <section class="cp-wrap cp-meta-wrap" aria-label="Ficha do projeto">
+    <ul class="cp-meta" role="list">
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-tshirt"></i></span>
+      <span class="cp-meta-label">Segmento</span>
+      <span class="cp-meta-value">Moda infantil</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-user-cog"></i></span>
+      <span class="cp-meta-label">Meu papel</span>
+      <span class="cp-meta-value">Sozinho, para a loja da minha irmã</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-calendar-check"></i></span>
+      <span class="cp-meta-label">Status</span>
+      <span class="cp-meta-value">No ar desde novembro de 2026</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon brands fa-laravel"></i></span>
+      <span class="cp-meta-label">Base</span>
+      <span class="cp-meta-value">Laravel 12, Vue e Filament</span>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Marca e compra -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-change">
+    <p class="cp-kicker">A ideia</p>
+    <h2 id="cp-change" class="cp-h2">Festa na vitrine, calma na compra</h2>
+    <div class="cp-compare">
+     <article class="cp-compare-card cp-compare-card--before" aria-labelledby="cp-before">
+      <header class="cp-compare-head">
+       <span class="cp-compare-icon" aria-hidden="true"><i class="icon solid fa-star"></i></span>
+       <h3 id="cp-before">Na vitrine</h3>
+      </header>
+      <ul role="list">
+       <li>Mascote astronauta e estrelas na capa e nas páginas vazias.</li>
+       <li>Coleções pela fase da criança, não por idade exata.</li>
+       <li>Texto que fala com o adulto, sem diminutivo.</li>
+      </ul>
+     </article>
+     <span class="cp-compare-arrow" aria-hidden="true"><i class="icon solid fa-long-arrow-alt-right"></i></span>
+     <article class="cp-compare-card cp-compare-card--after" aria-labelledby="cp-after">
+      <header class="cp-compare-head">
+       <span class="cp-compare-icon" aria-hidden="true"><i class="icon solid fa-shopping-bag"></i></span>
+       <h3 id="cp-after">Na compra</h3>
+      </header>
+      <ul role="list">
+       <li>Card simples com a peça, a fase e o preço.</li>
+       <li>Tamanho e cor só na página da peça, com o nome da cor.</li>
+       <li>Botões grandes para o celular e acessibilidade no nível AA.</li>
+      </ul>
+     </article>
+    </div>
+   </section>
+
+   <!-- Jornada da compra -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-journey">
+    <p class="cp-kicker">O que o cliente vê</p>
+    <h2 id="cp-journey" class="cp-h2">A compra, passo a passo</h2>
+    <ol class="cp-steps" role="list">
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-star"></i></span>
+      <h3>Vitrine</h3>
+      <p>Chegada, primeiros passos, descoberta ou exploração.</p>
+      <span class="cp-tag">4 fases</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-tshirt"></i></span>
+      <h3>Peça</h3>
+      <p>Tamanho e cor com estoque conferido em cada combinação.</p>
+      <span class="cp-tag">Estoque por variação</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-shopping-bag"></i></span>
+      <h3>Sacola</h3>
+      <p>Fica salva na conta e junta com a do visitante ao entrar.</p>
+      <span class="cp-tag">Cupom de desconto</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-qrcode"></i></span>
+      <h3>Pagamento</h3>
+      <p>Endereço pelo CEP e QR do PIX com o valor do pedido.</p>
+      <span class="cp-tag">PIX · ViaCEP</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-box"></i></span>
+      <h3>Acompanhamento</h3>
+      <p>Pagamento, separação, envio e entrega, com rastreio.</p>
+      <span class="cp-tag">Área do cliente</span>
+     </li>
+    </ol>
+   </section>
+
+   <!-- Telas -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-screens">
+    <p class="cp-kicker">Telas</p>
+    <h2 id="cp-screens" class="cp-h2">A loja por dentro</h2>
+    <div class="cp-gallery">
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/pequeno-universo/produto.webp" target="_blank" rel="noopener"><img src="/images/pequeno-universo/produto.webp" alt="Página da camiseta Constelação com foto, fase, preço no PIX e escolha de tamanho" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Peça com a fase, o preço no PIX e a escolha de tamanho e cor.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/pequeno-universo/sacola.webp" target="_blank" rel="noopener"><img src="/images/pequeno-universo/sacola.webp" alt="Sacola com a peça escolhida, resumo, frete e campo de cupom" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Sacola com frete, cupom e o total antes de finalizar.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/pequeno-universo/pedido.webp" target="_blank" rel="noopener"><img src="/images/pequeno-universo/pedido.webp" alt="Página do pedido com o total, o prazo para pagar, o QR do PIX e o resumo da compra" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Pedido com o QR do PIX e o prazo para pagar.</figcaption>
+     </figure>
+    </div>
+    <p class="cp-note">A tela do pedido é de uma cópia local, com cliente e chave PIX fictícios.</p>
+   </section>
+
+   <!-- Bastidores -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-behind">
+    <p class="cp-kicker">Bastidores</p>
+    <h2 id="cp-behind" class="cp-h2">O que não aparece, mas segura a loja</h2>
+    <ul class="cp-cards" role="list">
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-boxes"></i></span>
+      <h3>Estoque reservado no pedido</h3>
+      <p>A peça sai do estoque ao fechar o pedido e volta se ele expirar.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-stopwatch"></i></span>
+      <h3>PIX com prazo</h3>
+      <p>O pedido espera 30 minutos pelo pagamento e expira sozinho.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-qrcode"></i></span>
+      <h3>QR com o valor exato</h3>
+      <p>O código PIX é gerado no servidor com a chave e o total do pedido.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-ticket-alt"></i></span>
+      <h3>Cupom conferido de novo</h3>
+      <p>O desconto é recalculado com trava no momento de fechar o pedido.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-credit-card"></i></span>
+      <h3>Pronto para outros meios</h3>
+      <p>Cartão ou boleto entram sem refazer a página do pedido.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-vial"></i></span>
+      <h3>Testado no navegador</h3>
+      <p>36 arquivos de testes e a vitrine conferida no celular com Playwright.</p>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Tecnologias -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-tech">
+    <p class="cp-kicker">Tecnologias</p>
+    <h2 id="cp-tech" class="cp-h2">Stack e integrações</h2>
+    <div class="cp-tech">
+     <div class="cp-tech-group">
+      <h3>Stack</h3>
+      <ul class="cp-chips" role="list">
+       <li><i class="icon brands fa-laravel" aria-hidden="true"></i>Laravel 12</li>
+       <li><i class="icon brands fa-vuejs" aria-hidden="true"></i>Vue 3 e Inertia</li>
+       <li><i class="icon solid fa-th-large" aria-hidden="true"></i>Filament</li>
+       <li><i class="icon solid fa-database" aria-hidden="true"></i>MySQL</li>
+       <li><i class="icon solid fa-wind" aria-hidden="true"></i>Tailwind CSS</li>
+       <li><i class="icon solid fa-vial" aria-hidden="true"></i>Playwright</li>
+      </ul>
+     </div>
+     <div class="cp-tech-group">
+      <h3>Integrações</h3>
+      <ul class="cp-chips" role="list">
+       <li><i class="icon solid fa-qrcode" aria-hidden="true"></i>PIX (BR Code)</li>
+       <li><i class="icon solid fa-map-marker-alt" aria-hidden="true"></i>ViaCEP</li>
+       <li><i class="icon brands fa-google" aria-hidden="true"></i>Login com Google</li>
+       <li><i class="icon solid fa-truck" aria-hidden="true"></i>Rastreio dos Correios</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+
+   <!-- Chamada final -->
+   <section class="cp-wrap" aria-labelledby="cp-cta-title">
+    <div class="cp-cta">
+     <div>
+      <h2 id="cp-cta-title" class="cp-cta-title">Quer uma loja com a cara da sua marca?</h2>
+      <p>Conte o que você precisa. Respondo pelo WhatsApp ou por e-mail.</p>
+     </div>
+     <div class="cp-actions">
+      <a
+       class="cp-button cp-button--primary"
+       href="https://wa.me/5511913438979?text=Ol%C3%A1%2C%20Guilherme!%20Vi%20o%20estudo%20de%20caso%20da%20Pequeno%20Universo%20e%20gostaria%20de%20conversar."
+       target="_blank"
+       rel="noopener noreferrer"
+      >
+       <i class="icon brands fa-whatsapp" aria-hidden="true"></i> Conversar no WhatsApp
+       <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+      <a class="cp-button" href="/#projetos">Ver outros projetos</a>
+     </div>
+    </div>
+   </section>
+  </main>
+
+  <footer class="cp-footer">
+   <div class="cp-wrap">
+    <p>&copy; 2026 Guilherme Estevam</p>
+   </div>
+  </footer>
+  <!-- Cloudflare Web Analytics (sem cookies) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "23a8490041d848aa8afbc4773ba75b97"}'></script>
+ </body>
+</html>
