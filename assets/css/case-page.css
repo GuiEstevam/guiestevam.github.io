@@ -3,6 +3,12 @@
    Usa as variáveis de dev-theme.css; prefixo cp- para não colidir com a home
    ============================================ */
 
+/* base e tema entram por @import (e não por <link> no HTML) para o Vite não
+   gerar um CSS compartilhado com a home: o arquivo compartilhado carrega por
+   último e quebrava a ordem da cascata (ex.: largura do hero da home). */
+@import url(base.css);
+@import url(dev-theme.css);
+
 body {
   font-family: var(--font-sans);
   font-size: 1rem;
