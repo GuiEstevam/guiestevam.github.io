@@ -5,6 +5,7 @@
  * caseStudy: posição entre os estudos de caso (1 = primeiro); sem o campo = lista compacta
  * summary / highlights / mobileImage: usados só nos estudos de caso
  * stats: até 3 números públicos ({ value, label }); no caso em destaque entram no lugar dos highlights
+ * caseUrl: página própria do estudo de caso (vira o link "Ler estudo de caso")
  * tagline: linha curta usada na lista compacta
  * linkLabel / linkNote: texto do botão do estudo de caso (padrão: "Visitar site")
  *   e nota ao lado (padrão: o domínio do site)
@@ -63,6 +64,7 @@ const PROJECT_CATALOG = [
    { value: '2026', label: 'no ar, feito do zero' },
   ],
   mobileImage: 'images/nerdolaminer-mobile.webp',
+  caseUrl: '/projetos/nerdola-miner/',
  },
  {
   id: 'pequeno-universo',

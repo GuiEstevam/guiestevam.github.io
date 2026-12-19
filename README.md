@@ -6,7 +6,7 @@ Portfólio pessoal de **Guilherme Estevam**, Desenvolvedor Full Stack (Laravel e
 
 - **HTML5 + CSS3 + JavaScript (ES6+)** — sem frameworks de UI
 - **Vite 5** — dev server e build
-- **Font Awesome** — ícones (servidos localmente)
+- **Font Awesome** — ícones locais, recortados só com os que o site usa (`python scripts/build-icons.py` depois de usar um ícone novo)
 - **GitHub Pages** — hospedagem (deploy via GitHub Actions)
 
 ## Como rodar
@@ -37,6 +37,7 @@ npm run preview  # preview do build
 ├── resume/curriculo.html   # Fonte do currículo em PDF
 └── scripts/
     ├── build-resume.py            # Gera o PDF do currículo a partir de resume/
+    ├── build-icons.py             # Recorta o Font Awesome (vendor/fontawesome) para os ícones usados
     └── convert-project-images.py  # Converte images-src/ → public/images/ (WebP)
 ```
 

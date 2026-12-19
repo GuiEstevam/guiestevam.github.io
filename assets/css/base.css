@@ -6,7 +6,7 @@
 /* ============================================
    IMPORTS
    ============================================ */
-@import url(fontawesome-all.min.css);
+@import url(icons.css);
 /* Google Fonts carregadas via <link> no index.html (preconnect + parallel) */
 
 /* ============================================

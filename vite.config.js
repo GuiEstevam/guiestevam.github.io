@@ -10,6 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        nerdola: resolve(__dirname, 'projetos/nerdola-miner/index.html'),
       },
     },
     // Copiar assets como estáticos

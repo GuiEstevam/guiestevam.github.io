@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark-mode">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nerdola Miner, estudo de caso | Guilherme Estevam</title>
+  <meta
+   name="description"
+   content="Como a Nerdola Miner trocou as vendas pelo WhatsApp por um e-commerce completo de mineradoras de Bitcoin, feito do zero em Laravel."
+  />
+  <meta name="theme-color" content="#0a0f16" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="canonical" href="https://guiestevam.com.br/projetos/nerdola-miner/" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Guilherme Estevam, portfólio" />
+  <meta property="og:url" content="https://guiestevam.com.br/projetos/nerdola-miner/" />
+  <meta property="og:title" content="Nerdola Miner, estudo de caso" />
+  <meta
+   property="og:description"
+   content="Do WhatsApp para uma loja completa: PIX, cartão e USDT, frete no checkout e deploy com teste automático."
+  />
+  <meta property="og:image" content="https://guiestevam.com.br/images/nerdolaminer.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+   rel="stylesheet"
+   href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+  <link rel="stylesheet" href="../../assets/css/base.css" />
+  <link rel="stylesheet" href="../../assets/css/dev-theme.css" />
+  <link rel="stylesheet" href="../../assets/css/case-page.css" />
+ </head>
+ <body>
+  <a class="cp-skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cp-topbar">
+   <div class="cp-wrap cp-topbar-inner">
+    <a class="cp-brand" href="/">
+     <span class="cp-brand-mark" aria-hidden="true">&lt;/&gt;</span> Guilherme Estevam
+    </a>
+    <a class="cp-back" href="/#projetos">
+     <i class="icon solid fa-arrow-left" aria-hidden="true"></i> <span>Voltar<span class="cp-back-long"> aos projetos</span></span>
+    </a>
+   </div>
+  </header>
+
+  <main id="conteudo">
+   <section class="cp-hero cp-wrap" aria-labelledby="cp-title">
+    <div class="cp-hero-text">
+     <p class="cp-eyebrow">Estudo de caso <span aria-hidden="true">·</span> E-commerce</p>
+     <h1 id="cp-title" class="cp-title">Nerdola Miner</h1>
+     <p class="cp-lead">
+      Loja de mineradoras de Bitcoin que vendia pelo WhatsApp. Fiz do zero o e-commerce que hoje vende
+      pelo próprio site.
+     </p>
+
+     <dl class="cp-stats">
+      <div class="cp-stat">
+       <dt>3</dt>
+       <dd>formas de pagamento: PIX, cartão e USDT</dd>
+      </div>
+      <div class="cp-stat">
+       <dt>130</dt>
+       <dd>arquivos de testes automatizados</dd>
+      </div>
+      <div class="cp-stat">
+       <dt>2026</dt>
+       <dd>no ar desde o início do ano</dd>
+      </div>
+     </dl>
+
+     <div class="cp-actions">
+      <a class="cp-button cp-button--primary" href="https://nerdolaminer.com.br/" target="_blank" rel="noopener noreferrer">
+       Visitar a loja <i class="icon solid fa-external-link-alt" aria-hidden="true"></i>
+       <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+      <span class="cp-host">nerdolaminer.com.br</span>
+     </div>
+    </div>
+
+    <figure class="cp-shot">
+     <img
+      src="/images/nerdolaminer.webp"
+      alt="Página inicial da loja Nerdola Miner no computador"
+      width="1280"
+      height="800"
+      decoding="async"
+     />
+     <img
+      class="cp-shot-phone"
+      src="/images/nerdolaminer-mobile.webp"
+      alt="A mesma página no celular"
+      width="414"
+      height="815"
+      decoding="async"
+      loading="lazy"
+     />
+    </figure>
+   </section>
+
+   <!-- Ficha rápida -->
+   <section class="cp-wrap cp-meta-wrap" aria-label="Ficha do projeto">
+    <ul class="cp-meta" role="list">
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon brands fa-bitcoin"></i></span>
+      <span class="cp-meta-label">Segmento</span>
+      <span class="cp-meta-value">Mineração de Bitcoin</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-user-cog"></i></span>
+      <span class="cp-meta-label">Meu papel</span>
+      <span class="cp-meta-value">Sozinho, do planejamento ao servidor</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-calendar-check"></i></span>
+      <span class="cp-meta-label">Status</span>
+      <span class="cp-meta-value">Em produção desde 2026</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon brands fa-laravel"></i></span>
+      <span class="cp-meta-label">Base</span>
+      <span class="cp-meta-value">Laravel 12, Livewire e MySQL</span>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Antes e depois -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-change">
+    <p class="cp-kicker">A mudança</p>
+    <h2 id="cp-change" class="cp-h2">Do WhatsApp para a loja</h2>
+    <div class="cp-compare">
+     <article class="cp-compare-card cp-compare-card--before" aria-labelledby="cp-before">
+      <header class="cp-compare-head">
+       <span class="cp-compare-icon" aria-hidden="true"><i class="icon brands fa-whatsapp"></i></span>
+       <h3 id="cp-before">Antes</h3>
+      </header>
+      <ul role="list">
+       <li>Cada venda combinada na conversa, um cliente por vez.</li>
+       <li>Preço e frete calculados à mão.</li>
+       <li>Pagamento acertado caso a caso.</li>
+      </ul>
+     </article>
+     <span class="cp-compare-arrow" aria-hidden="true"><i class="icon solid fa-long-arrow-alt-right"></i></span>
+     <article class="cp-compare-card cp-compare-card--after" aria-labelledby="cp-after">
+      <header class="cp-compare-head">
+       <span class="cp-compare-icon" aria-hidden="true"><i class="icon solid fa-store"></i></span>
+       <h3 id="cp-after">Depois</h3>
+      </header>
+      <ul role="list">
+       <li>O cliente compra sozinho, a qualquer hora.</li>
+       <li>Frete e prazo calculados pelo CEP na própria página.</li>
+       <li>PIX, cartão em até 12x ou USDT, sem sair do site.</li>
+      </ul>
+     </article>
+    </div>
+   </section>
+
+   <!-- Jornada da compra -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-journey">
+    <p class="cp-kicker">O que o cliente vê</p>
+    <h2 id="cp-journey" class="cp-h2">A compra, passo a passo</h2>
+    <ol class="cp-steps" role="list">
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-search"></i></span>
+      <h3>Catálogo</h3>
+      <p>Filtros por hashrate, consumo e algoritmo.</p>
+      <span class="cp-tag">Também no Google Shopping</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-calculator"></i></span>
+      <h3>Calculadora</h3>
+      <p>Lucro estimado com o preço do Bitcoin ao vivo.</p>
+      <span class="cp-tag">CoinGecko · Blockchair</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-truck"></i></span>
+      <h3>Frete</h3>
+      <p>Valor e prazo pelo CEP, antes de fechar o pedido.</p>
+      <span class="cp-tag">SuperFrete</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-credit-card"></i></span>
+      <h3>Pagamento</h3>
+      <p>PIX, cartão parcelado ou USDT no checkout.</p>
+      <span class="cp-tag">InfinitePay · Binance</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-box"></i></span>
+      <h3>Acompanhamento</h3>
+      <p>Status e rastreio do pedido na área do cliente.</p>
+      <span class="cp-tag">Área do cliente</span>
+     </li>
+    </ol>
+   </section>
+
+   <!-- Telas -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-screens">
+    <p class="cp-kicker">Telas</p>
+    <h2 id="cp-screens" class="cp-h2">A loja por dentro</h2>
+    <div class="cp-gallery">
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/nerdola/loja.webp" target="_blank" rel="noopener"><img src="/images/nerdola/loja.webp" alt="Loja com filtros e cards de mineradoras com lucro mensal estimado" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Catálogo com filtros e lucro mensal estimado em cada máquina.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/nerdola/produto.webp" target="_blank" rel="noopener"><img src="/images/nerdola/produto.webp" alt="Página de produto com hashrate, consumo, preço, parcelamento e cálculo de frete" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Produto com ficha técnica, parcelamento e frete pelo CEP.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/nerdola/calculadoras.webp" target="_blank" rel="noopener"><img src="/images/nerdola/calculadoras.webp" alt="Calculadora de rentabilidade que monta um conjunto de máquinas a partir do catálogo" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Calculadora que monta o conjunto de máquinas a partir do catálogo.</figcaption>
+     </figure>
+    </div>
+   </section>
+
+   <!-- Bastidores -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-behind">
+    <p class="cp-kicker">Bastidores</p>
+    <h2 id="cp-behind" class="cp-h2">O que não aparece, mas segura a loja</h2>
+    <ul class="cp-cards" role="list">
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-check-double"></i></span>
+      <h3>Pagamento conferido duas vezes</h3>
+      <p>O aviso do gateway só vale depois de uma segunda consulta.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-qrcode"></i></span>
+      <h3>PIX de reserva</h3>
+      <p>Se o gateway cair, o checkout gera um PIX próprio para o pedido.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon brands fa-bitcoin"></i></span>
+      <h3>USDT conferido na rede</h3>
+      <p>O hash da transação é checado em Tron, BSC ou Arbitrum.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-truck"></i></span>
+      <h3>Frete sem travar o banco</h3>
+      <p>Chamadas externas fora da transação e cotações em cache.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-shield-alt"></i></span>
+      <h3>Deploy com teste final</h3>
+      <p>O site só reabre se o teste depois da publicação passar.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-vial"></i></span>
+      <h3>130 arquivos de testes</h3>
+      <p>Checkout, pagamentos e pedidos cobertos por testes automatizados.</p>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Tecnologias -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-tech">
+    <p class="cp-kicker">Tecnologias</p>
+    <h2 id="cp-tech" class="cp-h2">Stack e integrações</h2>
+    <div class="cp-tech">
+     <div class="cp-tech-group">
+      <h3>Stack</h3>
+      <ul class="cp-chips" role="list">
+       <li><i class="icon brands fa-laravel" aria-hidden="true"></i>Laravel 12</li>
+       <li><i class="icon brands fa-php" aria-hidden="true"></i>PHP</li>
+       <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Livewire</li>
+       <li><i class="icon solid fa-database" aria-hidden="true"></i>MySQL</li>
+       <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Vite</li>
+       <li><i class="icon solid fa-network-wired" aria-hidden="true"></i>Nginx</li>
+      </ul>
+     </div>
+     <div class="cp-tech-group">
+      <h3>Integrações</h3>
+      <ul class="cp-chips" role="list">
+       <li><i class="icon solid fa-credit-card" aria-hidden="true"></i>InfinitePay</li>
+       <li><i class="icon brands fa-bitcoin" aria-hidden="true"></i>Binance e TronGrid</li>
+       <li><i class="icon solid fa-truck" aria-hidden="true"></i>SuperFrete</li>
+       <li><i class="icon solid fa-calculator" aria-hidden="true"></i>CoinGecko</li>
+       <li><i class="icon solid fa-store" aria-hidden="true"></i>Google Merchant</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+
+   <!-- Chamada final -->
+   <section class="cp-wrap" aria-labelledby="cp-cta-title">
+    <div class="cp-cta">
+     <div>
+      <h2 id="cp-cta-title" class="cp-cta-title">Tem um sistema para tirar do papel?</h2>
+      <p>Conte o que você precisa. Respondo pelo WhatsApp ou por e-mail.</p>
+     </div>
+     <div class="cp-actions">
+      <a
+       class="cp-button cp-button--primary"
+       href="https://wa.me/5511913438979?text=Ol%C3%A1%2C%20Guilherme!%20Vi%20o%20estudo%20de%20caso%20da%20Nerdola%20Miner%20e%20gostaria%20de%20conversar."
+       target="_blank"
+       rel="noopener noreferrer"
+      >
+       <i class="icon brands fa-whatsapp" aria-hidden="true"></i> Conversar no WhatsApp
+       <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+      <a class="cp-button" href="/#projetos">Ver outros projetos</a>
+     </div>
+    </div>
+   </section>
+  </main>
+
+  <footer class="cp-footer">
+   <div class="cp-wrap">
+    <p>&copy; 2026 Guilherme Estevam</p>
+   </div>
+  </footer>
+  <!-- Cloudflare Web Analytics (sem cookies) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "23a8490041d848aa8afbc4773ba75b97"}'></script>
+ </body>
+</html>

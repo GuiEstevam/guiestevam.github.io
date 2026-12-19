@@ -157,7 +157,15 @@ function createCaseStudy(project, index) {
     } else {
       note.textContent = hostOf(project.demoUrl);
     }
-    actions.append(button, note);
+    actions.append(button);
+    if (project.caseUrl) {
+      // Página própria do estudo de caso (mesma aba)
+      const caseLink = el('a', 'case-button', 'Ler estudo de caso');
+      caseLink.href = project.caseUrl;
+      caseLink.setAttribute('aria-label', `Ler o estudo de caso do ${project.name}`);
+      actions.append(caseLink);
+    }
+    actions.append(note);
     body.append(actions);
   }
 
