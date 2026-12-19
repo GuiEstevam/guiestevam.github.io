@@ -36,6 +36,7 @@ const PROJECT_CATALOG = [
    'Lembretes automáticos por WhatsApp',
   ],
   mobileImage: 'images/pontocorte-mobile.webp',
+  caseUrl: '/projetos/pontocorte/',
  },
  {
   id: 'nerdola-miner',

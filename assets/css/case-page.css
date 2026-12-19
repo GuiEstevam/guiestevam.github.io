@@ -554,6 +554,68 @@ a:focus-visible {
   color: var(--color-text-secondary);
 }
 
+/* Galeria de telas de celular (produto mobile-first) */
+
+.cp-gallery--phones {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  /* celulares em pé: sem limite, cada tela passaria da altura da janela */
+  max-width: 68rem;
+}
+
+.cp-gallery--phones .cp-gallery-item img {
+  border: 6px solid #05080c;
+  border-radius: 26px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.cp-gallery--phones .cp-gallery-link {
+  border-radius: 26px;
+}
+
+/* Planos (produto SaaS) */
+
+.cp-plans {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 14px;
+  background: var(--color-bg-secondary);
+}
+
+.cp-plan h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.cp-plan-seats {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-accent-primary);
+}
+
+.cp-plan p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+
+.cp-plan--highlight {
+  border-color: var(--color-accent-medium);
+}
+
 /* Bastidores */
 
 .cp-cards {
@@ -680,6 +742,10 @@ a:focus-visible {
 /* ---------- Telas menores ---------- */
 
 @media screen and (max-width: 1279px) {
+  .cp-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .cp-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -705,6 +771,10 @@ a:focus-visible {
 
   .cp-gallery {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-gallery--phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -755,6 +825,10 @@ a:focus-visible {
 }
 
 @media screen and (max-width: 479px) {
+  .cp-plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .cp-steps {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -764,4 +838,11 @@ a:focus-visible {
   .cp-button {
     transition: none;
   }
+}
+
+/* Nota curta abaixo de um bloco (ex.: dados fictícios nas telas) */
+.cp-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-tertiary, var(--color-text-secondary));
 }

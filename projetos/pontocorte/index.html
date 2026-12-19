@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark-mode">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PontoCorte, estudo de caso | Guilherme Estevam</title>
+  <meta
+   name="description"
+   content="Como o PontoCorte leva a agenda, o caixa e o atendimento de uma barbearia para o celular do balcão. SaaS feito do zero em Laravel."
+  />
+  <meta name="theme-color" content="#0a0f16" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="canonical" href="https://guiestevam.com.br/projetos/pontocorte/" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Guilherme Estevam, portfólio" />
+  <meta property="og:url" content="https://guiestevam.com.br/projetos/pontocorte/" />
+  <meta property="og:title" content="PontoCorte, estudo de caso" />
+  <meta
+   property="og:description"
+   content="SaaS para barbearias: agenda, encaixe, caixa do dia e agendamento online, tudo no celular do balcão."
+  />
+  <meta property="og:image" content="https://guiestevam.com.br/images/pontocorte.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+   rel="stylesheet"
+   href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+  <link rel="stylesheet" href="../../assets/css/case-page.css" />
+ </head>
+ <body>
+  <a class="cp-skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cp-topbar">
+   <div class="cp-wrap cp-topbar-inner">
+    <a class="cp-brand" href="/">
+     <span class="cp-brand-mark" aria-hidden="true">&lt;/&gt;</span> Guilherme Estevam
+    </a>
+    <a class="cp-back" href="/#projetos">
+     <i class="icon solid fa-arrow-left" aria-hidden="true"></i> <span>Voltar<span class="cp-back-long"> aos projetos</span></span>
+    </a>
+   </div>
+  </header>
+
+  <main id="conteudo">
+   <section class="cp-hero cp-wrap" aria-labelledby="cp-title">
+    <div class="cp-hero-text">
+     <p class="cp-eyebrow">Estudo de caso <span aria-hidden="true">·</span> SaaS</p>
+     <h1 id="cp-title" class="cp-title">PontoCorte</h1>
+     <p class="cp-lead">
+      Sistema para barbearias que cabe no celular do balcão. Agenda, encaixe, cobrança e caixa do dia no
+      mesmo lugar, sem caderno.
+     </p>
+
+     <dl class="cp-stats">
+      <div class="cp-stat">
+       <dt>4</dt>
+       <dd>planos, do grátis ao Premium</dd>
+      </div>
+      <div class="cp-stat">
+       <dt>70</dt>
+       <dd>arquivos de testes automatizados</dd>
+      </div>
+      <div class="cp-stat">
+       <dt>2026</dt>
+       <dd>no ar desde junho</dd>
+      </div>
+     </dl>
+
+     <div class="cp-actions">
+      <a class="cp-button cp-button--primary" href="https://app.pontocorte.com.br/" target="_blank" rel="noopener noreferrer">
+       Conhecer o PontoCorte <i class="icon solid fa-external-link-alt" aria-hidden="true"></i>
+       <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+      <span class="cp-host">app.pontocorte.com.br</span>
+     </div>
+    </div>
+
+    <figure class="cp-shot">
+     <img
+      src="/images/pontocorte.webp"
+      alt="Página inicial do PontoCorte no computador"
+      width="1280"
+      height="613"
+      decoding="async"
+     />
+    </figure>
+   </section>
+
+   <!-- Ficha rápida -->
+   <section class="cp-wrap cp-meta-wrap" aria-label="Ficha do projeto">
+    <ul class="cp-meta" role="list">
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-cut"></i></span>
+      <span class="cp-meta-label">Segmento</span>
+      <span class="cp-meta-value">Barbearias</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-user-cog"></i></span>
+      <span class="cp-meta-label">Meu papel</span>
+      <span class="cp-meta-value">Sozinho, do produto ao servidor</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-calendar-check"></i></span>
+      <span class="cp-meta-label">Status</span>
+      <span class="cp-meta-value">No ar, em piloto com a primeira barbearia</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon brands fa-laravel"></i></span>
+      <span class="cp-meta-label">Base</span>
+      <span class="cp-meta-value">Laravel 12, Livewire e MySQL</span>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Antes e depois -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-change">
+    <p class="cp-kicker">O problema</p>
+    <h2 id="cp-change" class="cp-h2">Do caderno para o celular</h2>
+    <div class="cp-compare">
+     <article class="cp-compare-card cp-compare-card--before" aria-labelledby="cp-before">
+      <header class="cp-compare-head">
+       <span class="cp-compare-icon" aria-hidden="true"><i class="icon solid fa-book"></i></span>
+       <h3 id="cp-before">Sem sistema</h3>
+      </header>
+      <ul role="list">
+       <li>Horário anotado no papel e passado a limpo depois.</li>
+       <li>Caixa somado à mão no fim do dia.</li>
+       <li>Comissão de cada barbeiro calculada na mão.</li>
+      </ul>
+     </article>
+     <span class="cp-compare-arrow" aria-hidden="true"><i class="icon solid fa-long-arrow-alt-right"></i></span>
+     <article class="cp-compare-card cp-compare-card--after" aria-labelledby="cp-after">
+      <header class="cp-compare-head">
+       <span class="cp-compare-icon" aria-hidden="true"><i class="icon solid fa-mobile-alt"></i></span>
+       <h3 id="cp-after">Com o PontoCorte</h3>
+      </header>
+      <ul role="list">
+       <li>Agenda de cada profissional no celular, com encaixe de quem chega.</li>
+       <li>O app soma Pix, dinheiro e cartão e o dono só confere a gaveta.</li>
+       <li>Comissão calculada sozinha em cada atendimento concluído.</li>
+      </ul>
+     </article>
+    </div>
+   </section>
+
+   <!-- Jornada do atendimento -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-journey">
+    <p class="cp-kicker">Um sábado no balcão</p>
+    <h2 id="cp-journey" class="cp-h2">O atendimento, passo a passo</h2>
+    <ol class="cp-steps" role="list">
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-link"></i></span>
+      <h3>Agendamento</h3>
+      <p>O cliente escolhe serviço, profissional e horário pelo link.</p>
+      <span class="cp-tag">Link da barbearia</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-door-open"></i></span>
+      <h3>Chegou</h3>
+      <p>Um toque registra quem chegou, com ou sem horário.</p>
+      <span class="cp-tag">Encaixe</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-stopwatch"></i></span>
+      <h3>Na cadeira</h3>
+      <p>Cronômetro do atendimento, com mais 15 minutos se precisar.</p>
+      <span class="cp-tag">Modo Cadeira</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-money-bill-wave"></i></span>
+      <h3>Cobrança</h3>
+      <p>Pix, dinheiro, cartão ou crédito do clube, até misturados.</p>
+      <span class="cp-tag">Desconto e clube</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-cash-register"></i></span>
+      <h3>Fechar o dia</h3>
+      <p>O valor da gaveta é comparado com o que o app somou.</p>
+      <span class="cp-tag">Caixa do dia</span>
+     </li>
+    </ol>
+   </section>
+
+   <!-- Telas -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-screens">
+    <p class="cp-kicker">Telas</p>
+    <h2 id="cp-screens" class="cp-h2">O sistema na mão do barbeiro</h2>
+    <div class="cp-gallery cp-gallery--phones">
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/pontocorte/home.webp" target="_blank" rel="noopener"><img src="/images/pontocorte/home.webp" alt="Tela inicial com o cliente na cadeira, o profissional e o botão de concluir" width="600" height="1298" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Início com quem está na cadeira e o resumo do dia.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/pontocorte/agenda.webp" target="_blank" rel="noopener"><img src="/images/pontocorte/agenda.webp" alt="Agenda do dia com filtro por profissional e cronômetro do atendimento em curso" width="600" height="1298" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Agenda por profissional, com o tempo restante do atendimento.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/pontocorte/agendar.webp" target="_blank" rel="noopener"><img src="/images/pontocorte/agendar.webp" alt="Agendamento online com a lista de serviços, duração e preço" width="600" height="1298" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Agendamento online, sem o cliente precisar de conta.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/pontocorte/financeiro.webp" target="_blank" rel="noopener"><img src="/images/pontocorte/financeiro.webp" alt="Relatório financeiro com faturamento, comissões, resultado e ticket médio" width="600" height="1298" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Financeiro com faturamento, comissões e ticket médio.</figcaption>
+     </figure>
+    </div>
+    <p class="cp-note">Telas de uma barbearia de demonstração, com dados fictícios.</p>
+   </section>
+
+   <!-- Planos -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-plans">
+    <p class="cp-kicker">Produto</p>
+    <h2 id="cp-plans" class="cp-h2">Cobrado por cadeira</h2>
+    <ul class="cp-plans" role="list">
+     <li class="cp-plan">
+      <h3>Grátis</h3>
+      <span class="cp-plan-seats">1 profissional</span>
+      <p>Agenda, caixa e agendamento online para começar.</p>
+     </li>
+     <li class="cp-plan">
+      <h3>Básico</h3>
+      <span class="cp-plan-seats">até 3 profissionais</span>
+      <p>Agendamentos sem limite por mês.</p>
+     </li>
+     <li class="cp-plan cp-plan--highlight">
+      <h3>Pro</h3>
+      <span class="cp-plan-seats">até 6 profissionais</span>
+      <p>Comissões, clube de assinatura e lembretes no WhatsApp.</p>
+     </li>
+     <li class="cp-plan">
+      <h3>Premium</h3>
+      <span class="cp-plan-seats">sem limite</span>
+      <p>Tudo do Pro, sem teto de profissionais nem de mensagens.</p>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Bastidores -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-behind">
+    <p class="cp-kicker">Bastidores</p>
+    <h2 id="cp-behind" class="cp-h2">O que não aparece, mas segura o sistema</h2>
+    <ul class="cp-cards" role="list">
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-lock"></i></span>
+      <h3>Uma barbearia não vê a outra</h3>
+      <p>Consulta sem barbearia definida não devolve nenhum dado.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-calendar-times"></i></span>
+      <h3>Sem horário duplicado</h3>
+      <p>Uma trava no banco impede dois clientes no mesmo horário do profissional.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-ticket-alt"></i></span>
+      <h3>Crédito do clube gasto uma vez</h3>
+      <p>Duas cobranças ao mesmo tempo não usam o mesmo crédito.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-percent"></i></span>
+      <h3>Comissão guardada no atendimento</h3>
+      <p>Mudar o percentual depois não altera atendimentos já concluídos.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-mobile-alt"></i></span>
+      <h3>Instala como aplicativo</h3>
+      <p>Abre direto da tela inicial do celular, sem loja de apps.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-vial"></i></span>
+      <h3>70 arquivos de testes</h3>
+      <p>Agenda, caixa, clube e planos cobertos por testes automatizados.</p>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Tecnologias -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-tech">
+    <p class="cp-kicker">Tecnologias</p>
+    <h2 id="cp-tech" class="cp-h2">Stack e integrações</h2>
+    <div class="cp-tech">
+     <div class="cp-tech-group">
+      <h3>Stack</h3>
+      <ul class="cp-chips" role="list">
+       <li><i class="icon brands fa-laravel" aria-hidden="true"></i>Laravel 12</li>
+       <li><i class="icon brands fa-php" aria-hidden="true"></i>PHP</li>
+       <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Livewire</li>
+       <li><i class="icon solid fa-database" aria-hidden="true"></i>MySQL</li>
+       <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Vite</li>
+       <li><i class="icon solid fa-mobile-alt" aria-hidden="true"></i>PWA</li>
+      </ul>
+     </div>
+     <div class="cp-tech-group">
+      <h3>Integrações</h3>
+      <ul class="cp-chips" role="list">
+       <li><i class="icon brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</li>
+       <li><i class="icon brands fa-node-js" aria-hidden="true"></i>Gateway próprio em Node</li>
+       <li><i class="icon solid fa-envelope" aria-hidden="true"></i>Brevo</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+
+   <!-- Chamada final -->
+   <section class="cp-wrap" aria-labelledby="cp-cta-title">
+    <div class="cp-cta">
+     <div>
+      <h2 id="cp-cta-title" class="cp-cta-title">Tem um sistema para tirar do papel?</h2>
+      <p>Conte o que você precisa. Respondo pelo WhatsApp ou por e-mail.</p>
+     </div>
+     <div class="cp-actions">
+      <a
+       class="cp-button cp-button--primary"
+       href="https://wa.me/5511913438979?text=Ol%C3%A1%2C%20Guilherme!%20Vi%20o%20estudo%20de%20caso%20do%20PontoCorte%20e%20gostaria%20de%20conversar."
+       target="_blank"
+       rel="noopener noreferrer"
+      >
+       <i class="icon brands fa-whatsapp" aria-hidden="true"></i> Conversar no WhatsApp
+       <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+      <a class="cp-button" href="/#projetos">Ver outros projetos</a>
+     </div>
+    </div>
+   </section>
+  </main>
+
+  <footer class="cp-footer">
+   <div class="cp-wrap">
+    <p>&copy; 2026 Guilherme Estevam</p>
+   </div>
+  </footer>
+  <!-- Cloudflare Web Analytics (sem cookies) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "23a8490041d848aa8afbc4773ba75b97"}'></script>
+ </body>
+</html>

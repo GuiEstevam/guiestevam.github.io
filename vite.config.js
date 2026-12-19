@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         nerdola: resolve(__dirname, 'projetos/nerdola-miner/index.html'),
+        pontocorte: resolve(__dirname, 'projetos/pontocorte/index.html'),
       },
     },
     // Copiar assets como estáticos
