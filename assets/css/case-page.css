@@ -846,3 +846,17 @@ a:focus-visible {
   font-size: 0.8125rem;
   color: var(--color-text-tertiary, var(--color-text-secondary));
 }
+
+/* Galeria em 2 colunas (ex.: 4 telas de computador em 2x2) */
+.cp-gallery--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  /* em telas largas, quatro telas grandes passariam de duas alturas de janela */
+  max-width: 84rem;
+}
+
+@media screen and (max-width: 767px) {
+  .cp-gallery--two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

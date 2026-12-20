@@ -5,6 +5,7 @@
  * caseStudy: posição entre os estudos de caso (1 = primeiro); sem o campo = lista compacta
  * summary / highlights / mobileImage: usados só nos estudos de caso
  * stats: até 3 números públicos ({ value, label }); no caso em destaque entram no lugar dos highlights
+ * highlightIcons: ícone (classes do Font Awesome) de cada highlight, na mesma ordem
  * caseUrl: página própria do estudo de caso (vira o link "Ler estudo de caso")
  * tagline: linha curta usada na lista compacta
  * linkLabel / linkNote: texto do botão do estudo de caso (padrão: "Visitar site")
@@ -21,7 +22,7 @@ const PROJECT_CATALOG = [
   category: 'SaaS',
   description:
    'SaaS de gestão integrada para barbearias de alto fluxo. Unifica agendamentos em tempo real, fluxo de caixa e lembretes automáticos por WhatsApp.',
-  outcome: 'Em produção na primeira barbearia, com agenda e caixa no mesmo sistema.',
+  outcome: 'A primeira barbearia já agenda clientes e fecha o caixa pelo app.',
   image: 'images/pontocorte.webp',
   demoUrl: 'https://app.pontocorte.com.br/',
   repoUrl: '',
@@ -35,6 +36,7 @@ const PROJECT_CATALOG = [
    'Fluxo de caixa',
    'Lembretes automáticos por WhatsApp',
   ],
+  highlightIcons: ['solid fa-calendar-check', 'solid fa-cash-register', 'brands fa-whatsapp'],
   mobileImage: 'images/pontocorte-mobile.webp',
   caseUrl: '/projetos/pontocorte/',
  },
@@ -74,7 +76,7 @@ const PROJECT_CATALOG = [
   category: 'E-commerce',
   description:
    'E-commerce de moda infantil com vitrine completa, carrinho, checkout via PIX, confirmação de pagamento e gestão de pedidos no painel administrativo.',
-  outcome: 'Loja da família em produção, da escolha das peças ao acompanhamento do pedido.',
+  outcome: 'Loja da família no ar, da escolha das peças ao acompanhamento do pedido.',
   image: 'images/pequeno-universo.webp',
   demoUrl: 'https://pequenouniversokids.com.br/',
   repoUrl: '',
@@ -119,7 +121,7 @@ const PROJECT_CATALOG = [
   category: 'Operação',
   description:
    'Sistema de gestão de frota com ficha por veículo, QR Code, checklist, sinistros e leitura de CRLV e CNH em PDF, em português, inglês e chinês.',
-  outcome: 'Cadastro, checklist e consulta da frota no mesmo sistema, em produção.',
+  outcome: 'As transportadoras atendidas pela B&RG fazem o checklist e conferem cada veículo pelo QR Code.',
   image: 'images/frota-segura.webp',
   demoUrl: 'https://frota.brginvestigacoes.com.br/',
   repoUrl: '',
@@ -127,12 +129,14 @@ const PROJECT_CATALOG = [
   updatedAt: '2026-11-01T00:00:00Z',
   featuredOrder: 3,
   caseStudy: 3,
+  caseUrl: '/projetos/frota-segura/',
   summary: 'Sistema web para a gestão de uma frota de veículos.',
   highlights: [
    'Ficha por veículo com QR Code',
    'Leitura de CRLV e CNH em PDF',
    'Interface em português, inglês e chinês',
   ],
+  highlightIcons: ['solid fa-qrcode', 'solid fa-file-pdf', 'solid fa-language'],
  },
  {
   id: 'atrio',

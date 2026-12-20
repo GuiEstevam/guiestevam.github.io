@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark-mode">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frota Segura, estudo de caso | Guilherme Estevam</title>
+  <meta
+   name="description"
+   content="Como o Frota Segura organiza a frota de várias empresas: QR Code em cada veículo, checklists, documentos lidos do PDF e três idiomas. Feito do zero em Python e Flask."
+  />
+  <meta name="theme-color" content="#0a0f16" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="canonical" href="https://guiestevam.com.br/projetos/frota-segura/" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Guilherme Estevam, portfólio" />
+  <meta property="og:url" content="https://guiestevam.com.br/projetos/frota-segura/" />
+  <meta property="og:title" content="Frota Segura, estudo de caso" />
+  <meta
+   property="og:description"
+   content="Gestão de frota com QR Code por veículo, checklists, alertas de vencimento e leitura de CRLV e CNH, em português, inglês e chinês."
+  />
+  <meta property="og:image" content="https://guiestevam.com.br/images/frota-segura.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+   rel="stylesheet"
+   href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+  <link rel="stylesheet" href="../../assets/css/case-page.css" />
+ </head>
+ <body>
+  <a class="cp-skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cp-topbar">
+   <div class="cp-wrap cp-topbar-inner">
+    <a class="cp-brand" href="/">
+     <span class="cp-brand-mark" aria-hidden="true">&lt;/&gt;</span> Guilherme Estevam
+    </a>
+    <a class="cp-back" href="/#projetos">
+     <i class="icon solid fa-arrow-left" aria-hidden="true"></i> <span>Voltar<span class="cp-back-long"> aos projetos</span></span>
+    </a>
+   </div>
+  </header>
+
+  <main id="conteudo">
+   <section class="cp-hero cp-wrap" aria-labelledby="cp-title">
+    <div class="cp-hero-text">
+     <p class="cp-eyebrow">Estudo de caso <span aria-hidden="true">·</span> Operação</p>
+     <h1 id="cp-title" class="cp-title">Frota Segura</h1>
+     <p class="cp-lead">
+      Sistema de frota da B&amp;RG, empresa de gestão de riscos, usado pelas transportadoras que ela atende.
+      Cada veículo ganha uma etiqueta de QR Code que mostra na hora se ele pode rodar.
+     </p>
+
+     <dl class="cp-stats">
+      <div class="cp-stat">
+       <dt>3</dt>
+       <dd>idiomas: português, inglês e chinês</dd>
+      </div>
+      <div class="cp-stat">
+       <dt>14</dt>
+       <dd>módulos que cada empresa contrata</dd>
+      </div>
+      <div class="cp-stat">
+       <dt>512</dt>
+       <dd>testes automatizados</dd>
+      </div>
+     </dl>
+
+     <div class="cp-actions">
+      <a class="cp-button cp-button--primary" href="https://frota.brginvestigacoes.com.br/" target="_blank" rel="noopener noreferrer">
+       Conhecer o sistema <i class="icon solid fa-external-link-alt" aria-hidden="true"></i>
+       <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+      <span class="cp-host">frota.brginvestigacoes.com.br</span>
+     </div>
+    </div>
+
+    <figure class="cp-shot">
+     <img
+      src="/images/frota-segura.webp"
+      alt="Página de apresentação do Frota Segura com a etiqueta de QR Code e os status liberado, em manutenção e bloqueado"
+      width="1280"
+      height="611"
+      decoding="async"
+     />
+     <img
+      class="cp-shot-phone"
+      src="/images/frota-segura-mobile.webp"
+      alt="Validação pública no celular mostrando o veículo liberado"
+      width="414"
+      height="815"
+      decoding="async"
+      loading="lazy"
+     />
+    </figure>
+   </section>
+
+   <!-- Ficha rápida -->
+   <section class="cp-wrap cp-meta-wrap" aria-label="Ficha do projeto">
+    <ul class="cp-meta" role="list">
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-truck"></i></span>
+      <span class="cp-meta-label">Segmento</span>
+      <span class="cp-meta-value">Transporte e gestão de riscos</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-user-cog"></i></span>
+      <span class="cp-meta-label">Meu papel</span>
+      <span class="cp-meta-value">Sozinho, do protótipo ao servidor</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon solid fa-calendar-check"></i></span>
+      <span class="cp-meta-label">Status</span>
+      <span class="cp-meta-value">No ar desde outubro de 2026, com várias empresas desde novembro</span>
+     </li>
+     <li class="cp-meta-item">
+      <span class="cp-meta-icon" aria-hidden="true"><i class="icon brands fa-python"></i></span>
+      <span class="cp-meta-label">Base</span>
+      <span class="cp-meta-value">Python, Flask e PostgreSQL</span>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Problema e solução -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-change">
+    <p class="cp-kicker">O problema</p>
+    <h2 id="cp-change" class="cp-h2">O veículo diz se pode sair</h2>
+    <div class="cp-compare">
+     <article class="cp-compare-card cp-compare-card--before" aria-labelledby="cp-before">
+      <header class="cp-compare-head">
+       <span class="cp-compare-icon" aria-hidden="true"><i class="icon solid fa-clipboard"></i></span>
+       <h3 id="cp-before">Na prancheta</h3>
+      </header>
+      <ul role="list">
+       <li>Checklist em papel, guardado longe de quem precisa.</li>
+       <li>Documento ou seguro vencido descoberto tarde.</li>
+       <li>Na portaria, ninguém sabe se o veículo pode sair.</li>
+      </ul>
+     </article>
+     <span class="cp-compare-arrow" aria-hidden="true"><i class="icon solid fa-long-arrow-alt-right"></i></span>
+     <article class="cp-compare-card cp-compare-card--after" aria-labelledby="cp-after">
+      <header class="cp-compare-head">
+       <span class="cp-compare-icon" aria-hidden="true"><i class="icon solid fa-qrcode"></i></span>
+       <h3 id="cp-after">Com o Frota Segura</h3>
+      </header>
+      <ul role="list">
+       <li>Checklist no sistema, com fotos e aprovação.</li>
+       <li>Vencimentos de documentos e seguros numa fila de alertas.</li>
+       <li>A etiqueta mostra se o veículo está liberado, em manutenção ou bloqueado.</li>
+      </ul>
+     </article>
+    </div>
+   </section>
+
+   <!-- Vida do veículo -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-journey">
+    <p class="cp-kicker">No dia a dia</p>
+    <h2 id="cp-journey" class="cp-h2">A vida de um veículo no sistema</h2>
+    <ol class="cp-steps" role="list">
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-file-pdf"></i></span>
+      <h3>Cadastro</h3>
+      <p>O PDF do CRLV-e preenche o formulário do veículo.</p>
+      <span class="cp-tag">Leitura de PDF</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-qrcode"></i></span>
+      <h3>Etiqueta</h3>
+      <p>Cada veículo ganha um QR Code próprio para colar na lataria.</p>
+      <span class="cp-tag">QR Code</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-clipboard-check"></i></span>
+      <h3>Checklist</h3>
+      <p>Inspeção antes e depois da viagem, com fotos e nota de aptidão.</p>
+      <span class="cp-tag">Pré e pós-viagem</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-wrench"></i></span>
+      <h3>Manutenção</h3>
+      <p>Ordem de serviço e verificação antes de o veículo voltar.</p>
+      <span class="cp-tag">Verificação</span>
+     </li>
+     <li class="cp-step">
+      <span class="cp-step-icon" aria-hidden="true"><i class="icon solid fa-shield-alt"></i></span>
+      <h3>Portaria</h3>
+      <p>Quem lê o QR vê o status e confere a placa, sem login.</p>
+      <span class="cp-tag">Validação pública</span>
+     </li>
+    </ol>
+   </section>
+
+   <!-- Telas -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-screens">
+    <p class="cp-kicker">Telas</p>
+    <h2 id="cp-screens" class="cp-h2">Quatro telas do painel</h2>
+    <div class="cp-gallery cp-gallery--two">
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/frota-segura/painel.webp" target="_blank" rel="noopener"><img src="/images/frota-segura/painel.webp" alt="Painel da frota com veículos ativos, em verificação, em manutenção e bloqueados" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Painel com o status de cada veículo da frota.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/frota-segura/pendencias.webp" target="_blank" rel="noopener"><img src="/images/frota-segura/pendencias.webp" alt="Fila de pendências e alertas com itens críticos, de atenção e pendentes" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Bloqueios, vencimentos e checklists reprovados numa fila só.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/frota-segura/checklists.webp" target="_blank" rel="noopener"><img src="/images/frota-segura/checklists.webp" alt="Central de checklists com totais de aprovados, com ressalva e reprovados e a lista de inspeções" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>Checklists com resultado, aptidão e validação técnica.</figcaption>
+     </figure>
+     <figure class="cp-gallery-item">
+      <a class="cp-gallery-link" href="/images/frota-segura/painel-zh.webp" target="_blank" rel="noopener"><img src="/images/frota-segura/painel-zh.webp" alt="O mesmo painel da frota com a interface em chinês simplificado" width="1280" height="800" loading="lazy" decoding="async" /><span class="visually-hidden"> (ampliar em nova aba)</span></a>
+      <figcaption>O mesmo painel em chinês, trocado por um clique.</figcaption>
+     </figure>
+    </div>
+    <p class="cp-note">Telas de uma transportadora de demonstração, com dados fictícios.</p>
+   </section>
+
+   <!-- Módulos -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-plans">
+    <p class="cp-kicker">Produto</p>
+    <h2 id="cp-plans" class="cp-h2">Uma plataforma, vários módulos</h2>
+    <ul class="cp-plans" role="list">
+     <li class="cp-plan">
+      <h3>Frota e operação</h3>
+      <span class="cp-plan-seats">veículos · motoristas · checklists</span>
+      <p>Cadastro, inspeções e manutenções de cada veículo.</p>
+     </li>
+     <li class="cp-plan">
+      <h3>Documentos</h3>
+      <span class="cp-plan-seats">CRLV · CNH · vencimentos</span>
+      <p>Arquivo central com versão e aviso de vencimento.</p>
+     </li>
+     <li class="cp-plan">
+      <h3>Riscos e seguros</h3>
+      <span class="cp-plan-seats">sinistros · multas · apólices</span>
+      <p>Ocorrências, seguros e o plano de riscos das viagens.</p>
+     </li>
+     <li class="cp-plan">
+      <h3>Gestão</h3>
+      <span class="cp-plan-seats">relatórios · CRM · auditoria</span>
+      <p>Relatórios em PDF, Excel e Word e trilha de quem fez o quê.</p>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Bastidores -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-behind">
+    <p class="cp-kicker">Bastidores</p>
+    <h2 id="cp-behind" class="cp-h2">Cada empresa isolada, cada dado protegido</h2>
+    <ul class="cp-cards" role="list">
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-lock"></i></span>
+      <h3>Cada empresa no seu espaço</h3>
+      <p>Schema e usuário próprios no banco: ler dados de outra empresa dá erro.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-file-pdf"></i></span>
+      <h3>CRLV e CNH lidos do PDF</h3>
+      <p>Os dados preenchem o formulário, e uma pessoa confere antes de salvar.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-mobile-alt"></i></span>
+      <h3>Login em duas etapas</h3>
+      <p>As contas da B&amp;RG, que veem todas as empresas, pedem senha e código do autenticador.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-user-shield"></i></span>
+      <h3>Tentativas limitadas</h3>
+      <p>Limite por rede e por conta, sem revelar se o CPF tem cadastro.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-language"></i></span>
+      <h3>Tradução sem vazar dados</h3>
+      <p>CPF, placa e telefone são trocados por marcadores antes de ir ao tradutor.</p>
+     </li>
+     <li class="cp-card">
+      <span class="cp-card-icon" aria-hidden="true"><i class="icon solid fa-vial"></i></span>
+      <h3>Consulta montada com texto é barrada</h3>
+      <p>Um teste falha se alguém montar SQL concatenando texto.</p>
+     </li>
+    </ul>
+   </section>
+
+   <!-- Tecnologias -->
+   <section class="cp-section cp-wrap" aria-labelledby="cp-tech">
+    <p class="cp-kicker">Tecnologias</p>
+    <h2 id="cp-tech" class="cp-h2">Stack e integrações</h2>
+    <div class="cp-tech">
+     <div class="cp-tech-group">
+      <h3>Stack</h3>
+      <ul class="cp-chips" role="list">
+       <li><i class="icon brands fa-python" aria-hidden="true"></i>Python</li>
+       <li><i class="icon solid fa-flask" aria-hidden="true"></i>Flask</li>
+       <li><i class="icon solid fa-database" aria-hidden="true"></i>PostgreSQL 16</li>
+       <li><i class="icon solid fa-language" aria-hidden="true"></i>Flask-Babel</li>
+       <li><i class="icon solid fa-network-wired" aria-hidden="true"></i>Nginx</li>
+       <li><i class="icon brands fa-github" aria-hidden="true"></i>GitHub Actions</li>
+      </ul>
+     </div>
+     <div class="cp-tech-group">
+      <h3>Integrações</h3>
+      <ul class="cp-chips" role="list">
+       <li><i class="icon solid fa-file-pdf" aria-hidden="true"></i>CRLV-e e CNH-e em PDF</li>
+       <li><i class="icon solid fa-building" aria-hidden="true"></i>BrasilAPI (CNPJ e CEP)</li>
+       <li><i class="icon solid fa-language" aria-hidden="true"></i>Tradução automática</li>
+       <li><i class="icon solid fa-file-excel" aria-hidden="true"></i>PDF, Excel e Word</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+
+   <!-- Chamada final -->
+   <section class="cp-wrap" aria-labelledby="cp-cta-title">
+    <div class="cp-cta">
+     <div>
+      <h2 id="cp-cta-title" class="cp-cta-title">Precisa controlar veículos, equipes ou equipamentos?</h2>
+      <p>Conte o que você precisa. Respondo pelo WhatsApp ou por e-mail.</p>
+     </div>
+     <div class="cp-actions">
+      <a
+       class="cp-button cp-button--primary"
+       href="https://wa.me/5511913438979?text=Ol%C3%A1%2C%20Guilherme!%20Vi%20o%20estudo%20de%20caso%20do%20Frota%20Segura%20e%20gostaria%20de%20conversar."
+       target="_blank"
+       rel="noopener noreferrer"
+      >
+       <i class="icon brands fa-whatsapp" aria-hidden="true"></i> Conversar no WhatsApp
+       <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+      <a class="cp-button" href="/#projetos">Ver outros projetos</a>
+     </div>
+    </div>
+   </section>
+  </main>
+
+  <footer class="cp-footer">
+   <div class="cp-wrap">
+    <p>&copy; 2026 Guilherme Estevam</p>
+   </div>
+  </footer>
+  <!-- Cloudflare Web Analytics (sem cookies) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "23a8490041d848aa8afbc4773ba75b97"}'></script>
+ </body>
+</html>

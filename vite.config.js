@@ -13,6 +13,7 @@ export default defineConfig({
         nerdola: resolve(__dirname, 'projetos/nerdola-miner/index.html'),
         pontocorte: resolve(__dirname, 'projetos/pontocorte/index.html'),
         pequenoUniverso: resolve(__dirname, 'projetos/pequeno-universo/index.html'),
+        frotaSegura: resolve(__dirname, 'projetos/frota-segura/index.html'),
       },
     },
     // Copiar assets como estáticos

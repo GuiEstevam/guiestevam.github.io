@@ -42,6 +42,28 @@ function externalLink(href, className, label, context) {
   return link;
 }
 
+// Ícone de cada tecnologia nas etiquetas de stack (o resto usa um ícone genérico)
+const STACK_ICONS = {
+  PHP: 'brands fa-php',
+  Laravel: 'brands fa-laravel',
+  Python: 'brands fa-python',
+  'Vue.js': 'brands fa-vuejs',
+  React: 'brands fa-react',
+  Docker: 'brands fa-docker',
+  MySQL: 'solid fa-database',
+  PostgreSQL: 'solid fa-database',
+  Flask: 'solid fa-flask',
+  Livewire: 'solid fa-bolt',
+  TailwindCSS: 'solid fa-wind',
+  Blade: 'solid fa-code',
+};
+
+function iconEl(classes) {
+  const icon = el('i', `icon ${classes}`);
+  icon.setAttribute('aria-hidden', 'true');
+  return icon;
+}
+
 function truncate(text, max = 90) {
   if (!text || text.length <= max) return text || '';
   return `${text.slice(0, max).replace(/\s+\S*$/, '')}…`;
@@ -52,12 +74,16 @@ function truncate(text, max = 90) {
 function createCaseMedia(project, index) {
   const media = el('div', 'case-media');
 
-  // A imagem também leva ao site; fica fora da ordem de tab (o botão já cumpre isso)
-  const shot = el(project.demoUrl ? 'a' : 'div', 'case-shot');
-  if (project.demoUrl) {
-    shot.href = project.demoUrl;
-    shot.target = '_blank';
-    shot.rel = 'noopener noreferrer';
+  // A imagem leva ao estudo de caso (ou ao site, sem estudo); fica fora da
+  // ordem de tab porque os botões já cumprem isso
+  const target = project.caseUrl || project.demoUrl;
+  const shot = el(target ? 'a' : 'div', 'case-shot');
+  if (target) {
+    shot.href = target;
+    if (!project.caseUrl) {
+      shot.target = '_blank';
+      shot.rel = 'noopener noreferrer';
+    }
     shot.tabIndex = -1;
     shot.setAttribute('aria-hidden', 'true');
   }
@@ -70,6 +96,7 @@ function createCaseMedia(project, index) {
   img.loading = index === 0 ? 'eager' : 'lazy';
   shot.append(img);
   media.append(shot);
+
 
   // O print do celular só acompanha o caso em destaque
   if (index === 0 && project.mobileImage) {
@@ -121,34 +148,60 @@ function createCaseStudy(project, index) {
     });
     body.append(stats);
   } else if (project.highlights?.length) {
-    const list = el('ul', 'case-highlights');
+    const list = el('ul', 'case-features');
     list.setAttribute('aria-label', 'O que foi desenvolvido');
-    project.highlights.forEach((item) => list.append(el('li', null, item)));
+    project.highlights.forEach((item, i) => {
+      const li = el('li', 'case-feature');
+      const icon = el('span', 'case-feature-icon');
+      icon.append(iconEl(project.highlightIcons?.[i] || 'solid fa-check'));
+      li.append(icon, el('span', null, item));
+      list.append(li);
+    });
     body.append(list);
   }
 
-  const facts = el('dl', 'case-facts');
   if (project.outcome) {
-    const row = el('div', 'case-fact');
-    row.append(el('dt', null, 'Resultado'), el('dd', null, project.outcome));
-    facts.append(row);
+    const outcome = el('div', 'case-outcome');
+    const icon = el('span', 'case-outcome-icon');
+    icon.append(iconEl('solid fa-chart-line'));
+    const text = el('p', 'case-outcome-text');
+    text.append(el('span', 'case-outcome-label', 'Resultado'), el('span', null, project.outcome));
+    outcome.append(icon, text);
+    body.append(outcome);
   }
+
   if (project.stack?.length) {
-    const row = el('div', 'case-fact');
-    row.append(el('dt', null, 'Stack'), el('dd', 'case-stack', project.stack.join(' · ')));
-    facts.append(row);
+    const stack = el('ul', 'case-chips');
+    stack.setAttribute('aria-label', 'Stack');
+    project.stack.forEach((name) => {
+      const li = el('li');
+      li.append(iconEl(STACK_ICONS[name] || 'solid fa-code'), document.createTextNode(name));
+      stack.append(li);
+    });
+    body.append(stack);
   }
-  body.append(facts);
 
   if (project.demoUrl) {
-    // Botão + endereço ao lado (ou o aviso de login, quando é um sistema fechado)
+    // Botões lado a lado: o estudo de caso é o principal (cheio) e o site,
+    // o secundário (contorno). Endereço ou aviso de login na linha de baixo.
     const actions = el('div', 'case-actions');
-    const button = externalLink(
+    const buttons = el('div', 'case-buttons');
+    if (project.caseUrl) {
+      const caseLink = el('a', 'case-button case-button--primary', 'Ler estudo de caso ');
+      caseLink.href = project.caseUrl;
+      caseLink.setAttribute('aria-label', `Ler o estudo de caso do ${project.name}`);
+      const arrow = el('i', 'icon solid fa-arrow-right');
+      arrow.setAttribute('aria-hidden', 'true');
+      caseLink.append(arrow);
+      buttons.append(caseLink);
+    }
+    const visit = externalLink(
       project.demoUrl,
-      index === 0 ? 'case-button case-button--primary' : 'case-button',
+      !project.caseUrl && index === 0 ? 'case-button case-button--primary' : 'case-button case-button--ghost',
       project.linkLabel || 'Visitar site',
       `do ${project.name}`
     );
+    buttons.append(visit);
     const note = el('span', 'case-link-note');
     if (project.linkNote) {
       const lock = el('i', 'icon solid fa-lock');
@@ -157,15 +210,7 @@ function createCaseStudy(project, index) {
     } else {
       note.textContent = hostOf(project.demoUrl);
     }
-    actions.append(button);
-    if (project.caseUrl) {
-      // Página própria do estudo de caso (mesma aba)
-      const caseLink = el('a', 'case-button', 'Ler estudo de caso');
-      caseLink.href = project.caseUrl;
-      caseLink.setAttribute('aria-label', `Ler o estudo de caso do ${project.name}`);
-      actions.append(caseLink);
-    }
-    actions.append(note);
+    actions.append(buttons, note);
     body.append(actions);
   }
 
