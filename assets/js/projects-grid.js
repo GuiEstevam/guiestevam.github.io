@@ -17,14 +17,6 @@ function el(tag, className, text) {
   return node;
 }
 
-function hostOf(url) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return '';
-  }
-}
-
 /**
  * Link externo. O texto visível vem primeiro; `context` (ex.: nome do projeto)
  * entra só para leitores de tela, junto com o aviso de nova aba.
@@ -98,32 +90,15 @@ function createCaseMedia(project, index) {
   media.append(shot);
 
 
-  // O print do celular só acompanha o caso em destaque
-  if (index === 0 && project.mobileImage) {
-    const phone = el('div', 'case-phone');
-    phone.setAttribute('aria-hidden', 'true');
-    const phoneImg = document.createElement('img');
-    phoneImg.src = project.mobileImage;
-    phoneImg.alt = '';
-    phoneImg.width = 414;
-    phoneImg.height = 830;
-    phoneImg.decoding = 'async';
-    phoneImg.loading = 'lazy';
-    phone.append(phoneImg);
-    media.append(phone);
-  }
-
   return media;
 }
 
 function createCaseStudy(project, index) {
-  // O primeiro caso (Nerdola Miner) é o destaque; os demais formam uma dupla
-  const article = el('article', index === 0 ? 'case case--featured' : 'case case--compact');
+  // O primeiro (Nerdola Miner) é o card grande do mosaico
+  const article = el('article', index === 0 ? 'case case--featured' : 'case');
   article.dataset.project = project.id;
   const headingId = `case-${project.id}`;
   article.setAttribute('aria-labelledby', headingId);
-
-  const body = el('div', 'case-body');
 
   const meta = el('p', 'case-meta');
   meta.append(
@@ -136,39 +111,8 @@ function createCaseStudy(project, index) {
 
   const summary = el('p', 'case-summary', project.summary || project.description);
 
+  const body = el('div', 'case-body');
   body.append(meta, title, summary);
-
-  if (index === 0 && project.stats?.length) {
-    // Destaque: números no lugar da lista de tópicos
-    const stats = el('dl', 'case-stats');
-    project.stats.forEach(({ value, label }) => {
-      const item = el('div', 'case-stat');
-      item.append(el('dt', 'case-stat-value', value), el('dd', 'case-stat-label', label));
-      stats.append(item);
-    });
-    body.append(stats);
-  } else if (project.highlights?.length) {
-    const list = el('ul', 'case-features');
-    list.setAttribute('aria-label', 'O que foi desenvolvido');
-    project.highlights.forEach((item, i) => {
-      const li = el('li', 'case-feature');
-      const icon = el('span', 'case-feature-icon');
-      icon.append(iconEl(project.highlightIcons?.[i] || 'solid fa-check'));
-      li.append(icon, el('span', null, item));
-      list.append(li);
-    });
-    body.append(list);
-  }
-
-  if (project.outcome) {
-    const outcome = el('div', 'case-outcome');
-    const icon = el('span', 'case-outcome-icon');
-    icon.append(iconEl('solid fa-chart-line'));
-    const text = el('p', 'case-outcome-text');
-    text.append(el('span', 'case-outcome-label', 'Resultado'), el('span', null, project.outcome));
-    outcome.append(icon, text);
-    body.append(outcome);
-  }
 
   if (project.stack?.length) {
     const stack = el('ul', 'case-chips');
@@ -183,7 +127,7 @@ function createCaseStudy(project, index) {
 
   if (project.demoUrl) {
     // Botões lado a lado: o estudo de caso é o principal (cheio) e o site,
-    // o secundário (contorno). Endereço ou aviso de login na linha de baixo.
+    // o secundário (contorno). Aviso de login ao lado, se houver.
     const actions = el('div', 'case-actions');
     const buttons = el('div', 'case-buttons');
     if (project.caseUrl) {
@@ -202,15 +146,14 @@ function createCaseStudy(project, index) {
       `do ${project.name}`
     );
     buttons.append(visit);
-    const note = el('span', 'case-link-note');
+    actions.append(buttons);
     if (project.linkNote) {
+      const note = el('span', 'case-link-note');
       const lock = el('i', 'icon solid fa-lock');
       lock.setAttribute('aria-hidden', 'true');
       note.append(lock, document.createTextNode(` ${project.linkNote}`));
-    } else {
-      note.textContent = hostOf(project.demoUrl);
+      actions.append(note);
     }
-    actions.append(buttons, note);
     body.append(actions);
   }
 

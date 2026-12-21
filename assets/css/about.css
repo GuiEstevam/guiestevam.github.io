@@ -16,9 +16,7 @@
 
 .about-bio {
   grid-column: 1 / span 7;
-  position: relative;
-  padding-left: clamp(1.25rem, 2vw, 2rem);
-  border-left: 2px solid var(--color-accent-primary);
+  align-self: center;
 }
 
 .about-bio p {

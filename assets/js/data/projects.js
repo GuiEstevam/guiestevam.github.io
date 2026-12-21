@@ -9,7 +9,7 @@
  * caseUrl: página própria do estudo de caso (vira o link "Ler estudo de caso")
  * tagline: linha curta usada na lista compacta
  * linkLabel / linkNote: texto do botão do estudo de caso (padrão: "Visitar site")
- *   e nota ao lado (padrão: o domínio do site)
+ *   e aviso opcional ao lado
  * production: false = acadêmico, de estudo ou em implantação (fora da contagem "Em produção")
  * status: selo curto na lista compacta (ex.: "Em implantação")
  * ready: false = ainda não exibir (ex.: sem screenshot)
@@ -30,7 +30,7 @@ const PROJECT_CATALOG = [
   updatedAt: '2026-07-01T00:00:00Z',
   featuredOrder: 2,
   caseStudy: 2,
-  summary: 'SaaS de gestão para barbearias de alto fluxo, com a rotina do salão em um só lugar.',
+  summary: 'Agenda, caixa e lembretes no mesmo app, para a barbearia largar a planilha.',
   highlights: [
    'Agendamentos em tempo real',
    'Fluxo de caixa',
@@ -54,7 +54,7 @@ const PROJECT_CATALOG = [
   updatedAt: '2026-04-15T00:00:00Z',
   featuredOrder: 1,
   caseStudy: 1,
-  summary: 'E-commerce especializado em hardwares de mineração de Bitcoin (ASICs).',
+  summary: 'Vendia mineradoras de Bitcoin pelo WhatsApp. Hoje o cliente compra direto no site.',
   highlights: [
    'Integração de pagamentos',
    'Catálogo estruturado de equipamentos',
@@ -71,7 +71,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'pequeno-universo',
-  tagline: 'Loja de moda infantil com checkout PIX e painel de pedidos',
+  tagline: 'Roupa de criança, da vitrine ao PIX, sem sair da loja',
   name: 'Pequeno Universo',
   category: 'E-commerce',
   description:
@@ -87,7 +87,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'whatsapp-api',
-  tagline: 'Microserviço FastAPI para notificações na Meta Cloud API',
+  tagline: 'Avisa o cliente sem mandar a mesma mensagem duas vezes',
   name: 'Conector WhatsApp API',
   category: 'Integração',
   description:
@@ -102,7 +102,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'ntinformatica',
-  tagline: 'Portal de captação para empresa de suporte de TI',
+  tagline: 'Por onde a empresa de TI recebe pedidos de suporte',
   name: 'NT Informática',
   category: 'Institucional',
   description:
@@ -130,7 +130,7 @@ const PROJECT_CATALOG = [
   featuredOrder: 3,
   caseStudy: 3,
   caseUrl: '/projetos/frota-segura/',
-  summary: 'Sistema web para a gestão de uma frota de veículos.',
+  summary: 'Aponte o celular para o QR Code e saiba na hora se o veículo pode rodar.',
   highlights: [
    'Ficha por veículo com QR Code',
    'Leitura de CRLV e CNH em PDF',
@@ -140,7 +140,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'atrio',
-  tagline: 'Chat interno com telefonia, busca e auditoria',
+  tagline: 'O chat e o ramal da empresa na mesma tela',
   name: 'Átrio',
   category: 'Operação',
   description:
@@ -155,7 +155,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'comanda',
-  tagline: 'Pedido do garçom à cozinha e ao caixa, ao vivo',
+  tagline: 'O garçom lança no celular e a cozinha vê na hora',
   name: 'Comanda',
   category: 'Operação',
   status: 'Em implantação',
@@ -172,7 +172,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'bucka',
-  tagline: 'Portaria e pátio com aviso aos setores em tempo real',
+  tagline: 'O caminhão chega no portão e o setor já fica sabendo',
   name: 'Portaria Bucka',
   category: 'Operação',
   status: 'Em implantação',
@@ -189,7 +189,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'lgf-contabilidade',
-  tagline: 'Site do escritório com guias sobre MEI e Simples',
+  tagline: 'Responde dúvidas de MEI e Simples antes da conversa',
   name: 'LGF Contabilidade',
   category: 'Institucional',
   description:
@@ -204,7 +204,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'transcende',
-  tagline: 'Site do estúdio com fluxo para escolher horário',
+  tagline: 'Yoga, massagem e terapia com horário escolhido no site',
   name: 'Transcende',
   category: 'Institucional',
   description:
@@ -219,7 +219,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'conecta-ifsp',
-  tagline: 'Site do projeto de extensão do IFSP Guarulhos',
+  tagline: 'Aproxima o IFSP Guarulhos do que a região precisa',
   name: 'Conecta IFSP',
   category: 'Extensão',
   description:
@@ -235,7 +235,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'horientando',
-  tagline: 'TCC que aproxima alunos e orientadores no IFSP',
+  tagline: 'Ajuda o aluno a achar o orientador certo para o TCC',
   name: 'Horientando',
   category: 'TCC',
   description:
@@ -251,7 +251,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'syncfinance',
-  tagline: 'Finanças compartilhadas entre duas pessoas',
+  tagline: 'As contas de duas pessoas num lugar só',
   name: 'SyncFinance',
   category: 'Open source',
   description:

@@ -16,7 +16,7 @@ export const EXPERIENCE_ITEMS = [
   endDate: null,
   current: true,
   description:
-   'Lojas, sites e sistemas sob medida para clientes diretos. Os trabalhos estão na seção Projetos.',
+   'Lojas, sites e sistemas sob medida, combinados direto com o cliente.',
   link: { href: '#projetos', label: 'Ver projetos' },
  },
  {

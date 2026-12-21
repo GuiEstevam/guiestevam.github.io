@@ -68,147 +68,45 @@
 
 /* ---------- Estudos de caso ---------- */
 
+/* Mosaico: Nerdola Miner grande à esquerda, os outros dois empilhados à direita */
 .projects-cases {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
-  row-gap: clamp(1.75rem, 3vw, 2.5rem);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 1.25vw, 1.5rem);
 }
 
 .case {
-  position: relative;
-  padding: clamp(1.5rem, 2.5vw, 2.5rem);
-  border-radius: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  min-width: 0;
   border: 1px solid var(--color-border-primary);
-  background: linear-gradient(
-    180deg,
-    rgba(22, 30, 43, 0.92) 0%,
-    rgba(15, 22, 33, 0.96) 100%
-  );
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+  transition: border-color 0.25s ease;
 }
 
 .case:hover {
   border-color: var(--color-border-secondary);
 }
 
-/* Destaque: imagem e texto lado a lado, ocupando a largura toda */
 .case--featured {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1.75rem, 3.5vw, 4rem);
-  align-items: center;
-  background:
-    radial-gradient(
-      680px 360px at 8% 0%,
-      rgba(34, 211, 238, 0.08),
-      transparent 65%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(22, 31, 45, 0.96) 0%,
-      rgba(15, 22, 33, 0.98) 100%
-    );
-  border-color: rgba(34, 211, 238, 0.22);
-}
-
-.case--featured:hover {
-  border-color: rgba(34, 211, 238, 0.38);
-}
-
-html:not(.dark-mode) .case {
-  background: linear-gradient(180deg, #ffffff 0%, #f6f8fa 100%);
-  box-shadow:
-    0 16px 36px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
-html:not(.dark-mode) .case--featured {
-  background:
-    radial-gradient(
-      680px 360px at 8% 0%,
-      rgba(14, 116, 144, 0.07),
-      transparent 65%
-    ),
-    linear-gradient(180deg, #ffffff 0%, #f3f7fa 100%);
-  border-color: rgba(14, 116, 144, 0.22);
-}
-
-.case--featured .case-media {
-  grid-column: 1 / span 7;
-  /* espaço para o celular que sai pela borda de baixo */
-  padding-bottom: 6%;
-}
-
-.case--featured .case-body {
-  grid-column: 8 / -1;
-}
-
-/* Dupla: imagem em cima, texto enxuto embaixo */
-.case--compact {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  min-width: 0;
-}
-
-.case--compact .case-body {
-  flex: 1;
-}
-
-.case--compact .case-actions {
-  margin-top: auto;
-  padding-top: 0.5rem;
-}
-
-/* Dupla: o texto usa a largura do card, alinhado com a imagem */
-.case--compact .case-summary {
-  max-width: none;
+  grid-row: 1 / span 2;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
 }
 
 .case-media {
   position: relative;
-}
-
-.case-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
   min-width: 0;
-}
-
-.case--compact .case-body {
-  gap: 1rem;
-}
-
-.case--compact .case-title {
-  font-size: clamp(1.625rem, 2.1vw, 2.375rem);
-}
-
-/* Dupla: faixa larga (~2,1:1), a proporção do print do PontoCorte;
-   centralizada, a tela de login da Frota cabe inteira */
-.case--compact .case-shot {
-  aspect-ratio: 21 / 10;
-}
-
-.case--compact .case-shot img {
-  object-position: center;
+  min-height: 100%;
 }
 
 .case-shot {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: 14px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border: 1px solid var(--color-border-primary);
-  background: var(--color-bg-secondary);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
 }
 
 .case-shot img {
@@ -216,40 +114,36 @@ html:not(.dark-mode) .case--featured {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  /* card estreito: mostra o lado direito do print (celular, QR Code) */
+  object-position: 97% center;
+  transition: transform 0.5s ease;
 }
 
-.case-phone {
-  position: absolute;
-  right: -3%;
-  bottom: 0;
-  width: 16%;
-  aspect-ratio: 414 / 830;
-  border-radius: clamp(12px, 1.4vw, 22px);
-  overflow: hidden;
-  border: clamp(3px, 0.35vw, 5px) solid #05080c;
-  outline: 1px solid var(--color-border-secondary);
-  background: #05080c;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+.case--featured .case-shot img {
+  object-position: center;
 }
 
-.case-phone img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+.case:hover .case-shot img {
+  transform: scale(1.025);
+}
+
+.case-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 1.6vw, 2rem);
 }
 
 .case-meta {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  align-self: stretch;
   gap: 0.75rem;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text-tertiary);
@@ -259,245 +153,29 @@ html:not(.dark-mode) .case--featured {
   color: var(--color-accent-primary);
 }
 
-.case-meta .case-index + .case-category::before {
-  content: '';
-  display: inline-block;
-  width: 1.5rem;
-  height: 1px;
-  margin-right: 0.75rem;
-  vertical-align: middle;
-  background: var(--color-border-secondary);
-}
-
 .case-title {
   margin: 0;
-  font-size: clamp(1.875rem, 3vw, 3.25rem);
+  font-size: clamp(1.5rem, 1.75vw, 2.125rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
+  text-align: left;
   color: var(--color-text-primary);
+}
+
+.case--featured .case-title {
+  font-size: clamp(1.75rem, 2.4vw, 2.875rem);
 }
 
 .case-summary {
-  max-width: 34rem;
   margin: 0;
-  font-size: clamp(1rem, 1.05vw, 1.1875rem);
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-}
-
-.case-highlights {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.case-highlights li {
-  position: relative;
-  margin: 0;
-  padding-left: 1.25rem;
-  font-size: clamp(0.9375rem, 0.95vw, 1.0625rem);
+  font-size: 1rem;
   line-height: 1.5;
-  color: var(--color-text-primary);
-}
-
-.case-highlights li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.65em;
-  width: 0.5rem;
-  height: 1px;
-  background: var(--color-accent-primary);
-}
-
-/* Números do caso em destaque */
-.case-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  width: 100%;
-  margin: 0.25rem 0 0;
-}
-
-.case-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  padding-left: 0.875rem;
-  border-left: 2px solid var(--color-accent-primary);
-}
-
-.case-stat-value {
-  margin: 0;
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--color-text-primary);
-}
-
-.case-stat-label {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.45;
   color: var(--color-text-secondary);
 }
 
-@media screen and (max-width: 479px) {
-  .case-stats {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .case-stat {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.75rem;
-  }
-
-  .case-stat-value {
-    flex: 0 0 4.25rem;
-  }
-}
-
-.case-facts {
-  display: grid;
-  gap: 0.875rem;
-  width: 100%;
-  max-width: 34rem;
-  margin: 0.25rem 0 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-border-primary);
-}
-
-.case-fact {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: baseline;
-}
-
-.case-fact dt {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-tertiary);
-}
-
-.case-fact dd {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--color-text-secondary);
-}
-
-.case-fact .case-stack {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--color-text-primary);
-}
-
-/* Imagem: leve zoom quando o card está em foco */
-.case-shot img {
-  transition: transform 0.5s ease;
-}
-
-.case:hover .case-shot img {
-  transform: scale(1.025);
-}
-
-/* O que foi desenvolvido: três mini-cards com ícone */
-.case-features {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.625rem;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.case-feature {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  margin: 0;
-  padding: 0.875rem;
-  border: 1px solid var(--color-border-primary);
-  border-radius: 12px;
-  background: var(--color-bg-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--color-text-primary);
-}
-
-.case-feature-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 8px;
-  background: var(--color-accent-muted);
-  color: var(--color-accent-primary);
-  font-size: 0.875rem;
-}
-
-/* Resultado: mesmo bloco dos mini-cards, deitado (ícone ao lado do texto) */
-.case-outcome {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  width: 100%;
-  padding: 0.875rem;
-  border: 1px solid var(--color-border-primary);
-  border-radius: 12px;
-  background: var(--color-bg-secondary);
-}
-
-.case--featured .case-outcome {
-  max-width: 34rem;
-}
-
-.case-outcome-icon {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 8px;
-  background: rgba(52, 211, 153, 0.12);
-  color: #34d399;
-  font-size: 0.9375rem;
-}
-
-.case-outcome-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--color-text-primary);
-}
-
-.case-outcome-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-tertiary);
-}
-
-html:not(.dark-mode) .case-outcome-icon {
-  color: #047857;
+.case--featured .case-summary {
+  font-size: clamp(1rem, 1.1vw, 1.1875rem);
 }
 
 /* Stack em etiquetas com ícone (mesmo estilo do Sobre) */
@@ -539,13 +217,13 @@ html:not(.dark-mode) .case-outcome-icon {
 html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
 
 /* Links externos (estudo de caso e lista) */
-/* Botões lado a lado + endereço do site embaixo */
+/* Botões lado a lado */
 .case-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 0.75rem;
+  margin-top: 0.375rem;
 }
 
 .case-buttons {
@@ -617,24 +295,12 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: var(--color-text-tertiary);
 }
 
 .case-link-note .icon {
   font-size: 0.7rem;
-}
-
-/* Imagem clicável: leve realce no hover */
-a.case-shot {
-  display: block;
-  border-bottom: 1px solid var(--color-border-primary);
-  transition: border-color 0.2s ease, transform 0.3s ease;
-}
-
-a.case-shot:hover {
-  border-color: var(--color-border-secondary);
-  transform: translateY(-3px);
 }
 
 .project-tile-link {
@@ -900,36 +566,120 @@ a.case-shot:hover {
 
 /* ---------- Tablet e celular ---------- */
 
-@media screen and (max-width: 1023px) {
-  .projects-cases {
-    grid-template-columns: minmax(0, 1fr);
+/* Mosaico em telas largas: aproxima o print para o lado direito,
+   sem o menu do topo nem sobra de texto ao lado do QR Code */
+@media screen and (min-width: 1680px) {
+  .case:not(.case--featured) .case-shot img {
+    transform: scale(1.17);
+    transform-origin: right bottom;
   }
 
-  .case--featured {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2rem;
+  .case:not(.case--featured):hover .case-shot img {
+    transform: scale(1.2);
   }
-
-  .case--featured .case-media,
-  .case--featured .case-body {
-    grid-column: 1 / -1;
-  }
-
-  .case-phone {
-    right: 3%;
-    width: 22%;
-  }
-
 }
 
-@media screen and (max-width: 767px) {
-  /* No celular o próprio aparelho já é o "mobile"; a tela grande basta */
-  .case-phone {
-    display: none;
+@media screen and (min-width: 1680px) and (max-width: 1839px) {
+  .case:not(.case--featured) {
+    grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr);
+  }
+}
+
+/* Mosaico em telas médias: botões menores para caberem lado a lado */
+@media screen and (min-width: 1440px) and (max-width: 1679px) {
+  .case:not(.case--featured) {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+  }
+
+  .case:not(.case--featured) .case-buttons {
+    gap: 0.5rem;
+  }
+
+  .case:not(.case--featured) .case-button {
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Notebook e tablet: Nerdola deitado em cima, os outros dois lado a lado embaixo */
+@media screen and (max-width: 1439px) {
+  .projects-cases {
+    grid-template-rows: none;
+  }
+
+  .case {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .case-body {
+    justify-content: flex-start;
   }
 
   .case-media {
-    padding-bottom: 0;
+    min-height: 0;
+    aspect-ratio: 21 / 10;
+  }
+
+  .case-actions {
+    margin-top: auto;
+    padding-top: 0.375rem;
+  }
+
+  .case--featured {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .case--featured .case-media {
+    aspect-ratio: auto;
+    min-height: 16rem;
+  }
+
+  .case--featured .case-body {
+    justify-content: center;
+  }
+
+  .case--featured .case-actions {
+    margin-top: 0;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .case-buttons {
+    gap: 0.5rem;
+  }
+
+  .case-button {
+    gap: 0.375rem;
+    padding: 0 0.625rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Tablet em pé: Nerdola com a imagem em cima, para não cortar o título do print */
+@media screen and (max-width: 899px) {
+  .case--featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case--featured .case-media {
+    aspect-ratio: 21 / 8;
+    min-height: 0;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .case--featured .case-media {
+    aspect-ratio: 21 / 10;
+    min-height: 0;
+  }
+
+  .projects-cases {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -941,22 +691,19 @@ a.case-shot:hover {
 }
 
 @media screen and (max-width: 479px) {
-  .case-fact {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
+  /* Os dois botões lado a lado */
+  .case-buttons {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
   }
 
-  .case-features {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .case-feature {
-    flex-direction: row;
-    align-items: center;
-    padding: 0.625rem 0.75rem;
-  }
-
-  .case-feature-icon {
-    flex: 0 0 auto;
+  .case-button {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0 0.5rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
   }
 }
