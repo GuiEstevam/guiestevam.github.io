@@ -155,7 +155,7 @@ const PROJECT_CATALOG = [
  },
  {
   id: 'comanda',
-  tagline: 'O garçom lança no celular e a cozinha vê na hora',
+  tagline: 'O garçom anota no celular e o pedido aparece na cozinha',
   name: 'Comanda',
   category: 'Operação',
   status: 'Em implantação',
