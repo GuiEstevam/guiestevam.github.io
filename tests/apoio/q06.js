@@ -20,15 +20,23 @@ export const TOASTS = {
 
 export const ENDPOINT_FALSO = 'https://contato.teste.invalid/enviar';
 
-/** Fixa o tema salvo antes de qualquer script da página rodar. */
+/**
+ * Fixa o tema salvo antes de qualquer script da página rodar.
+ * Com `null` não faz nada: cada teste já nasce num contexto novo, com
+ * localStorage vazio. (Um init script que apagasse a chave rodaria de novo a
+ * cada navegação, inclusive no reload, e anularia o teste de persistência.)
+ */
 export async function fixarTemaSalvo(page, valor) {
+  if (valor === null) return;
   await page.addInitScript(
-    ({ chave, valor: v }) => {
-      if (v === null) localStorage.removeItem(chave);
-      else localStorage.setItem(chave, v);
-    },
+    ({ chave, valor: v }) => localStorage.setItem(chave, v),
     { chave: CHAVE_TEMA, valor }
   );
+}
+
+/** O botão de tema que está visível no viewport atual (barra no desktop, gaveta no mobile). */
+export function toggleTemaVisivel(page) {
+  return page.locator(SELETOR_TOGGLE_TEMA).filter({ visible: true }).first();
 }
 
 /**
@@ -98,6 +106,23 @@ export async function preencher(form, dados = DADOS_VALIDOS) {
     await input.fill('');
     await input.fill(valor);
   }
+}
+
+/**
+ * O honeypot precisa existir para os robôs e sumir para as pessoas: fora da
+ * ordem de tab, fora da árvore de acessibilidade e fora da tela (ou com 1 px).
+ * `display: none` enfraqueceria a armadilha, por isso não exigimos `toBeHidden`.
+ */
+export async function honeypotInvisivelParaPessoas(input) {
+  const estado = await input.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    const escondidoParaLeitor = !!el.closest('[aria-hidden="true"]') || el.getAttribute('aria-hidden') === 'true';
+    const foraDoTab = el.tabIndex < 0 || cs.display === 'none' || cs.visibility === 'hidden';
+    const foraDaTela = cs.display === 'none' || cs.visibility === 'hidden' || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || (r.width <= 1 && r.height <= 1) || cs.opacity === '0';
+    return { escondidoParaLeitor, foraDoTab, foraDaTela, autocomplete: el.getAttribute('autocomplete') };
+  });
+  return estado;
 }
 
 /** Toast visível com o texto esperado (sistema global em toast.js). */
