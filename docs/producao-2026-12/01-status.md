@@ -39,9 +39,9 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 
 | ID | Tarefa | Estado | Observações |
 |---|---|---|---|
-| B-01 | Reescrever `rules.mdc` + `CLAUDE.md` | em andamento | |
-| B-02 | Fontes auto-hospedadas | pendente | |
-| B-03 | Performance de entrega | pendente | Lighthouse antes/depois com o QA |
+| B-01 | Reescrever `rules.mdc` + `CLAUDE.md` | integrado | Commit `46a9af4`. Pendente: atualizar o trecho de tema (D-2) e a localização do backlog no `CLAUDE.md` | |
+| B-02 | Fontes auto-hospedadas | integrado | Commit `a00a6fa`. 3 WOFF2 variáveis (66 kB), `scripts/build-fonts.py`, OFL junto. Verificado: zero `googleapis` no `dist`, preload com o mesmo hash do CSS | |
+| B-03 | Performance de entrega | em andamento | Lighthouse antes/depois com o QA |
 | B-04 | SEO dos casos (JSON-LD, OG JPG, sitemap `lastmod`) | pendente | |
 | B-05 | `404.html` no build | pendente | Depende do HTML do Front (F-06) |
 | B-06 | Deploy e CI (`check` no `deploy.yml`, README) | pendente | Depende do `npm run check` (Q-02) |
@@ -66,7 +66,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Branch | Revisão | Merge | `npm run check` | Build | Visual (390/1024/1440/1920) |
 |---|---|---|---|---|---|
 | Front | | | | | |
-| Back | | | | | |
+| Back (B-01, B-02) | ok | 23/12 | n/a (ainda não existe) | ok | ok em 1024 (fontes iguais) |
 | QA | | | | | |
 
 ## Decisões em aberto (dono do site)
@@ -84,6 +84,7 @@ Ordem de entrada: backlog original → F-09 e F-10/B-09 → F-11/B-10 por últim
 
 | Data | Tema | Decisão |
 |---|---|---|
+| 23/12 | Contrato do Worker de contato (B-09/F-10/Q-06) | `POST` JSON `{ nome (2-80), email (válido, ≤120), mensagem (10-2000), turnstileToken, site (honeypot vazio) }`. Respostas sempre JSON com `ok`: `200 {ok:true}`; `400 {ok:false, erro:"validacao", campos:{...}}` com mensagens em pt-BR; `403 erro:"turnstile"`; `429 erro:"limite"` (5 envios/IP/10 min); `500 erro:"envio"`; `405` para outros métodos. CORS só `https://guiestevam.com.br` (`ORIGENS_EXTRA` em `wrangler dev`). Toasts: 200 "Mensagem enviada. Respondo em breve."; 403 "Confirme que você não é um robô."; 429 "Muitas tentativas. Tente de novo em alguns minutos."; 500/rede "Não consegui enviar. Use o WhatsApp ou o e-mail." |
 | 23/12 | Campos em inglês nos dados (B-10/F-11) | Objeto `en: { ... }` dentro de cada item dos arquivos existentes (`projects.js`, `experience.js`, `education.js`), só com os campos que têm texto visível (`name` quando muda, `tagline`, `summary`, `description`, `outcome`, `status`, `period`, `role`, `title`, etc.). Sem arquivos `*.en.js`: evita duplicar ordem, `featuredOrder`, `ready` e `production` em dois lugares. A Front lê com um helper único (`textoDoItem(item, campo)`), que devolve `item.en?.[campo] ?? item[campo]` quando `document.documentElement.lang` começa com `en`. |
 | 23/12 | Script anti-flash do tema (F-09) | A Front escreve o script como arquivo-fonte `assets/js/theme-init.js` (não importado pelo Vite; é a fonte do que vai inline) e me manda o conteúdo final; a Back cola o mesmo conteúdo em `<script>` no `<head>` das 5 páginas (e da `en/` depois), logo após `<meta name="color-scheme">` e antes do primeiro `<link rel="stylesheet">`, com comentário apontando para o arquivo-fonte. Contrato: chave `localStorage` `tema` com valores `light`/`dark`; sem valor salvo, usa `prefers-color-scheme: light` quando o sistema indicar, senão `dark`; o HTML continua com `class="dark-mode"` fixo e o script só troca para `light-mode` quando for o caso; `try/catch` em volta do `localStorage`; no máximo ~12 linhas. |
 | 23/12 | Formulário testável sem Worker (F-10/Q-06) | `assets/js/config.js` exporta `CONTACT_ENDPOINT` e `TURNSTILE_SITE_KEY` vazios. O módulo do formulário lê primeiro `window.CONTATO_CONFIG` (`{ endpoint, turnstileSiteKey }`), se existir, e só então as constantes; o QA injeta esse objeto com `page.addInitScript` e intercepta o `POST` com `page.route`. O script do Turnstile só é carregado quando há site key. |
@@ -104,5 +105,6 @@ Preenchido ao fim da integração (feito × precisa do dono do site).
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: B-01 e B-02 revisadas e integradas (merge do branch do Back); contrato do Worker aprovado e repassado à Front e ao QA.
 - 23/12/2026: decisões do dono do site (D-1 sim, D-2 sim, D-3 não, D-4 sim) e tarefas F-09, F-10, F-11, B-09, B-10, Q-06 repassadas às sessões; backlog atualizado copiado.
 - 23/12/2026: as três sessões confirmaram branch e ordem de trabalho. Front: F-03 → F-01 → F-02 → F-06 → F-05 → F-04 → F-07 → F-08. Back: B-01 → B-02 → B-03 → B-04 → B-05 → B-07 → B-08 → B-06. QA: Q-01 → Q-02 → Q-03 → Q-05 → Q-04.
