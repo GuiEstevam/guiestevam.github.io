@@ -69,3 +69,14 @@ docs/                       design system e documentos de trabalho
 - `README.md`: scripts, deploy e requisitos.
 - `docs/producao-2026-12/00-analise-e-backlog.md` e `01-status.md`: análise técnica,
   backlog e status da rodada de produção de dezembro de 2026.
+
+## Economia de contexto
+- Uma sessão por sprint. Ao validar, escreva docs/handoff.md (decisões, arquivos alterados, pendências) e peça /clear.
+- Use Grep/Glob e leia só as linhas relevantes; não releia arquivos inteiros.
+- Exploração ampla de código vai para subagentes, que devolvem só a conclusão com caminhos e linhas.
+- Testes, builds e logs entram filtrados (só falhas, | tail -n 50, grep pelo erro).
+- Não cole JSON, dumps ou arquivos grandes; resuma e aponte o caminho.
+- Quando a sessão crescer, sugira /compact com foco.
+
+## Compact instructions
+Mantenha decisões, arquivos alterados e por quê, pendências e erros abertos. Descarte saídas de comando e leituras já usadas.
