@@ -322,8 +322,11 @@ function setupCarousel(list) {
   list.dataset.carousel = 'true';
 
   const buttons = nav.querySelectorAll('.projects-carousel-btn');
+  let frame = 0;
 
+  // Leituras de layout só dentro de requestAnimationFrame (uma por quadro)
   const update = () => {
+    frame = 0;
     const max = list.scrollWidth - list.clientWidth;
     nav.hidden = max <= 4;
     buttons.forEach((btn) => {
@@ -339,8 +342,12 @@ function setupCarousel(list) {
     });
   });
 
-  list.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  list.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
   list._updateCarousel = update;
   update();
 }

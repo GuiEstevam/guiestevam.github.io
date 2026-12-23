@@ -6,7 +6,7 @@
 import { initProjectsSection } from './projects-grid.js';
 import { renderPortfolioMetrics } from './portfolio-metrics.js';
 import './toast.js';
-import './scroll-animations.js';
+import './navigation.js';
 import './mobile-menu.js';
 import './darkmode.js';
 import './back-to-top.js';
