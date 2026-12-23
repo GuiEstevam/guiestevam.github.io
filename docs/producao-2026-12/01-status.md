@@ -25,7 +25,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 |---|---|---|---|
 | F-01 | Design system consolidado (`tokens.css`, migração, `!important` ≤ 5, sem ID) | pendente | Base: 108 `!important` hoje (78 em `custom.css`) |
 | F-02 | `docs/design-system.md` | pendente | |
-| F-03 | Correções visuais (Contato 1024, Sobre, hero sem `style=""`) | em andamento | |
+| F-03 | Correções visuais (Contato 1024, Sobre, hero sem `style=""`) | integrado | Commit `41ffee9`. Conferido no build: Sobre preenche a altura em 1024/1920 (cards em linha), Contato em 1024 com lista até 897 px e botão em 929, zero `style=""`, sem overflow em 390. `h1` do hero entra sem passar por `opacity: 0` (LCP) | |
 | F-04 | Filtro em "Outros projetos" | pendente | |
 | F-05 | Navegação entre estudos de caso + breadcrumb visual | pendente | JSON-LD do breadcrumb é do Back (B-04) |
 | F-06 | `404.html` | pendente | Back registra no `vite.config.js` (B-05) |
@@ -44,7 +44,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | B-03 | Performance de entrega | integrado | Commit `8ecb64b`. Preload das imagens de LCP (35 a 40 kB cada), `target: es2022`, polyfill de modulepreload desligado (JS 31,5 → 30,6 kB). Lighthouse antes/depois: aguardando números do Back e do QA | Lighthouse antes/depois com o QA |
 | B-04 | SEO dos casos (JSON-LD, OG JPG, sitemap `lastmod`) | integrado | Commit `92f192b`. `scripts/build-og-images.py` (5 JPG 1200×630, 55 a 64 kB), `scripts/build-sitemap.py` (`lastmod` do git), JSON-LD `BreadcrumbList` + `CreativeWork` validado (JSON parseável nas 4 páginas). Pendente no B-06: `fetch-depth: 0` no `deploy.yml` para o sitemap ter datas reais; validação externa (Rich Results/OG) com o QA | |
 | B-05 | `404.html` no build | integrado | Commit `d2f1ede`. Entrada `naoEncontrada` condicional a `existsSync`; vira fixa quando o F-06 chegar. `dist/404.html` ainda não existe |
-| B-06 | Deploy e CI (`check` no `deploy.yml`, README) | em revisão | Commit `edd1619` relatado pelo Back |
+| B-06 | Deploy e CI (`check` no `deploy.yml`, README) | integrado | Commit `edd1619`. `fetch-depth: 0`, Playwright condicional, sitemap gerado antes do check, `npm run check --if-present`, README reescrito, docs de tema corrigidas. Observação: build roda duas vezes no job (dentro do `check` e no passo Build) |
 | B-07 | Dados (`projects.js`) | integrado | Commit `7f562d5`. Campos sem uso removidos (`outcome`, `updatedAt`, `mobileImage`, `highlights`, `highlightIcons`, `stats`); `featuredOrder` 1 a 14 na mesma ordem; `countLiveProjects()` comentado, conferido em 8 |
 | B-08 | Scripts (`requirements.txt`, docstrings) | integrado | Commit `1a12496`. Atalhos npm pedidos ao QA: `icons`, `fonts`, `images`, `og`, `sitemap`, `resume` |
 | B-09 | Worker de contato em `worker/contato/` (sem deploy) | pendente | Liberada por D-1. Depois do backlog original |
@@ -54,7 +54,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 
 | ID | Tarefa | Estado | Observações |
 |---|---|---|---|
-| Q-01 | Auditoria inicial do `master` | em andamento | Preview do QA na porta 3113 (não 3103) |
+| Q-01 | Auditoria inicial do `master` | em revisão | Commit `4aa6162` com `qa/01-baseline.md` e 39 screenshots (8,5 MB). Pedido: refazer o commit sem os screenshots (ficam na pasta de notas compartilhada) antes do merge. Números no ar: home mobile perf 73, LCP 3,1 s, TBT 780 ms; Nerdola mobile 97; a11y 99/100; SEO 100; 15 defeitos (ver "Defeitos do Q-01") |
 | Q-02 | Testes Playwright + `npm run check` | pendente | |
 | Q-03 | `ci.yml` | pendente | |
 | Q-04 | Re-auditoria do branch de integração | pendente | Só quando Front e Back estiverem integrados |
@@ -65,11 +65,32 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 
 | Branch | Revisão | Merge | `npm run check` | Build | Visual (390/1024/1440/1920) |
 |---|---|---|---|---|---|
-| Front | | | | | |
 | Back (B-01, B-02) | ok | 23/12 | n/a (ainda não existe) | ok | ok em 1024 (fontes iguais) |
 | Back (B-03) | ok | 23/12 | n/a | ok | preloads conferidos no `dist` |
 | Back (B-04) | ok | 23/12 | n/a | ok | OG `home.jpg` e `nerdola-miner.jpg` conferidas |
-| QA | | | | | |
+| Back (B-05, B-06, B-07, B-08) | ok | 23/12 | n/a | ok | seção Projetos conferida após o catálogo novo |
+| Front (F-03) | ok | 23/12 | n/a | ok | 390, 1024, 1920 conferidos (Sobre, Contato) |
+| QA (Q-01) | ok | aguarda commit sem screenshots | | | |
+
+## Defeitos do Q-01 (baseline do `master`) e encaminhamento
+
+| ID | Sev. | Defeito | Encaminhado para | Estado |
+|---|---|---|---|---|
+| D-01 | Alta | Sem `404.html` | F-06 + B-05 | B-05 integrado; F-06 pendente |
+| D-02 | Alta | Google Fonts bloqueia render (~830 ms) | B-02 | integrado |
+| D-03 | Média | Sem landmark `<main>` | Front (`index.html`) | enviado |
+| D-04 | Média | 5 links com nome acessível diferente do texto visível | Front (`index.html`, `projects-grid.js`, `experience.js`) | enviado |
+| D-05 | Média | TBT 780 ms: reflow forçado em `projects-grid.js`, `scroll-animations.js`, `back-to-top.js` | Front (F-08) | enviado |
+| D-06 | Média | Imagens do carrossel e avatar sem `srcset` (358 KiB a mais no mobile) | Back (variantes `-640`/`-320`) + Front (`srcset`) | enviado aos dois |
+| D-07 | Média | Sobre a 1024 com vazio | F-03 | integrado |
+| D-08 | Média | Contato a 1024 × botão voltar ao topo | F-03 | integrado |
+| D-09 | Média | Zero testes e zero verificação em PR | Q-02, Q-03, B-06 | B-06 integrado; Q-02/Q-03 em andamento |
+| D-10 | Baixa | `div.about-stack` com `aria-labelledby`; `&` cru no `<title>` | Front (`section`) + Back (`<head>`) | enviado aos dois |
+| D-11 | Baixa | Travessão em `<title>`, `og:title`, description | Back (`<head>`) | enviado |
+| D-12 | Baixa | Nerdola em 320/390: maquete cobre o título da capa | Front (F-05, `case-page.css`) | enviado |
+| D-13 | Baixa | Grade 3+2 em 768 nos "cinco momentos" | Front (F-05) | enviado |
+| D-14 | Baixa | 108 `!important`, IDs em seletor, `#dark-mode-toggle` morto | F-01, F-08 | em andamento |
+| D-15 | Baixa | Sem preload da fonte do título | B-02 | integrado |
 
 ## Decisões em aberto (dono do site)
 
@@ -102,6 +123,8 @@ Ordem de entrada: backlog original → F-09 e F-10/B-09 → F-11/B-10 por últim
 | 23/12 | Front entra com `tokens.css` por `@import` em `base.css` (sem mexer no `<head>`). | Aprovado. |
 | 23/12 | Back registra `404.html` no `vite.config.js` de forma condicional até o HTML da Front existir. | Aprovado com ressalva: vira entrada fixa na integração. |
 | 23/12 | Front entrega texto e URLs do breadcrumb (F-05); Orquestração repassa ao Back para o JSON-LD (B-04). | Combinado. |
+| 23/12 | QA quer versionar 39 screenshots (8,5 MB) em `docs/producao-2026-12/qa/screenshots/`. | Negado: ficam na pasta de notas compartilhada; pasta entra no `.gitignore` (QA autorizada a editá-lo). |
+| 23/12 | Variantes de imagem para `srcset` (D-06): Back gera `public/images/<nome>-640.webp` e `guilherme-estevam-320.webp`; Front usa em `projects-grid.js` e no hero. | Combinado, nomes fixos. |
 
 ## Melhorias propostas
 
@@ -110,6 +133,7 @@ Preenchido ao fim da integração (feito × precisa do dono do site).
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: F-03 (Front) e B-05 a B-08 (Back) revisadas e integradas; Q-01 recebido (merge aguarda o commit sem screenshots); 15 defeitos da baseline encaminhados.
 - 23/12/2026: dono decidiu adiar o provedor de e-mail: formulário entra oculto (`CONTACT_ENDPOINT` vazio); sessões avisadas.
 - 23/12/2026: B-04 revisada e integrada; contrato do breadcrumb repassado à Front; Lighthouse parcial do Back registrado.
 - 23/12/2026: B-03 revisada e integrada. Infraestrutura Cloudflare do formulário criada pela coordenadora; valores repassados à Front, caso 503 à Front e ao QA.
