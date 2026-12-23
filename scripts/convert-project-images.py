@@ -7,6 +7,9 @@ Alvo: 1280x800 (16:10) com qualidade 82. Regras por arquivo:
   - fonte menor que o alvo: encaixa inteira no quadro, sem upscale, com fundo
     na cor média das bordas da captura;
   - padrão: corta ao centro no topo e redimensiona para 1280x800.
+Cada capa sai em duas larguras: <nome>.webp (1280) e <nome>-640.webp (para o
+srcset no celular). A foto do hero ganha guilherme-estevam-320.webp a partir
+da versão de 640 já publicada (mesmo enquadramento).
 Capturas novas entram em FILES; depois rode também build-og-images.py se a
 capa for de um estudo de caso.
 
@@ -53,6 +56,9 @@ CROP_BOX = {
     "pequeno-universo.png": (118, 0, 907, 493),  # 16:10 centralizado (logo + astronauta)
 }
 TARGET_W, TARGET_H = 1280, 800  # 16:10
+SMALL_W = 640  # variante para telas estreitas (srcset)
+HERO_PHOTO = OUT_DIR / "guilherme-estevam.webp"
+HERO_SMALL_W = 320
 TARGET_RATIO = TARGET_W / TARGET_H
 
 
@@ -97,6 +103,22 @@ def fit_width_native(img: Image.Image, trim: tuple = (0, 0, 0)) -> Image.Image:
     return img.resize((TARGET_W, round(h * TARGET_W / w)), Image.Resampling.LANCZOS)
 
 
+def save_small_variant(img: Image.Image, out: Path, width: int) -> None:
+    """Versão menor da mesma imagem, proporção mantida, para o srcset."""
+    small = img.resize((width, round(img.height * width / img.width)), Image.Resampling.LANCZOS)
+    small.save(out, "WEBP", quality=82, method=6)
+    print(f"  {out.name}: {out.stat().st_size / 1024:.1f} KB ({small.size[0]}x{small.size[1]})")
+
+
+def build_hero_variant() -> None:
+    """guilherme-estevam-320.webp a partir da foto de 640 já recortada."""
+    if not HERO_PHOTO.exists():
+        print(f"MISSING {HERO_PHOTO.name}")
+        return
+    with Image.open(HERO_PHOTO) as hero:
+        save_small_variant(hero.convert("RGB"), OUT_DIR / f"{HERO_PHOTO.stem}-{HERO_SMALL_W}.webp", HERO_SMALL_W)
+
+
 def main() -> None:
     for name in FILES:
         src = SRC_DIR / name
@@ -123,6 +145,8 @@ def main() -> None:
             final.save(out, "WEBP", quality=82, method=6)
             kb = out.stat().st_size / 1024
             print(f"{out.name}: {kb:.1f} KB ({w}x{h} -> {final.size[0]}x{final.size[1]})")
+            save_small_variant(final, OUT_DIR / f"{src.stem}-{SMALL_W}.webp", SMALL_W)
+    build_hero_variant()
 
 
 if __name__ == "__main__":
