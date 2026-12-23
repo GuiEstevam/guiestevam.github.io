@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { existsSync } from 'fs';
 import { resolve } from 'path';
 
 // Uma entrada por página HTML. Páginas novas (ex.: en/index.html) entram aqui;
@@ -9,7 +10,17 @@ const PAGINAS = {
   pontocorte: 'projetos/pontocorte/index.html',
   pequenoUniverso: 'projetos/pequeno-universo/index.html',
   frotaSegura: 'projetos/frota-segura/index.html',
+  // Página de erro do GitHub Pages: precisa sair em dist/404.html, na raiz.
+  naoEncontrada: '404.html',
 };
+
+// Só entra no build o que existe no disco: um HTML ainda não criado não
+// pode derrubar o build dos outros.
+const entradas = Object.fromEntries(
+  Object.entries(PAGINAS)
+    .filter(([, caminho]) => existsSync(resolve(__dirname, caminho)))
+    .map(([nome, caminho]) => [nome, resolve(__dirname, caminho)])
+);
 
 export default defineConfig({
   root: '.',
@@ -27,9 +38,7 @@ export default defineConfig({
     // case-page.css; fonts.css, compartilhado, vira um arquivo pequeno à parte.
     cssCodeSplit: true,
     rollupOptions: {
-      input: Object.fromEntries(
-        Object.entries(PAGINAS).map(([nome, caminho]) => [nome, resolve(__dirname, caminho)])
-      ),
+      input: entradas,
     },
     // Copiar assets como estáticos
     copyPublicDir: true,
