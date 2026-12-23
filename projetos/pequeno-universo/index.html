@@ -117,6 +117,13 @@
   <main id="conteudo">
    <section class="cp-hero cp-wrap" aria-labelledby="cp-title">
     <div class="cp-hero-text">
+     <nav class="cp-crumbs" aria-label="Caminho da página">
+      <ol>
+       <li><a href="/">Início</a></li>
+       <li><span class="cp-crumbs-sep" aria-hidden="true">›</span><a href="/#projetos">Projetos</a></li>
+       <li><span class="cp-crumbs-sep" aria-hidden="true">›</span><a href="/projetos/pequeno-universo/" aria-current="page">Pequeno Universo</a></li>
+      </ol>
+     </nav>
      <p class="cp-eyebrow">Estudo de caso <span aria-hidden="true">·</span> E-commerce</p>
      <h1 id="cp-title" class="cp-title">Pequeno Universo</h1>
      <p class="cp-lead">
@@ -155,6 +162,7 @@
       width="1280"
       height="800"
       decoding="async"
+      fetchpriority="high"
      />
      <img
       class="cp-shot-phone"
@@ -371,6 +379,26 @@
      </div>
     </div>
    </section>
+
+   <!-- Outros estudos de caso -->
+   <nav class="cp-wrap cp-neighbors" aria-label="Outros estudos de caso">
+    <a class="cp-neighbor cp-neighbor--prev" href="/projetos/frota-segura/">
+     <img src="/images/frota-segura-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async" />
+     <span class="cp-neighbor-body">
+      <span class="cp-neighbor-kind">Anterior</span>
+      <span class="cp-neighbor-name">Frota Segura</span>
+      <span class="cp-neighbor-text">Aponte o celular para o QR Code e saiba na hora se o veículo pode rodar.</span>
+     </span>
+    </a>
+    <a class="cp-neighbor cp-neighbor--next" href="/projetos/nerdola-miner/">
+     <img src="/images/nerdolaminer-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async" />
+     <span class="cp-neighbor-body">
+      <span class="cp-neighbor-kind">Próximo</span>
+      <span class="cp-neighbor-name">Nerdola Miner</span>
+      <span class="cp-neighbor-text">Vendia mineradoras de Bitcoin pelo WhatsApp. Hoje o cliente compra direto no site.</span>
+     </span>
+    </a>
+   </nav>
   </main>
 
   <footer class="cp-footer">
