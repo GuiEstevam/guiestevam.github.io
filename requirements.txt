@@ -1,0 +1,5 @@
+# Dependências dos scripts Python em scripts/ (pip install -r requirements.txt)
+# Python 3.12 ou mais novo.
+Pillow>=10.0        # convert-project-images.py, build-og-images.py
+fonttools>=4.40     # build-icons.py, build-fonts.py, build-og-images.py
+brotli>=1.1         # compressão WOFF2 usada pelo fontTools

@@ -1,3 +1,19 @@
+"""
+Converte as capturas de images-src/ nas capas WebP de public/images/.
+
+Alvo: 1280x800 (16:10) com qualidade 82. Regras por arquivo:
+  - CROP_BOX: recorta uma área da captura e redimensiona para a largura alvo;
+  - NATIVE_RATIO: mantém a proporção original (só apara bordas) e ajusta a largura;
+  - fonte menor que o alvo: encaixa inteira no quadro, sem upscale, com fundo
+    na cor média das bordas da captura;
+  - padrão: corta ao centro no topo e redimensiona para 1280x800.
+Capturas novas entram em FILES; depois rode também build-og-images.py se a
+capa for de um estudo de caso.
+
+Uso: python scripts/convert-project-images.py
+Precisa de: pip install -r requirements.txt (Pillow)
+"""
+
 from pathlib import Path
 from PIL import Image
 

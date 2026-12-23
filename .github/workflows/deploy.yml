@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Histórico completo: build-sitemap.py lê a data do último commit de cada página.
+          fetch-depth: 0
 
       - name: Configurar Node.js
         uses: actions/setup-node@v7
@@ -29,6 +32,21 @@ jobs:
 
       - name: Instalar dependências
         run: npm ci
+
+      - name: Instalar navegador do Playwright
+        # Só quando houver testes (playwright.config.js); npm run check precisa dele.
+        run: |
+          if [ -f playwright.config.js ]; then
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Gerar sitemap.xml com as datas do git
+        run: python3 scripts/build-sitemap.py
+
+      - name: Verificar (build + testes)
+        # npm run check = build + testes. Qualquer falha interrompe o job e
+        # nada é publicado. --if-present: enquanto o script não existir, só o build abaixo roda.
+        run: npm run check --if-present
 
       - name: Build (Vite)
         run: npm run build

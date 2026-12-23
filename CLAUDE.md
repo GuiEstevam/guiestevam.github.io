@@ -31,6 +31,7 @@ projetos/<slug>/index.html  estudos de caso (nerdola-miner, pontocorte, frota-se
 assets/css/                 estilos (um arquivo por área; case-page.css só nos casos)
 assets/fonts/               WOFF2 locais (Font Awesome subset + fontes de texto) e licença OFL
 assets/js/app.js            entry point; importa os módulos de interface
+assets/js/theme-init.js     fonte do script anti-flash do tema (colado inline no head)
 assets/js/data/             projects.js, experience.js, education.js (fonte única do conteúdo)
 public/                     copiado como está: imagens WebP, OG em images/og/, sitemap, robots, CNAME, currículo
 images-src/                 originais das capturas (fora do deploy)
@@ -44,8 +45,9 @@ docs/                       design system e documentos de trabalho
 
 1. **Idioma pt-BR** em código, comentários, commits e copy. Sem travessão (—) em texto
    visível. Sem "CLT/PJ". Frases curtas; cada informação em um lugar só.
-2. **Nada inline**: CSS em `assets/css/`, JS em `assets/js/`. Única exceção: JSON-LD no
-   `<head>`.
+2. **Nada inline**: CSS em `assets/css/`, JS em `assets/js/`. Duas exceções, só no
+   `<head>`: o JSON-LD e o script anti-flash do tema (cópia de `assets/js/theme-init.js`,
+   comentada).
 3. **CSS**: mobile-first com `min-width`; tokens e `clamp()`, sem número mágico; sem
    `!important` novo; sem ID em seletor novo; breakpoints 320, 390, 768, 1024, 1280, 1440,
    1920 (em FHD escalar tipografia e espaçamento).
@@ -65,5 +67,5 @@ docs/                       design system e documentos de trabalho
 - `.cursor/rules/responsive-layout.mdc` e `section-composition.mdc`: breakpoints e seções.
 - `docs/design-system.md`: tokens, tipografia, componentes e estados.
 - `README.md`: scripts, deploy e requisitos.
-- `docs/producao-2026-12/00-analise-e-backlog.md` (fora do git, só na máquina do dono):
-  análise técnica e backlog da rodada de produção de dezembro de 2026.
+- `docs/producao-2026-12/00-analise-e-backlog.md` e `01-status.md`: análise técnica,
+  backlog e status da rodada de produção de dezembro de 2026.
