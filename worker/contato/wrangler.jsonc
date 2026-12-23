@@ -1,0 +1,32 @@
+// Worker de contato do portfólio. Deploy: ver README.md nesta pasta.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "contato-portfolio",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // Variáveis públicas (não sensíveis). Segredos vão por `wrangler secret put`:
+  //   TURNSTILE_SECRET_KEY  (obrigatório)
+  //   RESEND_API_KEY        (só se o envio for pelo Resend)
+  "vars": {
+    // "dev" libera http://localhost:3000 no CORS; em produção fica "producao".
+    "AMBIENTE": "producao",
+    // Quem recebe as mensagens.
+    "EMAIL_DESTINO": "contato.estevamdelima@gmail.com",
+    // Remetente: precisa ser de um domínio verificado no provedor escolhido.
+    "EMAIL_REMETENTE": "Portfólio <contato@guiestevam.com.br>",
+    // Outras origens permitidas no CORS, separadas por vírgula (ex.: preview).
+    "ORIGENS_EXTRA": ""
+  },
+
+  // Limite de taxa por IP: 5 envios por minuto.
+  "ratelimits": [
+    { "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ]
+
+  // Cloudflare Email Sending: descomente quando guiestevam.com.br estiver no DNS
+  // da Cloudflare com o domínio de envio verificado. Sem este binding e sem
+  // RESEND_API_KEY o Worker responde 503.
+  // ,"send_email": [{ "name": "EMAIL" }]
+}

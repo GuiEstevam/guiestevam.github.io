@@ -1,0 +1,7 @@
+# Copie para .dev.vars (ignorado pelo git) para rodar `npx wrangler dev`.
+# Chave de teste do Turnstile que sempre aprova (documentação da Cloudflare):
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Opcional: chave do Resend para testar o envio de verdade.
+# RESEND_API_KEY=re_...
+# Em dev, libera http://localhost:3000 no CORS:
+AMBIENTE=dev
