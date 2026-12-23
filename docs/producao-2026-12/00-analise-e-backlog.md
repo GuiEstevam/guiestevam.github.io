@@ -130,13 +130,22 @@ Não há servidor. "Back" aqui é **build, deploy, SEO, performance de entrega, 
 
 ---
 
-## 5. Decisões reservadas ao dono do site (a coordenadora pergunta; a Orquestração aguarda a resposta)
+## 5. Decisões do dono do site (respondidas em 23/12/2026)
 
-| # | Decisão | Impacto | Recomendação |
+| # | Decisão | Resposta | Consequência |
 |---|---|---|---|
-| D-1 | Formulário de contato (Cloudflare Worker + Turnstile, sem custo) além de WhatsApp/e-mail? | Precisa de conta Cloudflare já existente (há Web Analytics) e de um Worker; manutenção pequena. | Sim, se quiser leads por e-mail; senão manter só WhatsApp/e-mail. |
-| D-2 | Alternância light/dark (hoje dark fixo)? | Trabalho de contraste em todas as seções; tokens light já existem. | Sim, com dark como padrão quando o sistema não indicar. |
-| D-3 | Seção de depoimentos? | Exige frases reais de Matheus (Nerdola), barbearia (PontoCorte), B&RG (Frota Segura). | Só quando houver pelo menos 2 depoimentos reais. |
-| D-4 | Versão em inglês? | Duplicar copy e manter em dois idiomas. | Não agora. |
+| D-1 | Formulário de contato | **Sim**, com Cloudflare Worker + Turnstile | Tarefas F-10 (interface) e B-09 (Worker) abaixo. O dono do site cria o Worker/Turnstile na conta dele e cola as chaves; a Back deixa tudo pronto e documentado. |
+| D-2 | Alternância light/dark | **Sim**, toggle na nav, dark como padrão | F-09 liberada. |
+| D-3 | Depoimentos | **Ainda não** | Fora desta rodada. Não criar componente. |
+| D-4 | Versão em inglês | **Sim**, home em `/en/` | Tarefas F-11, B-10 e Q-06 abaixo. Entra por último, depois de tudo o mais integrado. Estudos de caso continuam só em pt-BR. |
 
-Enquanto não houver resposta: F-09 e qualquer formulário/depoimento/inglês **não entram**. Todo o resto está liberado.
+### Tarefas adicionais decorrentes das decisões
+
+| ID | Sessão | Tarefa | Critério de aceite |
+|---|---|---|---|
+| F-09 | Front | Light mode (liberada): toggle sol/lua na nav (desktop e menu mobile), `prefers-color-scheme` como padrão quando não houver escolha salva, **dark como padrão** quando o sistema não indicar nada, persistência em `localStorage`, sem flash (único `<script>` inline permitido, no `<head>`, mínimo e comentado; a Back insere o script no `<head>`, a Front escreve o conteúdo e manda à Orquestração). Revisar contraste AA de todas as seções e dos 4 casos nos dois temas. | Toggle acessível (`aria-pressed`, rótulo), sem flash ao recarregar, contraste AA nos dois temas (QA confere com axe). |
+| F-10 | Front | **Formulário de contato** na seção Contato (nome, e-mail, mensagem, honeypot, widget Turnstile): validação client-side com mensagens em pt-BR, botão desabilitado durante envio, `window.showToast` para sucesso/erro, `aria-live` para erros, sem `alert`. Envia `POST` JSON para a URL do Worker definida em um único lugar (`assets/js/config.js`, exportando `CONTACT_ENDPOINT` e `TURNSTILE_SITE_KEY`, com valores vazios e comentário de onde pegar). Se a URL estiver vazia, o formulário fica oculto e só aparecem WhatsApp/e-mail (não quebrar o site antes do Worker existir). | Fluxo completo testável contra o Worker em `wrangler dev`; estados loading/sucesso/erro; acessível por teclado. |
+| F-11 | Front | **Home em inglês** `en/index.html` (`lang="en"`): mesma estrutura e CSS da home, copy traduzida com naturalidade (não literal), link "PT" / "EN" discreto na nav das duas versões, links para os estudos de caso com aviso "(in Portuguese)". A renderização via JS (projetos, trajetória) deve usar os textos em inglês do catálogo (ver B-10). Entra **por último**. | Página completa, sem texto em português fora dos nomes próprios; mesma nota de acessibilidade da home. |
+| B-09 | Back | **Worker de contato** em `worker/contato/` (`wrangler.jsonc`, `src/index.js`): recebe JSON, valida campos, verifica Turnstile no servidor (`siteverify`), limita taxa por IP (KV ou Rate Limiting binding), envia e-mail para o dono do site (Cloudflare Email Sending ou outro serviço gratuito; justificar a escolha) e responde JSON com CORS restrito a `https://guiestevam.com.br`. Segredos só em `wrangler secret`. `README` do worker com passo a passo de deploy e de criação do Turnstile. **Não fazer deploy** na conta do dono: ele faz. | `wrangler dev` funciona localmente com variáveis de teste; testes de validação; nada de segredo no repositório. |
+| B-10 | Back | **Suporte a inglês nos dados e no head:** campos `en` (ou estrutura equivalente, decidir com a Front via Orquestração) em `projects.js`, `experience.js`, `education.js` para nome/tagline/summary/descrição/períodos; `<head>` de `en/index.html` (meta, OG, JSON-LD em inglês), `hreflang` pt-BR/en/x-default nas duas homes, `en/` no `sitemap.xml`, entrada `en` no `vite.config.js`. Entra por último, junto com F-11. | `npx vite build` gera `dist/en/index.html`; hreflang válido. |
+| Q-06 | QA | Testes para: toggle de tema (persistência e ausência de flash), formulário (validação, estados, mock do endpoint), `en/index.html` (carrega, sem console error, hreflang presente), contraste nos dois temas. | Incluídos em `npm run check`. |

@@ -31,7 +31,9 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | F-06 | `404.html` | pendente | Back registra no `vite.config.js` (B-05) |
 | F-07 | Folha de impressão | pendente | |
 | F-08 | Simplificar `back-to-top.js`; `scroll-animations.js` → `navigation.js` | pendente | |
-| F-09 | Light mode | bloqueado | Aguarda D-2 |
+| F-09 | Light mode (toggle na nav, dark padrão, sem flash) | pendente | Liberada por D-2. Script anti-flash: Front escreve, Back insere no `<head>` (ver "Decisões da Orquestração") |
+| F-10 | Formulário de contato (Turnstile, `assets/js/config.js`, oculto sem endpoint) | pendente | Liberada por D-1. Depois do backlog original. Testável contra o Worker em `wrangler dev` |
+| F-11 | Home em inglês `en/index.html` | pendente | Liberada por D-4. Por último, junto com B-10 |
 
 ## Back
 
@@ -45,6 +47,8 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | B-06 | Deploy e CI (`check` no `deploy.yml`, README) | pendente | Depende do `npm run check` (Q-02) |
 | B-07 | Dados (`projects.js`) | pendente | |
 | B-08 | Scripts (`requirements.txt`, docstrings) | pendente | Atalhos em `package.json` via QA |
+| B-09 | Worker de contato em `worker/contato/` (sem deploy) | pendente | Liberada por D-1. Depois do backlog original |
+| B-10 | Inglês nos dados e no `<head>` (`hreflang`, sitemap, `vite.config.js`) | pendente | Liberada por D-4. Por último, junto com F-11. Estrutura: `en: {...}` por item (ver "Decisões da Orquestração") |
 
 ## QA
 
@@ -55,6 +59,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Q-03 | `ci.yml` | pendente | |
 | Q-04 | Re-auditoria do branch de integração | pendente | Só quando Front e Back estiverem integrados |
 | Q-05 | Checklist de produção | pendente | |
+| Q-06 | Testes de tema, formulário e `/en/` | pendente | Entram no `npm run check` conforme as funcionalidades chegam |
 
 ## Integração
 
@@ -68,10 +73,20 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 
 | # | Decisão | Estado |
 |---|---|---|
-| D-1 | Formulário de contato | aguardando |
-| D-2 | Light/dark | aguardando (bloqueia F-09) |
-| D-3 | Depoimentos | aguardando |
-| D-4 | Versão em inglês | aguardando |
+| D-1 | Formulário de contato | **Sim** (Cloudflare Worker + Turnstile; o dono cria Worker e Turnstile na conta dele) → F-10, B-09 |
+| D-2 | Light/dark | **Sim** (toggle na nav, dark como padrão) → F-09 |
+| D-3 | Depoimentos | **Ainda não** (fora desta rodada) |
+| D-4 | Versão em inglês | **Sim** (home em `/en/`, por último; casos só em pt-BR) → F-11, B-10, Q-06 |
+
+Ordem de entrada: backlog original → F-09 e F-10/B-09 → F-11/B-10 por último.
+
+## Decisões da Orquestração
+
+| Data | Tema | Decisão |
+|---|---|---|
+| 23/12 | Campos em inglês nos dados (B-10/F-11) | Objeto `en: { ... }` dentro de cada item dos arquivos existentes (`projects.js`, `experience.js`, `education.js`), só com os campos que têm texto visível (`name` quando muda, `tagline`, `summary`, `description`, `outcome`, `status`, `period`, `role`, `title`, etc.). Sem arquivos `*.en.js`: evita duplicar ordem, `featuredOrder`, `ready` e `production` em dois lugares. A Front lê com um helper único (`textoDoItem(item, campo)`), que devolve `item.en?.[campo] ?? item[campo]` quando `document.documentElement.lang` começa com `en`. |
+| 23/12 | Script anti-flash do tema (F-09) | A Front escreve o script como arquivo-fonte `assets/js/theme-init.js` (não importado pelo Vite; é a fonte do que vai inline) e me manda o conteúdo final; a Back cola o mesmo conteúdo em `<script>` no `<head>` das 5 páginas (e da `en/` depois), logo após `<meta name="color-scheme">` e antes do primeiro `<link rel="stylesheet">`, com comentário apontando para o arquivo-fonte. Contrato: chave `localStorage` `tema` com valores `light`/`dark`; sem valor salvo, usa `prefers-color-scheme: light` quando o sistema indicar, senão `dark`; o HTML continua com `class="dark-mode"` fixo e o script só troca para `light-mode` quando for o caso; `try/catch` em volta do `localStorage`; no máximo ~12 linhas. |
+| 23/12 | Formulário testável sem Worker (F-10/Q-06) | `assets/js/config.js` exporta `CONTACT_ENDPOINT` e `TURNSTILE_SITE_KEY` vazios. O módulo do formulário lê primeiro `window.CONTATO_CONFIG` (`{ endpoint, turnstileSiteKey }`), se existir, e só então as constantes; o QA injeta esse objeto com `page.addInitScript` e intercepta o `POST` com `page.route`. O script do Turnstile só é carregado quando há site key. |
 
 ## Pedidos de arquivo entre sessões
 
@@ -89,4 +104,5 @@ Preenchido ao fim da integração (feito × precisa do dono do site).
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: decisões do dono do site (D-1 sim, D-2 sim, D-3 não, D-4 sim) e tarefas F-09, F-10, F-11, B-09, B-10, Q-06 repassadas às sessões; backlog atualizado copiado.
 - 23/12/2026: as três sessões confirmaram branch e ordem de trabalho. Front: F-03 → F-01 → F-02 → F-06 → F-05 → F-04 → F-07 → F-08. Back: B-01 → B-02 → B-03 → B-04 → B-05 → B-07 → B-08 → B-06. QA: Q-01 → Q-02 → Q-03 → Q-05 → Q-04.
