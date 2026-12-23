@@ -12,10 +12,15 @@ const PAGINAS = {
   frotaSegura: 'projetos/frota-segura/index.html',
   // Página de erro do GitHub Pages: precisa sair em dist/404.html, na raiz.
   naoEncontrada: '404.html',
+  // Home em inglês.
+  en: 'en/index.html',
 };
 
 // Só entra no build o que existe no disco: um HTML ainda não criado não
-// pode derrubar o build dos outros.
+// pode derrubar o build dos outros. ATENÇÃO: isso vale só durante o
+// desenvolvimento em paralelo. Depois da integração, 404.html e en/index.html
+// passam a entradas fixas (sem existsSync): se um arquivo sumir, o build deve
+// quebrar, e não publicar o site em silêncio sem a página.
 const entradas = Object.fromEntries(
   Object.entries(PAGINAS)
     .filter(([, caminho]) => existsSync(resolve(__dirname, caminho)))
