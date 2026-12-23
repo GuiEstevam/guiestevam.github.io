@@ -133,3 +133,23 @@ Sem overflow-x; sem erro de JS; todos os links externos com `noopener noreferrer
 
 - Screenshots (fora do git, por decisão da Orquestração: 8,5 MB de binários não entram no histórico): pasta compartilhada das sessões, `C:\Users\Guilherme\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_c4bc5e07-3950-4be9-bbfd-92475635e203\qa\screenshots\baseline\`. Arquivos `<pagina>-<largura>.webp` (página inteira), mais `home-<largura>-contato-viewport.webp` e `home-390-menu-aberto.webp`. Para regerar: `npx vite build`, `npx vite preview --port 3113` e o script de auditoria da sessão QA.
 - Relatórios JSON do Lighthouse e do axe ficaram fora do git (pasta temporária da sessão); os números estão nas tabelas acima.
+
+## 10. Dívida de CSS (critérios de aceite do F-01, antes/depois no Q-04)
+
+Contagem feita em 23/12/2026 no `master` (`dd373ac`). `!important` conta ocorrências fora de comentários; `grep -c '!important' assets/css/*.css` dá 108 linhas (2 estão em comentários). "Regras com ID" conta cada bloco cujo seletor usa `#id`.
+
+| Arquivo | `!important` | Regras com ID | IDs usados |
+|---|---|---|---|
+| about.css | 0 | 0 | |
+| base.css | 1 | 0 | |
+| case-page.css | 1 | 0 | |
+| custom.css | 78 | 16 | `#dark-mode-toggle` 8, `#main` 5, `#main-navigation` 1, `#wrapper` 1 |
+| dev-theme.css | 13 | 29 | `#hero` 25, `#main-navigation` 8, `#projetos` 3, `#sobre` 3 |
+| hero.css | 9 | 14 | `#hero` 15 |
+| icons.css | 0 | 0 | |
+| projects.css | 2 | 9 | `#projetos` 9 |
+| sections.css | 2 | 4 | `#contato` 3, `#footer` 2 |
+| toast.css | 0 | 0 | |
+| **Total** | **106** | **72** | 10 IDs distintos: `#hero` 40, `#projetos` 12, `#main-navigation` 9, `#dark-mode-toggle` 8 (elemento não existe), `#contato` 7, `#main` 5, `#footer` 4, `#sobre` 3, `#wrapper` 1, `#header` 1 |
+
+Metas do F-01: `!important` ≤ 5 (cada um comentado) e zero ID em seletor novo.
