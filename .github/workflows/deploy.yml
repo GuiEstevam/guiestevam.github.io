@@ -49,7 +49,12 @@ jobs:
         run: npm run check --if-present
 
       - name: Build (Vite)
-        run: npm run build
+        # npm run check já faz o build (vite build && lint:html && test:worker && playwright test);
+        # este passo só roda enquanto o script check não existir no package.json.
+        run: |
+          if [ "$(npm pkg get scripts.check)" = "{}" ]; then
+            npm run build
+          fi
 
       - name: Upload do artefato
         uses: actions/upload-pages-artifact@v5
