@@ -92,440 +92,423 @@
  </head>
  <body class="is-preload">
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
-  <!-- Wrapper -->
-  <div id="wrapper">
-   <!-- Main -->
-   <div id="main">
-    <div class="inner">
-     <!-- Navigation - Menu Fixo -->
-     <nav
-      id="main-navigation"
-      class="sticky-nav"
-      role="navigation"
-      aria-label="Navegação principal"
-     >
-      <div class="nav-container">
-       <a href="#hero" class="logo" aria-label="Ir para início"
-        ><span class="logo-mark font-mono" aria-hidden="true">&lt;/&gt;</span
-        ><strong>Guilherme Estevam</strong></a
-       >
-       <button
-        class="menu-toggle"
-        aria-label="Abrir menu"
-        aria-expanded="false"
-        aria-controls="nav-menu"
-        type="button"
-       >
-        <span class="menu-toggle-icon">
-         <i class="icon solid fa-bars" aria-hidden="true"></i>
-        </span>
-       </button>
-       <ul class="nav-menu" id="nav-menu">
-        <li class="nav-link-item--mobile-only">
-         <a href="#hero" class="nav-link" aria-label="Ir para início">
-          <i class="icon solid fa-home nav-link-icon" aria-hidden="true"></i>
-          <span>Início</span>
+  <!-- Navegação fixa -->
+  <nav
+   id="main-navigation"
+   class="site-nav"
+   aria-label="Navegação principal"
+  >
+   <div class="nav-container">
+    <a href="#hero" class="logo"
+     ><span class="logo-mark" aria-hidden="true">&lt;/&gt;</span
+     ><strong>Guilherme Estevam</strong><span class="visually-hidden">, ir para o início</span></a
+    >
+    <button
+     class="menu-toggle"
+     aria-label="Abrir menu"
+     aria-expanded="false"
+     aria-controls="nav-menu"
+     type="button"
+    >
+     <span class="menu-toggle-icon">
+      <i class="icon solid fa-bars" aria-hidden="true"></i>
+     </span>
+    </button>
+    <ul class="nav-menu" id="nav-menu">
+     <li class="nav-link-item--mobile-only">
+      <a href="#hero" class="nav-link" aria-label="Ir para início">
+       <i class="icon solid fa-home nav-link-icon" aria-hidden="true"></i>
+       <span>Início</span>
+      </a>
+     </li>
+     <li>
+      <a href="#projetos" class="nav-link" aria-label="Ir para projetos">
+       <i class="icon fa-folder-open nav-link-icon" aria-hidden="true"></i>
+       <span>Projetos</span>
+      </a>
+     </li>
+     <li>
+      <a href="#sobre" class="nav-link" aria-label="Ir para sobre">
+       <i class="icon fa-user nav-link-icon" aria-hidden="true"></i>
+       <span>Sobre</span>
+      </a>
+     </li>
+     <li>
+      <a href="#trajetoria" class="nav-link" aria-label="Ir para trajetória">
+       <i class="icon solid fa-code-branch nav-link-icon" aria-hidden="true"></i>
+       <span>Trajetória</span>
+      </a>
+     </li>
+     <li>
+      <a href="#contato" class="nav-link" aria-label="Ir para contato">
+       <i class="icon fa-envelope nav-link-icon" aria-hidden="true"></i>
+       <span>Contato</span>
+      </a>
+     </li>
+     <li class="nav-menu-icons">
+      <ul class="nav-menu-social" role="list" aria-label="Redes profissionais">
+       <li>
+        <a
+         href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/"
+         class="icon brands fa-linkedin"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Perfil no LinkedIn"
+        ></a>
+       </li>
+       <li>
+        <a
+         href="https://github.com/GuiEstevam"
+         class="icon brands fa-github"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Perfil no GitHub"
+        ></a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <div
+   id="nav-overlay"
+   class="nav-overlay"
+   aria-hidden="true"
+  ></div>
+
+  <!-- Conteúdo -->
+  <main id="main" class="site-main">
+
+   <!-- Hero Section -->
+   <section
+    id="hero"
+    class="full-viewport-section hero"
+    data-section="hero"
+    aria-labelledby="hero-heading"
+    aria-describedby="hero-subtitle"
+   >
+    <div class="hero-ambient" aria-hidden="true">
+     <span class="hero-orb hero-orb--primary"></span>
+     <span class="hero-orb hero-orb--secondary"></span>
+     <span class="hero-orb hero-orb--tertiary"></span>
+    </div>
+    <div class="hero-content">
+     <div class="hero-grid">
+      <div class="hero-identity hero-enter hero-enter--0">
+       <img
+        class="hero-avatar"
+        src="images/guilherme-estevam.webp"
+        srcset="images/guilherme-estevam-320.webp 320w, images/guilherme-estevam.webp 640w"
+        sizes="(min-width: 1024px) 5.5rem, 3.5rem"
+        alt="Foto de Guilherme Estevam"
+        width="640"
+        height="640"
+        fetchpriority="high"
+       />
+       <p class="hero-eyebrow">
+        <span class="hero-eyebrow-name">Guilherme Estevam</span>
+        <span class="hero-eyebrow-role">Desenvolvedor Full Stack</span>
+       </p>
+      </div>
+      <div class="hero-main">
+       <h1 id="hero-heading" class="hero-title hero-enter">
+        Desenvolvo sistemas web que empresas usam no dia a dia.
+       </h1>
+       <p id="hero-subtitle" class="hero-subtitle hero-enter hero-enter--2">
+        Faço tudo, do banco de dados ao servidor, e continuo por perto depois que entra no ar.
+       </p>
+      </div>
+
+      <h2 id="hero-facts-title" class="visually-hidden">Resumo profissional</h2>
+     <dl class="hero-facts" aria-labelledby="hero-facts-title">
+       <div class="hero-fact hero-enter hero-enter--3">
+        <dt>Stack</dt>
+        <dd>Laravel, Vue.js e Python</dd>
+       </div>
+       <div class="hero-fact hero-enter hero-enter--4">
+        <dt>Em produção</dt>
+        <dd><span><span data-metric="live-sites">8</span> projetos, entre e&#8209;commerces, um SaaS e sistemas internos</span></dd>
+       </div>
+       <div class="hero-fact hero-fact--optional hero-enter hero-enter--5">
+        <dt>Integrações</dt>
+        <dd>WhatsApp, pagamentos, QR Code e leitura de documentos em PDF</dd>
+       </div>
+       <div class="hero-fact hero-enter hero-enter--6">
+        <dt>Base</dt>
+        <dd>Guarulhos, SP · atendimento remoto</dd>
+       </div>
+       <div class="hero-fact hero-enter hero-enter--7">
+        <dt>Disponibilidade</dt>
+        <dd><span class="hero-status-dot" aria-hidden="true"></span>Disponível para novos projetos</dd>
+       </div>
+      </dl>
+
+      <div class="hero-bar hero-enter hero-enter--8">
+       <div class="hero-actions">
+        <a href="#projetos" class="button hero-button-primary">
+         <span>Ver projetos</span>
+         <i class="icon solid fa-arrow-down" aria-hidden="true"></i>
+        </a>
+        <a
+         href="https://wa.me/5511913438979?text=Olá,%20Guilherme!%20Achei%20seu%20portfólio%20e%20gostaria%20de%20conversar."
+         class="hero-link-secondary"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Entrar em contato pelo WhatsApp"
+        >
+         <i class="icon brands fa-whatsapp" aria-hidden="true"></i> Entrar em contato
+        </a>
+       </div>
+       <ul class="hero-links" aria-label="Currículo e perfis">
+        <li>
+         <a href="curriculo-guilherme-estevam.pdf" download="curriculo-guilherme-estevam.pdf">
+          <i class="icon solid fa-file-pdf" aria-hidden="true"></i> Currículo
          </a>
         </li>
         <li>
-         <a href="#projetos" class="nav-link" aria-label="Ir para projetos">
-          <i class="icon fa-folder-open nav-link-icon" aria-hidden="true"></i>
-          <span>Projetos</span>
+         <a href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/" target="_blank" rel="noopener noreferrer">
+          <i class="icon brands fa-linkedin" aria-hidden="true"></i> LinkedIn
          </a>
         </li>
         <li>
-         <a href="#sobre" class="nav-link" aria-label="Ir para sobre">
-          <i class="icon fa-user nav-link-icon" aria-hidden="true"></i>
-          <span>Sobre</span>
+         <a href="https://github.com/GuiEstevam" target="_blank" rel="noopener noreferrer">
+          <i class="icon brands fa-github" aria-hidden="true"></i> GitHub
          </a>
-        </li>
-        <li>
-         <a href="#trajetoria" class="nav-link" aria-label="Ir para trajetória">
-          <i class="icon solid fa-code-branch nav-link-icon" aria-hidden="true"></i>
-          <span>Trajetória</span>
-         </a>
-        </li>
-        <li>
-         <a href="#contato" class="nav-link" aria-label="Ir para contato">
-          <i class="icon fa-envelope nav-link-icon" aria-hidden="true"></i>
-          <span>Contato</span>
-         </a>
-        </li>
-        <li class="nav-menu-icons">
-         <ul class="nav-menu-social" role="list" aria-label="Redes profissionais">
-          <li>
-           <a
-            href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/"
-            class="icon brands fa-linkedin"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Perfil no LinkedIn"
-           ></a>
-          </li>
-          <li>
-           <a
-            href="https://github.com/GuiEstevam"
-            class="icon brands fa-github"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Perfil no GitHub"
-           ></a>
-          </li>
-         </ul>
         </li>
        </ul>
       </div>
-     </nav>
-     <div
-      id="nav-overlay"
-      class="nav-overlay"
-      aria-hidden="true"
-     ></div>
+     </div>
+    </div>
+   </section>
 
-     <!-- Hero Section -->
-     <section
-      id="hero"
-      class="full-viewport-section"
-      data-section="hero"
-      aria-labelledby="hero-heading"
-      aria-describedby="hero-subtitle"
-     >
-      <div class="hero-ambient" aria-hidden="true">
-       <span class="hero-orb hero-orb--primary"></span>
-       <span class="hero-orb hero-orb--secondary"></span>
-       <span class="hero-orb hero-orb--tertiary"></span>
-      </div>
-      <div class="hero-content">
-       <div class="hero-grid">
-        <div class="hero-identity hero-enter hero-enter--0">
-         <img
-          class="hero-avatar"
-          src="images/guilherme-estevam.webp"
-          alt="Foto de Guilherme Estevam"
-          width="640"
-          height="640"
-          fetchpriority="high"
-         />
-         <p class="hero-eyebrow">
-          <span class="hero-eyebrow-name">Guilherme Estevam</span>
-          <span class="hero-eyebrow-role">Desenvolvedor Full Stack</span>
-         </p>
-        </div>
-        <div class="hero-main">
-         <h1 id="hero-heading" class="hero-title hero-enter">
-          Desenvolvo sistemas web que empresas usam no dia a dia.
-         </h1>
-         <p id="hero-subtitle" class="hero-subtitle hero-enter hero-enter--2">
-          Faço tudo, do banco de dados ao servidor, e continuo por perto depois que entra no ar.
-         </p>
-        </div>
 
-        <dl class="hero-facts" aria-label="Resumo profissional">
-         <div class="hero-fact hero-enter hero-enter--3">
-          <dt>Stack</dt>
-          <dd>Laravel, Vue.js e Python</dd>
-         </div>
-         <div class="hero-fact hero-enter hero-enter--4">
-          <dt>Em produção</dt>
-          <dd><span><span data-metric="live-sites">8</span> projetos, entre e&#8209;commerces, um SaaS e sistemas internos</span></dd>
-         </div>
-         <div class="hero-fact hero-fact--optional hero-enter hero-enter--5">
-          <dt>Integrações</dt>
-          <dd>WhatsApp, pagamentos, QR Code e leitura de documentos em PDF</dd>
-         </div>
-         <div class="hero-fact hero-enter hero-enter--6">
-          <dt>Base</dt>
-          <dd>Guarulhos, SP · atendimento remoto</dd>
-         </div>
-         <div class="hero-fact hero-enter hero-enter--7">
-          <dt>Disponibilidade</dt>
-          <dd><span class="hero-status-dot" aria-hidden="true"></span>Disponível para novos projetos</dd>
-         </div>
-        </dl>
+   <!-- Projetos Section -->
+   <section
+    id="projetos"
+    class="full-viewport-section projects-section"
+    data-section="projetos"
+    aria-labelledby="projects-heading"
+   >
+    <div class="section-content">
+     <header class="section-header projects-header">
+      <h2 id="projects-heading" class="section-title">Projetos</h2>
+      <p class="section-subtitle">
+       Uma loja, uma barbearia e uma frota que hoje rodam com sistemas que eu fiz.
+      </p>
+     </header>
 
-        <div class="hero-bar hero-enter hero-enter--8">
-         <div class="hero-actions">
-          <a href="#projetos" class="button hero-button-primary">
-           <span>Ver projetos</span>
-           <i class="icon solid fa-arrow-down" aria-hidden="true"></i>
-          </a>
-          <a
-           href="https://wa.me/5511913438979?text=Olá,%20Guilherme!%20Achei%20seu%20portfólio%20e%20gostaria%20de%20conversar."
-           class="hero-link-secondary"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Entrar em contato pelo WhatsApp"
-          >
-           <i class="icon brands fa-whatsapp" aria-hidden="true"></i> Entrar em contato
-          </a>
-         </div>
-         <ul class="hero-links" aria-label="Currículo e perfis">
-          <li>
-           <a href="curriculo-guilherme-estevam.pdf" download="curriculo-guilherme-estevam.pdf">
-            <i class="icon solid fa-file-pdf" aria-hidden="true"></i> Currículo
-           </a>
-          </li>
-          <li>
-           <a href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/" target="_blank" rel="noopener noreferrer">
-            <i class="icon brands fa-linkedin" aria-hidden="true"></i> LinkedIn
-           </a>
-          </li>
-          <li>
-           <a href="https://github.com/GuiEstevam" target="_blank" rel="noopener noreferrer">
-            <i class="icon brands fa-github" aria-hidden="true"></i> GitHub
-           </a>
-          </li>
-         </ul>
-        </div>
+     <div id="projects-cases" class="projects-cases"></div>
+
+     <div class="projects-more">
+      <div class="projects-more-head">
+       <h3 id="projects-more-title" class="projects-more-title">Outros projetos</h3>
+       <div class="projects-carousel-nav">
+        <button type="button" class="projects-carousel-btn" data-dir="-1" aria-controls="projects-list" aria-label="Projetos anteriores" disabled>
+         <i class="icon solid fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="projects-carousel-btn" data-dir="1" aria-controls="projects-list" aria-label="Próximos projetos">
+         <i class="icon solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
        </div>
       </div>
-      <a
-       href="#projetos"
-       class="scroll-indicator"
-       aria-label="Ver projetos"
-      >
-       <span class="scroll-indicator-text">Ver projetos</span>
-       <i
-        class="icon solid fa-chevron-down scroll-indicator-icon"
-        aria-hidden="true"
-       ></i>
-      </a>
-     </section>
+      <ul id="projects-list" class="projects-list" aria-labelledby="projects-more-title" tabindex="0"></ul>
+     </div>
+    </div>
+   </section>
 
-     <!-- Divider -->
-     <div class="section-divider"></div>
 
-     <!-- Projetos Section -->
-     <section
-      id="projetos"
-      class="full-viewport-section projects-section"
-      data-section="projetos"
-      aria-labelledby="projects-heading"
-     >
-      <div class="section-content">
-       <header class="section-header projects-header">
-        <h2 id="projects-heading" class="section-title">Projetos</h2>
-        <p class="section-subtitle">
-         Uma loja, uma barbearia e uma frota que hoje rodam com sistemas que eu fiz.
-        </p>
-       </header>
+   <!-- Sobre Section -->
+   <section
+    id="sobre"
+    class="full-viewport-section page-section"
+    data-section="sobre"
+    aria-labelledby="sobre-heading"
+   >
+    <div class="section-content">
+     <header class="section-header page-section-header">
+      <h2 id="sobre-heading" class="section-title">Sobre</h2>
+     </header>
 
-       <div id="projects-cases" class="projects-cases"></div>
-
-       <div class="projects-more">
-        <div class="projects-more-head">
-         <h3 id="projects-more-title" class="projects-more-title">Outros projetos</h3>
-         <div class="projects-carousel-nav">
-          <button type="button" class="projects-carousel-btn" data-dir="-1" aria-controls="projects-list" aria-label="Projetos anteriores" disabled>
-           <i class="icon solid fa-arrow-left" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="projects-carousel-btn" data-dir="1" aria-controls="projects-list" aria-label="Próximos projetos">
-           <i class="icon solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
-         </div>
-        </div>
-        <ul id="projects-list" class="projects-list" aria-labelledby="projects-more-title" tabindex="0"></ul>
-       </div>
+     <div class="about-grid">
+      <div class="about-bio">
+       <p class="about-lead">
+        Comecei em 2020, no suporte de TI, atendendo quem ficava parado quando o sistema falhava.
+       </p>
+       <p>
+        Hoje também desenvolvo, e começo sempre por quem vai usar: o que trava a rotina, o que vira chamado e o que não pode falhar.
+       </p>
       </div>
-     </section>
 
-     <!-- Divider -->
-     <div class="section-divider"></div>
-
-     <!-- Sobre Section -->
-     <section
-      id="sobre"
-      class="full-viewport-section page-section"
-      data-section="sobre"
-      aria-labelledby="sobre-heading"
-     >
-      <div class="section-content">
-       <header class="section-header page-section-header">
-        <h2 id="sobre-heading" class="section-title">Sobre</h2>
-       </header>
-
-       <div class="about-grid">
-        <div class="about-bio">
-         <p class="about-lead">
-          Comecei em 2020, no suporte de TI, atendendo quem ficava parado quando o sistema falhava.
-         </p>
-         <p>
-          Hoje também desenvolvo, e começo sempre por quem vai usar: o que trava a rotina, o que vira chamado e o que não pode falhar.
-         </p>
-        </div>
-
-        <div class="about-stack" aria-labelledby="about-stack-title">
-         <h3 id="about-stack-title" class="page-label">Ferramentas do dia a dia</h3>
-         <div class="about-stack-group">
-          <span class="about-stack-name">Backend</span>
-          <ul class="about-chips" role="list">
-           <li><i class="icon brands fa-laravel" aria-hidden="true"></i>Laravel</li>
-           <li><i class="icon brands fa-php" aria-hidden="true"></i>PHP</li>
-           <li><i class="icon brands fa-python" aria-hidden="true"></i>Python</li>
-           <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Livewire</li>
-           <li><i class="icon solid fa-flask" aria-hidden="true"></i>Flask</li>
-           <li><i class="icon solid fa-database" aria-hidden="true"></i>MySQL</li>
-           <li><i class="icon solid fa-database" aria-hidden="true"></i>PostgreSQL</li>
-          </ul>
-         </div>
-         <div class="about-stack-group">
-          <span class="about-stack-name">Frontend</span>
-          <ul class="about-chips" role="list">
-           <li><i class="icon brands fa-vuejs" aria-hidden="true"></i>Vue.js</li>
-           <li><i class="icon brands fa-react" aria-hidden="true"></i>React</li>
-           <li><i class="icon brands fa-js-square" aria-hidden="true"></i>TypeScript</li>
-           <li><i class="icon brands fa-js" aria-hidden="true"></i>JavaScript</li>
-           <li><i class="icon brands fa-css3-alt" aria-hidden="true"></i>Tailwind</li>
-          </ul>
-         </div>
-         <div class="about-stack-group">
-          <span class="about-stack-name">Infra e ferramentas</span>
-          <ul class="about-chips" role="list">
-           <li><i class="icon brands fa-docker" aria-hidden="true"></i>Docker</li>
-           <li><i class="icon brands fa-git-alt" aria-hidden="true"></i>Git e GitHub</li>
-           <li><i class="icon solid fa-network-wired" aria-hidden="true"></i>APIs REST</li>
-           <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Vite</li>
-          </ul>
-         </div>
-        </div>
-
-        <ul class="about-traits" role="list" aria-label="Como trabalho">
-         <li class="about-trait">
-          <span class="about-trait-icon" aria-hidden="true"><i class="icon solid fa-heartbeat"></i></span>
-          <h3 class="about-trait-title">Olhar de quem já fez suporte</h3>
-          <p>Antes de publicar, já penso em backup, monitoramento e no que fazer se algo sair do ar.</p>
-         </li>
-         <li class="about-trait">
-          <span class="about-trait-icon" aria-hidden="true"><i class="icon fa-comments"></i></span>
-          <h3 class="about-trait-title">Direto com quem programa</h3>
-          <p>Você explica o problema para a mesma pessoa que vai escrever o código.</p>
-         </li>
-         <li class="about-trait">
-          <span class="about-trait-icon" aria-hidden="true"><i class="icon solid fa-vial"></i></span>
-          <h3 class="about-trait-title">Testado antes de ir ao ar</h3>
-          <p>O Frota Segura tem 512 testes, e o Nerdola só volta ao ar se o teste depois da publicação passar.</p>
-         </li>
+      <section class="about-stack" aria-labelledby="about-stack-title">
+       <h3 id="about-stack-title" class="page-label">Ferramentas do dia a dia</h3>
+       <div class="about-stack-group">
+        <span class="about-stack-name">Backend</span>
+        <ul class="about-chips" role="list">
+         <li><i class="icon brands fa-laravel" aria-hidden="true"></i>Laravel</li>
+         <li><i class="icon brands fa-php" aria-hidden="true"></i>PHP</li>
+         <li><i class="icon brands fa-python" aria-hidden="true"></i>Python</li>
+         <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Livewire</li>
+         <li><i class="icon solid fa-flask" aria-hidden="true"></i>Flask</li>
+         <li><i class="icon solid fa-database" aria-hidden="true"></i>MySQL</li>
+         <li><i class="icon solid fa-database" aria-hidden="true"></i>PostgreSQL</li>
         </ul>
        </div>
-      </div>
-     </section>
-
-     <!-- Divider -->
-     <div class="section-divider"></div>
-
-     <!-- Trajetória Section -->
-     <section
-      id="trajetoria"
-      class="full-viewport-section page-section"
-      data-section="trajetoria"
-      aria-labelledby="trajetoria-heading"
-     >
-      <div class="section-content">
-       <header class="section-header page-section-header">
-        <h2 id="trajetoria-heading" class="section-title">Trajetória</h2>
-       </header>
-
-       <div class="journey-grid">
-        <section class="journey-column journey-column--work" aria-labelledby="journey-work-title">
-         <h3 id="journey-work-title" class="page-label">Experiência</h3>
-         <ol id="experience-timeline" class="journey-list" role="list"></ol>
-        </section>
-
-        <section class="journey-column journey-column--study" aria-labelledby="journey-study-title">
-         <h3 id="journey-study-title" class="page-label">Formação e publicação</h3>
-         <ol id="education-list" class="journey-list" role="list"></ol>
-        </section>
-       </div>
-      </div>
-     </section>
-
-     <!-- Divider -->
-     <div class="section-divider"></div>
-
-     <!-- Contato Section -->
-     <section
-      id="contato"
-      class="full-viewport-section page-section"
-      data-section="contato"
-      aria-labelledby="contact-heading"
-     >
-      <div class="section-content">
-       <header class="section-header page-section-header">
-        <h2 id="contact-heading" class="section-title">Contato</h2>
-       </header>
-
-       <div class="contact-grid">
-        <div class="contact-intro">
-         <p class="contact-lead">
-          Quer tirar um sistema do papel ou tem uma vaga em aberto? Me chama.
-         </p>
-         <a
-          href="https://wa.me/5511913438979?text=Olá,%20Guilherme!%20Achei%20seu%20portfólio%20e%20gostaria%20de%20conversar."
-          class="button contact-cta"
-          target="_blank"
-          rel="noopener noreferrer"
-         >
-          <i class="icon brands fa-whatsapp" aria-hidden="true"></i>
-          <span>Conversar no WhatsApp</span>
-         </a>
-        </div>
-
-        <ul class="contact-channels" role="list" aria-label="Canais de contato">
-         <li class="contact-channel">
-          <span class="page-label contact-channel-label">E-mail</span>
-          <a href="mailto:contato.estevamdelima@gmail.com" class="contact-channel-value">
-           contato.estevamdelima<wbr>@gmail.com
-          </a>
-          <button
-           type="button"
-           class="contact-channel-action"
-           data-copy-text="contato.estevamdelima@gmail.com"
-           aria-label="Copiar e-mail"
-           title="Copiar e-mail"
-          >
-           <i class="icon fa-copy" aria-hidden="true"></i>
-          </button>
-         </li>
-         <li class="contact-channel">
-          <span class="page-label contact-channel-label">WhatsApp</span>
-          <a
-           href="https://wa.me/5511913438979?text=Olá,%20Guilherme!%20Achei%20seu%20portfólio%20e%20gostaria%20de%20conversar."
-           class="contact-channel-value"
-           target="_blank"
-           rel="noopener noreferrer"
-          >
-           (11) 91343-8979
-          </a>
-         </li>
-         <li class="contact-channel">
-          <span class="page-label contact-channel-label">LinkedIn</span>
-          <a
-           href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/"
-           class="contact-channel-value"
-           target="_blank"
-           rel="noopener noreferrer"
-          >
-           Guilherme Estevam de Lima
-          </a>
-         </li>
-         <li class="contact-channel">
-          <span class="page-label contact-channel-label">GitHub</span>
-          <a
-           href="https://github.com/GuiEstevam"
-           class="contact-channel-value"
-           target="_blank"
-           rel="noopener noreferrer"
-          >
-           GuiEstevam
-          </a>
-         </li>
+       <div class="about-stack-group">
+        <span class="about-stack-name">Frontend</span>
+        <ul class="about-chips" role="list">
+         <li><i class="icon brands fa-vuejs" aria-hidden="true"></i>Vue.js</li>
+         <li><i class="icon brands fa-react" aria-hidden="true"></i>React</li>
+         <li><i class="icon brands fa-js-square" aria-hidden="true"></i>TypeScript</li>
+         <li><i class="icon brands fa-js" aria-hidden="true"></i>JavaScript</li>
+         <li><i class="icon brands fa-css3-alt" aria-hidden="true"></i>Tailwind</li>
         </ul>
        </div>
-      </div>
-     </section>
+       <div class="about-stack-group">
+        <span class="about-stack-name">Infra e ferramentas</span>
+        <ul class="about-chips" role="list">
+         <li><i class="icon brands fa-docker" aria-hidden="true"></i>Docker</li>
+         <li><i class="icon brands fa-git-alt" aria-hidden="true"></i>Git e GitHub</li>
+         <li><i class="icon solid fa-network-wired" aria-hidden="true"></i>APIs REST</li>
+         <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Vite</li>
+        </ul>
+       </div>
+      </section>
 
-     <!-- Footer -->
-     <footer id="footer" class="site-footer" role="contentinfo">
+      <ul class="about-traits" role="list" aria-label="Como trabalho">
+       <li class="about-trait">
+        <span class="about-trait-icon" aria-hidden="true"><i class="icon solid fa-heartbeat"></i></span>
+        <h3 class="about-trait-title">Olhar de quem já fez suporte</h3>
+        <p>Antes de publicar, já penso em backup, monitoramento e no que fazer se algo sair do ar.</p>
+       </li>
+       <li class="about-trait">
+        <span class="about-trait-icon" aria-hidden="true"><i class="icon fa-comments"></i></span>
+        <h3 class="about-trait-title">Direto com quem programa</h3>
+        <p>Você explica o problema para a mesma pessoa que vai escrever o código.</p>
+       </li>
+       <li class="about-trait">
+        <span class="about-trait-icon" aria-hidden="true"><i class="icon solid fa-vial"></i></span>
+        <h3 class="about-trait-title">Testado antes de ir ao ar</h3>
+        <p>O Frota Segura tem 512 testes, e o Nerdola só volta ao ar se o teste depois da publicação passar.</p>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </section>
+
+
+   <!-- Trajetória Section -->
+   <section
+    id="trajetoria"
+    class="full-viewport-section page-section"
+    data-section="trajetoria"
+    aria-labelledby="trajetoria-heading"
+   >
+    <div class="section-content">
+     <header class="section-header page-section-header">
+      <h2 id="trajetoria-heading" class="section-title">Trajetória</h2>
+     </header>
+
+     <div class="journey-grid">
+      <section class="journey-column journey-column--work" aria-labelledby="journey-work-title">
+       <h3 id="journey-work-title" class="page-label">Experiência</h3>
+       <ol id="experience-timeline" class="journey-list" role="list"></ol>
+      </section>
+
+      <section class="journey-column journey-column--study" aria-labelledby="journey-study-title">
+       <h3 id="journey-study-title" class="page-label">Formação e publicação</h3>
+       <ol id="education-list" class="journey-list" role="list"></ol>
+      </section>
+     </div>
+    </div>
+   </section>
+
+
+   <!-- Contato Section -->
+   <section
+    id="contato"
+    class="full-viewport-section page-section contact-section"
+    data-section="contato"
+    aria-labelledby="contact-heading"
+   >
+    <div class="section-content">
+     <header class="section-header page-section-header">
+      <h2 id="contact-heading" class="section-title">Contato</h2>
+     </header>
+
+     <div class="contact-grid">
+      <div class="contact-intro">
+       <p class="contact-lead">
+        Quer tirar um sistema do papel ou tem uma vaga em aberto? Me chama.
+       </p>
+       <a
+        href="https://wa.me/5511913438979?text=Olá,%20Guilherme!%20Achei%20seu%20portfólio%20e%20gostaria%20de%20conversar."
+        class="button contact-cta"
+        target="_blank"
+        rel="noopener noreferrer"
+       >
+        <i class="icon brands fa-whatsapp" aria-hidden="true"></i>
+        <span>Conversar no WhatsApp</span>
+       </a>
+      </div>
+
+      <ul class="contact-channels" role="list" aria-label="Canais de contato">
+       <li class="contact-channel">
+        <span class="page-label contact-channel-label">E-mail</span>
+        <a href="mailto:contato.estevamdelima@gmail.com" class="contact-channel-value">
+         contato.estevamdelima<wbr>@gmail.com
+        </a>
+        <button
+         type="button"
+         class="contact-channel-action"
+         data-copy-text="contato.estevamdelima@gmail.com"
+         aria-label="Copiar e-mail"
+         title="Copiar e-mail"
+        >
+         <i class="icon fa-copy" aria-hidden="true"></i>
+        </button>
+       </li>
+       <li class="contact-channel">
+        <span class="page-label contact-channel-label">WhatsApp</span>
+        <a
+         href="https://wa.me/5511913438979?text=Olá,%20Guilherme!%20Achei%20seu%20portfólio%20e%20gostaria%20de%20conversar."
+         class="contact-channel-value"
+         target="_blank"
+         rel="noopener noreferrer"
+        >
+         (11) 91343-8979
+        </a>
+       </li>
+       <li class="contact-channel">
+        <span class="page-label contact-channel-label">LinkedIn</span>
+        <a
+         href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/"
+         class="contact-channel-value"
+         target="_blank"
+         rel="noopener noreferrer"
+        >
+         Guilherme Estevam de Lima
+        </a>
+       </li>
+       <li class="contact-channel">
+        <span class="page-label contact-channel-label">GitHub</span>
+        <a
+         href="https://github.com/GuiEstevam"
+         class="contact-channel-value"
+         target="_blank"
+         rel="noopener noreferrer"
+        >
+         GuiEstevam
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </section>
+
+   <!-- Footer -->
+  </main>
+
+  <footer id="footer" class="site-footer">
       <div class="site-footer-inner">
        <p class="copyright">&copy; 2026 Guilherme Estevam</p>
        <ul class="site-footer-social" role="list" aria-label="Outras redes">
@@ -541,13 +524,7 @@
         </li>
        </ul>
       </div>
-     </footer>
-    </div>
-   </div>
-  </div>
-
-  <!-- Scripts -->
-
+  </footer>
 
   <!-- Script principal da aplicação (Vite) -->
   <script type="module" src="assets/js/app.js"></script>

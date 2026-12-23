@@ -1,29 +1,20 @@
-/**
- * Base CSS - Extraído do template original
- * Contém apenas o essencial: Font Awesome, fontes, reset e ícones
- */
-
 /* ============================================
-   IMPORTS
+   BASE — tokens, ícones, reset, tipografia e utilitários globais
+   Carregado primeiro em todas as páginas (a página de caso importa este arquivo).
+   As fontes (@font-face) vêm de fonts.css, linkado no <head>.
    ============================================ */
+
+@import url(tokens.css);
 @import url(icons.css);
-/* Google Fonts carregadas via <link> no index.html (preconnect + parallel) */
 
-/* ============================================
-   RESET CSS MÍNIMO
-   ============================================ */
-/* Reset básico de margens/paddings */
-html, body, div, span, applet, object,
-iframe, h1, h2, h3, h4, h5, h6, p, blockquote,
-pre, a, abbr, acronym, address, big, cite,
-code, del, dfn, em, img, ins, kbd, q, s, samp,
-small, strike, strong, sub, sup, tt, var, b,
-u, i, center, dl, dt, dd, ol, ul, li, fieldset,
-form, label, legend, table, caption, tbody,
-tfoot, thead, tr, th, td, article, aside,
-canvas, details, embed, figure, figcaption,
-footer, header, hgroup, menu, nav, output, ruby,
-section, summary, time, mark, audio, video {
+/* ---------- Reset mínimo ---------- */
+
+html, body, div, span, iframe, h1, h2, h3, h4, h5, h6, p, blockquote,
+pre, a, abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, s, samp,
+small, strong, sub, sup, var, b, u, i, dl, dt, dd, ol, ul, li, fieldset,
+form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, details, figcaption, figure, footer, header, hgroup, menu,
+nav, output, section, summary, time, mark, audio, video {
   margin: 0;
   padding: 0;
   border: 0;
@@ -37,10 +28,6 @@ footer, header, hgroup, menu, nav, section {
   display: block;
 }
 
-body {
-  line-height: 1;
-}
-
 ol, ul {
   list-style: none;
 }
@@ -49,18 +36,9 @@ blockquote, q {
   quotes: none;
 }
 
-blockquote:before, blockquote:after, q:before, q:after {
-  content: '';
-  content: none;
-}
-
 table {
   border-collapse: collapse;
   border-spacing: 0;
-}
-
-body {
-  -webkit-text-size-adjust: none;
 }
 
 mark {
@@ -68,85 +46,156 @@ mark {
   color: inherit;
 }
 
-input::-moz-focus-inner {
-  border: 0;
-  padding: 0;
-}
-
 input, select, textarea {
   -moz-appearance: none;
   -webkit-appearance: none;
-  -ms-appearance: none;
   appearance: none;
 }
 
-/* Basic */
-@-ms-viewport {
-  width: device-width;
-}
-
-body {
-  -ms-overflow-style: scrollbar;
-}
-
-@media screen and (max-width: 480px) {
-  html, body {
-    min-width: 320px;
-  }
-}
-
-/* Box-sizing */
 html {
   box-sizing: border-box;
 }
 
-*, *:before, *:after {
+*, *::before, *::after {
   box-sizing: inherit;
 }
 
-/* ============================================
-   TIPOGRAFIA BASE
-   ============================================ */
-body {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.65;
-  color: var(--color-text-primary, #212529);
+/* ---------- Documento ---------- */
+
+html {
+  font-family: var(--font-sans);
+  scroll-padding-top: var(--nav-height);
+  overscroll-behavior-y: none;
 }
 
-/* ============================================
-   ÍCONES - Font Awesome
-   ============================================ */
+body {
+  min-width: 320px;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-text-size-adjust: none;
+  -ms-overflow-style: scrollbar;
+  overscroll-behavior-y: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+strong {
+  font-weight: 700;
+}
+
+a {
+  color: var(--color-accent-primary);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+::selection {
+  background-color: var(--color-accent-muted);
+  color: var(--color-text-primary);
+}
+
+/* Foco visível em tudo que é clicável (teclado) */
+:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Ícones (Font Awesome local, subset em icons.css) ---------- */
+
 .icon {
+  position: relative;
   text-decoration: none;
   border-bottom: none;
-  position: relative;
 }
 
-.icon:before {
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-font-smoothing: antialiased;
+.icon::before {
   display: inline-block;
+  font-family: 'Font Awesome 5 Free';
   font-style: normal;
   font-variant: normal;
-  text-rendering: auto;
-  line-height: 1;
-  text-transform: none !important;
-  font-family: 'Font Awesome 5 Free';
   font-weight: 400;
-}
-
-.icon:before {
   line-height: inherit;
+  text-rendering: auto;
+  text-transform: none;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
 }
 
-.icon > .label {
-  display: none;
-}
-
-.icon.solid:before {
+.icon.solid::before {
   font-weight: 900;
 }
 
-.icon.brands:before {
+.icon.brands::before {
   font-family: 'Font Awesome 5 Brands';
+}
+
+/* ---------- Utilitários ---------- */
+
+/* Só para leitor de tela */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Link "pular para o conteúdo": aparece só com foco de teclado */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+/* Logomarca </> com gradiente */
+.logo-mark {
+  display: inline-block;
+  margin-right: var(--space-2);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05em;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- Movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* !important: regra global de acessibilidade; precisa vencer qualquer
+     animação ou transição declarada nos componentes */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

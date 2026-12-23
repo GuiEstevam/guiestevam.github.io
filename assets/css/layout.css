@@ -1,0 +1,152 @@
+/* ============================================
+   LAYOUT — seções da home, cabeçalho de seção e botão "voltar ao topo"
+   Todas as seções usam a mesma margem lateral (--gutter) e o mesmo
+   container (--content-max); o hero define a própria altura em hero.css.
+   ============================================ */
+
+/* ---------- Seções ---------- */
+
+.site-main {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.full-viewport-section {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--gutter);
+}
+
+/* Distância entre seções (o hero já reserva o próprio respiro embaixo) */
+.full-viewport-section + .full-viewport-section {
+  margin-top: var(--space-section);
+}
+
+.section-content {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 0 var(--content-pad);
+}
+
+/* ---------- Cabeçalho de seção ---------- */
+
+.section-header {
+  width: 100%;
+  margin-bottom: var(--section-header-gap);
+  text-align: left;
+}
+
+.section-title {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  font-size: var(--fs-section-title);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+/* Filete de acento sob o título */
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.5rem;
+  width: 48px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--gradient-accent);
+}
+
+.section-subtitle {
+  display: block;
+  width: 100%;
+  margin: 1.25rem 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-fluid);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+
+/* ---------- Botão "voltar ao topo" (criado por back-to-top.js) ---------- */
+
+.back-to-top-button {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: var(--z-back-to-top);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: var(--btt-lift, 0px); /* sobe quando o rodapé aparece (JS) */
+  border: 1px solid var(--color-border-primary);
+  border-radius: 50%;
+  background: var(--color-bg-secondary);
+  color: var(--color-accent-primary);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition:
+    opacity var(--transition-normal),
+    visibility var(--transition-normal),
+    transform var(--transition-normal),
+    border-color var(--transition-fast);
+}
+
+.back-to-top-button.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top-button[aria-hidden='true'] {
+  pointer-events: none;
+}
+
+.back-to-top-button:hover,
+.back-to-top-button:focus-visible {
+  border-color: var(--color-accent-primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.back-to-top-button:active {
+  transform: translateY(-2px);
+}
+
+/* Escondido enquanto a gaveta do menu está aberta */
+.nav-menu-open .back-to-top-button {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media screen and (min-width: 768px) {
+  .back-to-top-button {
+    right: 2rem;
+    bottom: 2rem;
+    width: 3rem;
+    height: 3rem;
+    font-size: var(--fs-20);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top-button:hover,
+  .back-to-top-button:focus-visible {
+    transform: translateY(0);
+  }
+}

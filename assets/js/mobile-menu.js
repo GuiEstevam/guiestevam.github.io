@@ -214,7 +214,7 @@
         
         // Aguardar um pequeno delay para o menu começar a fechar, depois fazer scroll suave
         setTimeout(() => {
-          const headerHeight = document.querySelector('.sticky-nav')?.offsetHeight || 0;
+          const headerHeight = document.querySelector('.site-nav')?.offsetHeight || 0;
           const targetPosition = Math.max(0, targetElement.offsetTop - headerHeight);
           
           // Usar scroll suave customizado

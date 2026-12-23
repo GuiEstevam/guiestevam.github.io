@@ -1,69 +1,11 @@
 /* ============================================
    PROJETOS — estudos de caso + lista compacta
-   Mesmo container do hero (alinhado à navegação).
+   Container, margens e cabeçalho vêm de layout.css.
    Conteúdo montado por assets/js/projects-grid.js, sem animação de scroll.
    ============================================ */
 
-#projetos {
-  --projects-gap: clamp(2rem, 4vw, 6rem);
+.projects-section {
   overflow: visible;
-}
-
-/* Abaixo de 1024px: mesma margem lateral do hero (dev-theme.css) */
-#projetos.full-viewport-section {
-  padding-inline: clamp(1rem, 4vw, var(--spacing-lg, 3rem)) !important;
-}
-
-#projetos .section-content {
-  width: 100%;
-  max-width: 110rem;
-  margin-inline: auto;
-  padding: 0 clamp(0.25rem, 2vw, 1.5rem);
-  box-sizing: border-box;
-}
-
-@media screen and (min-width: 1024px) {
-  /* !important: vence `#main > .inner > section { padding: 0 }` (custom.css), como no hero */
-  #projetos.full-viewport-section {
-    padding-inline: var(--spacing-lg) !important;
-  }
-
-  #projetos .section-content {
-    padding-inline: 0;
-  }
-}
-
-/* custom.css esconde img[loading=lazy] até um script marcar .loaded;
-   aqui o lazy nativo basta e a imagem não pode depender disso */
-#projetos img[loading='lazy'] {
-  opacity: 1;
-}
-
-/* ---------- Cabeçalho ---------- */
-
-#projetos .projects-header {
-  margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
-  text-align: left;
-}
-
-#projetos .projects-header .section-title {
-  margin-bottom: 1.25rem;
-}
-
-/* custom.css centraliza o sublinhado abaixo de 768px; aqui o título é à esquerda */
-#projetos .projects-header .section-title::after {
-  left: 0;
-  transform: none;
-}
-
-#projetos .projects-header .section-subtitle {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  font-size: clamp(1rem, 1.05vw, 1.25rem);
-  line-height: 1.6;
-  text-align: left;
-  color: var(--color-text-secondary);
 }
 
 /* ---------- Estudos de caso ---------- */
@@ -81,7 +23,7 @@
   grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
   min-width: 0;
   border: 1px solid var(--color-border-primary);
-  border-radius: 18px;
+  border-radius: var(--radius-3xl);
   overflow: hidden;
   background: var(--color-bg-secondary);
   transition: border-color 0.25s ease;
@@ -134,7 +76,7 @@
   justify-content: center;
   gap: 0.75rem;
   min-width: 0;
-  padding: clamp(1.25rem, 1.6vw, 2rem);
+  padding: var(--card-pad);
 }
 
 .case-meta {
@@ -143,7 +85,7 @@
   gap: 0.75rem;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-12);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text-tertiary);
@@ -169,7 +111,7 @@
 
 .case-summary {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--fs-16);
   line-height: 1.5;
   color: var(--color-text-secondary);
 }
@@ -195,28 +137,25 @@
   margin: 0;
   padding: 0.3125rem 0.6875rem;
   border: 1px solid var(--color-border-primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-12);
   line-height: 1.3;
   color: var(--color-text-secondary);
 }
 
 .case-chips .icon {
-  font-size: 0.8125rem;
+  font-size: var(--fs-13);
   color: var(--color-accent-primary);
 }
 
-.case-chips .fa-php { color: #8f9fe8; }
-.case-chips .fa-laravel { color: #f9322c; }
-.case-chips .fa-python { color: #ffd43b; }
-.case-chips .fa-vuejs { color: #42b883; }
-.case-chips .fa-react { color: #61dafb; }
-.case-chips .fa-docker { color: #2496ed; }
+.case-chips .fa-php { color: var(--brand-php); }
+.case-chips .fa-laravel { color: var(--brand-laravel); }
+.case-chips .fa-python { color: var(--brand-python-chip); }
+.case-chips .fa-vuejs { color: var(--brand-vue); }
+.case-chips .fa-react { color: var(--brand-react); }
+.case-chips .fa-docker { color: var(--brand-docker); }
 
-html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
-
-/* Links externos (estudo de caso e lista) */
 /* Botões lado a lado */
 .case-actions {
   display: flex;
@@ -238,20 +177,20 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   gap: 0.625rem;
   height: 2.75rem;
   padding: 0 1.25rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--color-border-secondary);
   background: transparent;
   color: var(--color-text-primary);
-  font-size: 0.9375rem;
+  font-size: var(--fs-15);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .case-button .icon {
-  font-size: 0.75rem;
+  font-size: var(--fs-12);
   color: var(--color-accent-primary);
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition: transform var(--transition-fast), color var(--transition-fast);
 }
 
 .case-button:hover,
@@ -295,7 +234,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-12);
   color: var(--color-text-tertiary);
 }
 
@@ -311,13 +250,13 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   text-decoration: none;
   border-bottom: none;
   color: var(--color-text-primary);
-  transition: color 0.2s ease;
+  transition: color var(--transition-fast);
 }
 
 .project-tile-link .icon {
   font-size: 0.7rem;
   color: var(--color-accent-primary);
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-fast);
 }
 
 .project-tile-link:hover,
@@ -347,7 +286,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
 .projects-more-title {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--fs-13);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -375,11 +314,11 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   border: 1px solid var(--color-border-secondary);
   background: transparent;
   color: var(--color-text-primary);
-  font-size: 0.875rem;
+  font-size: var(--fs-14);
   line-height: 1;
   box-shadow: none;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  transition: border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
 }
 
 .projects-carousel-btn:hover:not(:disabled),
@@ -416,7 +355,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
 .projects-list:focus-visible {
   outline: 2px solid var(--color-accent-primary);
   outline-offset: 4px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .project-tile {
@@ -435,7 +374,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
 .project-tile-thumb {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--color-border-primary);
   background: var(--color-bg-secondary);
@@ -462,15 +401,15 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   justify-content: center;
   gap: 0.625rem;
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--fs-14);
   color: var(--color-text-tertiary);
   background:
-    repeating-linear-gradient(135deg, transparent 0 10px, rgba(255, 255, 255, 0.02) 10px 20px),
+    repeating-linear-gradient(135deg, transparent 0 10px, var(--stripe-color) 10px 20px),
     var(--color-bg-secondary);
 }
 
 .project-tile-thumb--empty .icon {
-  font-size: 1.125rem;
+  font-size: var(--fs-18);
   color: var(--color-border-secondary);
 }
 
@@ -492,7 +431,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
 
 .project-tile-title {
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: var(--fs-17);
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--color-text-primary);
@@ -500,16 +439,16 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
 
 .project-tile-category {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-12);
   color: var(--color-text-tertiary);
 }
 
 .project-tile-status {
   padding: 0.1rem 0.45rem;
   border: 1px solid var(--color-accent-primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-11);
   line-height: 1.4;
   color: var(--color-accent-primary);
   white-space: nowrap;
@@ -517,7 +456,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
 
 .project-tile-desc {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: var(--fs-15);
   line-height: 1.5;
   color: var(--color-text-secondary);
 }
@@ -527,7 +466,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   margin: auto 0 0;
   padding-top: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--fs-13);
   color: var(--color-text-tertiary);
 }
 
@@ -540,7 +479,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
 
 .project-tile-link,
 .project-tile-note {
-  font-size: 0.875rem;
+  font-size: var(--fs-14);
 }
 
 .project-tile-note {
@@ -548,7 +487,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-12);
   color: var(--color-text-tertiary);
 }
 
@@ -598,7 +537,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   .case:not(.case--featured) .case-button {
     gap: 0.5rem;
     padding: 0 0.75rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-14);
   }
 }
 
@@ -656,7 +595,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
   .case-button {
     gap: 0.375rem;
     padding: 0 0.625rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-13);
   }
 }
 
@@ -703,7 +642,7 @@ html:not(.dark-mode) .case-chips .fa-python { color: #3776ab; }
     justify-content: center;
     gap: 0.375rem;
     padding: 0 0.5rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-13);
     white-space: nowrap;
   }
 }
