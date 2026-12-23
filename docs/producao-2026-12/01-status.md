@@ -55,8 +55,8 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 
 | ID | Tarefa | Estado | Observações |
 |---|---|---|---|
-| Q-01 | Auditoria inicial do `master` | integrado | Commit `37eeff3` (refeito sem os 8,5 MB de screenshots, que ficaram na pasta de notas compartilhada). Números no ar: home mobile perf 73, LCP 3,1 s, TBT 780 ms; Nerdola mobile 97; a11y 99/100; SEO 100; 15 defeitos (ver "Defeitos do Q-01") |
-| Q-02 | Testes Playwright + `npm run check` | integrado | Commits `8e7fcd4`, `66cab87`. 30 testes Chromium (páginas, nav, menu, carrossel, links, 404 condicional, overflow em 7 larguras, axe), `.htmlvalidate.js`, scripts `test`, `check` (= build + lint:html + test:worker + playwright), atalhos Python. Na integração: lint para em 2 erros da Front; Playwright 28 ok, 1 pulado, 1 falha (D-04) |
+| Q-01 | Auditoria inicial do `master` | integrado | Commit `37eeff3` (refeito sem os 8,5 MB de screenshots, que ficaram na pasta de notas compartilhada). Números no ar: home mobile perf 73, LCP 3,1 s, TBT 780 ms; Nerdola mobile 97; a11y 99/100; SEO 100; 15 defeitos (ver "Defeitos do Q-01"). Commit `5678814` acrescenta a dívida de CSS do `master`: 106 `!important` fora de comentário e 72 regras com seletor por ID (10 IDs distintos), base para medir a F-01 |
+| Q-02 | Testes Playwright + `npm run check` | integrado | Commits `8e7fcd4`, `66cab87`. 30 testes Chromium (páginas, nav, menu, carrossel, links, 404 condicional, overflow em 7 larguras, axe), `.htmlvalidate.js`, scripts `test`, `check` (= build + lint:html + test:worker + playwright), atalhos Python. Commit `71b8673` acrescenta `tests/seo.spec.js` (description, canonical, OG com imagem JPG 1200×630 carregada do build, JSON-LD válido, `hreflang`, sitemap × build): 38 testes. Na integração, em porta livre: lint para em 2 erros da Front; Playwright 34 ok, 3 pulados (404 e 2 de `hreflang`, até a `/en/` existir), 1 falha (D-04). Os 5 testes de SEO passam com o B-04 |
 | Q-03 | `ci.yml` | integrado | Commit `57e18da`. PR + push fora de `master`, cache npm e Playwright, relatório só em falha; actionlint sem avisos |
 | Q-04 | Re-auditoria do branch de integração | pendente | Só quando Front e Back estiverem integrados |
 | Q-05 | Checklist de produção | integrado | Commit `97b5aee`, `qa/03-checklist-producao.md` |
@@ -75,6 +75,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Back (D-06, D-10, D-11, ajuste do Worker) | ok | 23/12 | `node --test`: 18 ok | ok | título conferido no `dist`; 15 variantes `-640` + `-320` |
 | QA (Q-01, Q-02, Q-03, Q-05) | ok | 23/12 | lint: 2 erros da Front; Playwright 28 ok / 1 pulado / 1 falha (D-04) | ok | n/a |
 | Back (B-10 base, README do worker) | ok | 23/12 | `node --test`: 18 ok | ok | `hreflang` no `dist` |
+| QA (dívida de CSS no baseline, testes de SEO) | ok | 23/12 | Playwright 34 ok / 3 pulados / 1 falha (D-04), rodado em porta livre; lint: 2 erros da Front | ok | n/a |
 
 ## Pendências do dono do site
 
@@ -95,7 +96,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | D-06 | Média | Imagens do carrossel e avatar sem `srcset` (358 KiB a mais no mobile) | Back (variantes `-640`/`-320`) + Front (`srcset`) | Back integrado; Front pendente |
 | D-07 | Média | Sobre a 1024 com vazio | F-03 | integrado |
 | D-08 | Média | Contato a 1024 × botão voltar ao topo | F-03 | integrado |
-| D-09 | Média | Zero testes e zero verificação em PR | Q-02, Q-03, B-06 | B-06 integrado; Q-02/Q-03 em andamento |
+| D-09 | Média | Zero testes e zero verificação em PR | Q-02, Q-03, B-06 | B-06, Q-02 e Q-03 integrados; `npm run check` fica verde quando a Front corrigir D-04 e D-10 |
 | D-10 | Baixa | `div.about-stack` com `aria-labelledby`; `dl.hero-facts` com `aria-label`; `&` cru no `<title>` | Front (`section`, `dl`) + Back (`<head>`) | Back integrado; Front pendente (bloqueia o `lint:html`) |
 | D-11 | Baixa | Travessão em `<title>`, `og:title`, description | Back (`<head>`) | integrado |
 | D-12 | Baixa | Nerdola em 320/390: maquete cobre o título da capa | Front (F-05, `case-page.css`) | enviado |
@@ -125,6 +126,7 @@ Ordem de entrada: backlog original → F-09 e F-10/B-09 → F-11/B-10 por últim
 | 23/12 | Campos em inglês nos dados (B-10/F-11) | Objeto `en: { ... }` dentro de cada item dos arquivos existentes (`projects.js`, `experience.js`, `education.js`), só com os campos que têm texto visível (`name` quando muda, `tagline`, `summary`, `description`, `outcome`, `status`, `period`, `role`, `title`, etc.). Sem arquivos `*.en.js`: evita duplicar ordem, `featuredOrder`, `ready` e `production` em dois lugares. A Front lê com um helper único (`textoDoItem(item, campo)`), que devolve `item.en?.[campo] ?? item[campo]` quando `document.documentElement.lang` começa com `en`. |
 | 23/12 | Script anti-flash do tema (F-09) | A Front escreve o script como arquivo-fonte `assets/js/theme-init.js` (não importado pelo Vite; é a fonte do que vai inline) e me manda o conteúdo final; a Back cola o mesmo conteúdo em `<script>` no `<head>` das 5 páginas (e da `en/` depois), logo após `<meta name="color-scheme">` e antes do primeiro `<link rel="stylesheet">`, com comentário apontando para o arquivo-fonte. Contrato: chave `localStorage` `tema` com valores `light`/`dark`; sem valor salvo, usa `prefers-color-scheme: light` quando o sistema indicar, senão `dark`; o HTML continua com `class="dark-mode"` fixo e o script só troca para `light-mode` quando for o caso; `try/catch` em volta do `localStorage`; no máximo ~12 linhas. |
 | 23/12 | Formulário testável sem Worker (F-10/Q-06) | `assets/js/config.js` exporta `CONTACT_ENDPOINT` e `TURNSTILE_SITE_KEY` vazios. O módulo do formulário lê primeiro `window.CONTATO_CONFIG` (`{ endpoint, turnstileSiteKey }`), se existir, e só então as constantes; o QA injeta esse objeto com `page.addInitScript` e intercepta o `POST` com `page.route`. O script do Turnstile só é carregado quando há site key. |
+| 23/12 | Porta do Playwright com vários worktrees (Q-02) | `playwright.config.js` fixa a porta 3113 e reaproveita servidor existente fora do CI. Com o preview do worktree da QA escutando nessa porta, a suíte rodada no branch de integração testou o `dist` da QA em silêncio (os testes de SEO falharam com `og:image` WebP, que não existe no build da integração). Verificação refeita com a porta trocada localmente (sem commit): 34 ok. Pedido à QA: porta sobrescrevível por variável de ambiente, teste do sitemap usando a `baseURL` e, de preferência, `reuseExistingServer: false` também fora do CI, para falhar alto em vez de testar o build errado; registrar no checklist. Regra prática até lá: antes de `npm test`, conferir que nada escuta em 3113. |
 
 ## Pedidos de arquivo entre sessões
 
@@ -144,6 +146,7 @@ Preenchido ao fim da integração (feito × precisa do dono do site).
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: QA integrou a dívida de CSS do baseline e os testes de SEO (38 testes). Descoberto que a porta fixa 3113 fazia a suíte testar o build de outro worktree; verificação refeita em porta livre (34 ok, 3 pulados, 1 falha D-04). Back autorizado a commitar o `if` do passo Build no `deploy.yml`. Tudo o que resta depende da Front (F-01, F-02, F-04 a F-11 e os defeitos D-03, D-04, D-10).
 - 23/12/2026: Back fechou B-01 a B-10 (B-10 na parte que não depende da Front) e os defeitos D-06/D-10/D-11; QA integrou Q-01, Q-02, Q-03 e Q-05. `npm run check` roda na integração e fica vermelho só por itens da Front (D-04, D-10). Worker publicado pela coordenadora.
 - 23/12/2026: F-03 (Front) e B-05 a B-08 (Back) revisadas e integradas; Q-01 recebido (merge aguarda o commit sem screenshots); 15 defeitos da baseline encaminhados.
 - 23/12/2026: dono decidiu adiar o provedor de e-mail: formulário entra oculto (`CONTACT_ENDPOINT` vazio); sessões avisadas.
