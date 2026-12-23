@@ -88,6 +88,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Front (F-11) + Vite com entradas fixas | ok | 23/12 | Playwright 80 ok / 0 pulados / 5 falhas (2 tema, honeypot, sitemap sem `/en/` [Back], `a.case-shot` sem aviso [Front]) | ok | `/en/` a 1280 e 390: lang, título, chips em inglês, Journey, link PT, sem overflow; `dist/en/index.html` com 3 `hreflang` |
 | QA (ajustes de tema e honeypot) | ok | 23/12 | tema, contraste e formulário: 31 ok / 0 falhas; restam sitemap (Back) e `a.case-shot` (Front) | ok | n/a |
 | Back (sitemap com `/en/`, `cb48c97`) | ok | 23/12 | n/a | ok | 6 `<loc>` no sitemap; OG regenerado sem mudança |
+| Back (CLAUDE.md `67c6dfe`, D-17 `7201486`) + Front (D-16 `6e360db`, D-17 `7209092`, rel `06db99f`) | ok | 23/12 | **verde total no `9d18b7e`**: build, lint:html 0, worker 18, Playwright 85 ok / 0 pulados / 0 falhas (`PORTA_PREVIEW=3123`) | ok | 0 links sem `noreferrer`; 10 variantes 640 das galerias no `dist` |
 | Front (`design-system.md`, `ab305d1`) + QA (Q-04, `2c792f9`) | ok | 23/12 | só documentação; build e lint verdes | ok | n/a |
 | Front (link da capa com nome acessível, `de6054b`) | ok | 23/12 | **verde total no `3205bfa`**: build, lint:html 0, worker 18, Playwright 85 ok / 0 pulados / 0 falhas (rodado com `PORTA_PREVIEW=3123`, 3113 ocupada pela QA) | ok | n/a |
 | Front (F-05, correções do lint) | ok | 23/12 | lint:html 0 erros; worker 18 ok; Playwright 48 ok / 28 pulados / 1 falha (axe `dlitem` por `role="group"` no `dl` do hero, pedido à Front) | ok | caso Nerdola em 390 e 768, PontoCorte em 1280: breadcrumb, vizinhos, 2 colunas nos momentos a 768, sem overflow |
@@ -118,8 +119,9 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | D-13 | Baixa | Grade 3+2 em 768 nos "cinco momentos" | Front (F-05) | integrado (2 colunas de 768 a 1023) |
 | D-14 | Baixa | 108 `!important`, IDs em seletor, `#dark-mode-toggle` morto | F-01, F-08 | integrado (3 `!important`, zero ID, `#dark-mode-toggle` some com F-09) |
 | D-15 | Baixa | Sem preload da fonte do título | B-02 | integrado |
-| D-16 | Baixa | Capas dos 3 cases em destaque sem `srcset` (1280 px exibidas a ~630 px, 81 KiB a mais no mobile). Achado do Q-04 | Front (`srcset` + `sizes` em `projects-grid.js`, variantes 640 já existem) | em andamento (pedido 23/12) |
-| D-17 | Baixa | Galeria do Nerdola Miner com imagens grandes para o mobile (101 KiB). Achado do Q-04 | Back (`<nome>-640.webp` das galerias via `convert-project-images.py`) + Front (`srcset` nos `projetos/*/index.html`) | Back integrada (`7201486`: 10 variantes em nerdola, pequeno-universo e frota-segura; PontoCorte fica só com o original, prints de 600 px). Front em andamento |
+| D-16 | Baixa | Capas dos 3 cases em destaque sem `srcset` (1280 px exibidas a ~630 px, 81 KiB a mais no mobile). Achado do Q-04 | Front (`srcset` + `sizes` em `projects-grid.js`, variantes 640 já existem) | integrado (`6e360db`; a 768 e 1920 a capa passa de 640 px CSS e o browser pega a 1280, variante 960 dispensada) |
+| D-17 | Baixa | Galeria do Nerdola Miner com imagens grandes para o mobile (101 KiB). Achado do Q-04 | Back (`<nome>-640.webp` das galerias via `convert-project-images.py`) + Front (`srcset` nos `projetos/*/index.html`) | Back integrada (`7201486`: 10 variantes em nerdola, pequeno-universo e frota-segura; PontoCorte fica só com o original, prints de 600 px). Front integrada (`7209092`, `srcset` 640/1280 e `sizes` por grade nas 3 galerias) |
+| D-18 | Baixa | 14 links externos nos 4 casos com `rel="noopener"` sem `noreferrer` (herdado do `master`; apontado pela coordenação na revisão final) | Front | integrado (`06db99f`, só a troca) |
 
 ## Decisões em aberto (dono do site)
 
@@ -182,10 +184,10 @@ Precisam do dono do site:
 
 ## Relatório final da integração
 
-- **Branch**: `claude/integracao-producao-e6c047`, commit final com tudo integrado: `8ed1b58` (código igual a `3205bfa`; depois só documentação). Nada foi enviado ao remoto nem a `master`.
+- **Branch**: `claude/integracao-producao-e6c047`, commit final com tudo integrado: `9d18b7e` (código) mais o commit de documentação seguinte. Inclui D-16, D-17 e D-18 e o `CLAUDE.md` idêntico ao do checkout do dono. Nada foi enviado ao remoto nem a `master`.
 - **Sessões**: Front F-01 a F-11 (11 tarefas + 3 correções), Back B-01 a B-10 (+ anti-flash, head e sitemap), QA Q-01 a Q-06 (+ 3 ajustes de teste e Q-04). Todas integradas; nenhuma pendência nas três.
 - **Evidências**: antes × depois em `qa/02-integracao.md`; baseline em `qa/01-auditoria.md`; screenshots na pasta de notas compartilhada (`qa/screenshots/baseline` e `integracao`). `npm run check` verde em `3205bfa`: build, html-validate 0, worker 18, Playwright 85 ok / 0 falhas / 0 pulados.
-- **Defeitos**: D-01 a D-15 integrados (D-05 com TBT a confirmar no ar); D-16 e D-17 propostos para a próxima rodada.
+- **Defeitos**: D-01 a D-18 integrados (D-05 com TBT a confirmar no ar).
 - **Decisões em aberto**: P-1 e P-2 (acima), M-1 a M-5.
 - **Como o dono verifica**: `git checkout claude/integracao-producao-e6c047`, `npm install`, `npm run check`, `npx vite preview` e abrir `/`, `/en/`, `/projetos/nerdola-miner/` e `/404.html` nos dois temas. Para ligar o formulário, preencher `CONTACT_ENDPOINT` e publicar o Worker (`worker/contato/README.md`).
 - **Deploy**: merge em `master` publica o site pelo `deploy.yml`. Fica a cargo do dono.
@@ -193,6 +195,7 @@ Precisam do dono do site:
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: fechamento. CLAUDE.md com as seções do dono (Back), D-16 e D-17 (Back + Front) e D-18 rel (Front) integrados em `9d18b7e`; `npm run check` verde (85 testes). Rodada fechada; hash enviado à coordenação.
 - 23/12/2026: Q-04 entregue (`2c792f9`) e integrado com a documentação da Front (`ab305d1`) em `8ed1b58`. Sem regressão; D-16 e D-17 propostos. Relatório final e melhorias propostas registrados. Branch pronto para a revisão final da coordenação; `docs/handoff.md` escrito.
 - 23/12/2026: sitemap com `/en/` (Back, `cb48c97`) e link da capa (Front, `de6054b`) integrados. **`npm run check` totalmente verde no `3205bfa`: 85 testes, 0 falhas, 0 pulados.** Resta o Q-04 (em andamento na QA) e o relatório final.
 - 23/12/2026: QA corrigiu os 3 testes (tema e honeypot); integrado em `a673025`. Faltam só o sitemap com a `/en/` (Back) e o aviso no link de imagem (Front) para o check ficar verde.

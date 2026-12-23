@@ -6,9 +6,9 @@ com contexto limpo. O detalhe por tarefa está em
 
 ## Onde está o trabalho
 
-- Branch de integração: `claude/integracao-producao-e6c047`, commit final `8ed1b58`
-  (código igual a `3205bfa`; depois só documentação). Worktree em
-  `.claude/worktrees/integracao-producao-e6c047`.
+- Branch de integração: `claude/integracao-producao-e6c047`, código final em `9d18b7e`
+  (depois só documentação). Worktree em `.claude/worktrees/integracao-producao-e6c047`.
+  O `CLAUDE.md` do branch é idêntico ao do checkout do dono.
 - Branches de origem, todos já integrados: `claude/front-producao-bee5af`,
   `claude/back-producao-69cfd2`, `claude/qa-producao-98f5e4`.
 - Nada foi enviado ao remoto. `master` não foi tocado. O merge em `master` publica o
@@ -16,7 +16,7 @@ com contexto limpo. O detalhe por tarefa está em
 
 ## Estado verificado
 
-- `npm run check` verde em `3205bfa`: build, html-validate 0 erros, 18 testes do Worker,
+- `npm run check` verde em `9d18b7e`: build, html-validate 0 erros, 18 testes do Worker,
   85 testes Playwright (0 falhas, 0 pulados). Com outro worktree ocupando a porta 3113,
   rodar `PORTA_PREVIEW=3123 npm run check`.
 - Re-auditoria (Q-04) em `producao-2026-12/qa/02-integracao.md`: home mobile perf
@@ -60,11 +60,14 @@ Do dono do site:
    comparável. Nesta máquina o Kaspersky injeta script nas medições.
 4. Revisar o branch, mesclar em `master` e acompanhar o deploy.
 
+Feitos no fechamento (23/12): D-16 (`srcset` nas capas em destaque), D-17 (variantes
+640 e `srcset` nas galerias; PontoCorte usa prints de 600 px, sem variante) e D-18
+(`rel="noopener noreferrer"` nos 14 links externos dos casos).
+
 Próxima rodada (baixa prioridade, aprovadas pelo dono antes):
 
-- D-16: `srcset` ou variante de 960 px nas 3 capas em destaque (Front + Back).
-- D-17: variantes menores da galeria do Nerdola Miner (Back).
 - M-5: depoimentos (D-3) e casos em inglês; os dados já têm o objeto `en`.
+- Variante de 960 px para as capas em destaque, se quiser poupar a 1280 em 768 e 1920.
 
 Da QA, se voltar: comparativos lado a lado dos screenshots (pasta de notas
 compartilhada, `qa/screenshots/`).
