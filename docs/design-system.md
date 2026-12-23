@@ -16,7 +16,8 @@ Referência rápida do que já existe no CSS. Antes de criar um estilo novo, pro
 | `about.css` | Seção Sobre: `.about-grid`, `.about-trait`, `.about-stack`. |
 | `toast.css` | Avisos `.toast` criados por `toast.js`. |
 | `case-page.css` | Páginas de estudo de caso (`.cp-*`). Importa só `base.css`. |
-| `custom.css`, `dev-theme.css` | Shims temporários que só importam `nav.css` e `layout.css`. Somem quando o `<head>` apontar direto para os dois. |
+| `fonts.css` | `@font-face` das fontes locais (Plus Jakarta Sans e JetBrains Mono). Primeiro link do `<head>`. |
+| `not-found.css` | Página 404 (`.nf-*`). Importa só `base.css`. |
 
 Ordem no `<head>` da home: `fonts`, `base`, `toast`, `nav`, `layout`, `hero`, `projects`, `sections`, `about`.
 
