@@ -3,7 +3,7 @@
 // 200 ok, 400 validacao (campos), 403 turnstile, 429 limite, 500/503 envio.
 import { test, expect } from '@playwright/test';
 import { abrir } from './apoio/paginas.js';
-import { configurarContato, DADOS_VALIDOS, preencher, SELETOR_FORMULARIO, simularWorker, toast, TOASTS } from './apoio/q06.js';
+import { configurarContato, DADOS_VALIDOS, honeypotInvisivelParaPessoas, preencher, SELETOR_FORMULARIO, simularWorker, toast, TOASTS } from './apoio/q06.js';
 
 async function abrirComFormulario(page, opcoes) {
   await configurarContato(page, opcoes);
@@ -32,7 +32,9 @@ test.describe('formulário de contato', () => {
       expect(id, `campo ${campo} precisa de id para o <label>`).toBeTruthy();
       await expect(form.locator(`label[for="${id}"]`)).toHaveCount(1);
     }
-    await expect(form.locator('[name="site"]')).toBeHidden();
+    const honeypot = form.locator('[name="site"]');
+    await expect(honeypot).toHaveCount(1);
+    expect(await honeypotInvisivelParaPessoas(honeypot)).toMatchObject({ escondidoParaLeitor: true, foraDoTab: true, foraDaTela: true });
     await expect(form.locator('button[type="submit"]')).toBeEnabled();
   });
 
