@@ -77,7 +77,7 @@ test.describe('hreflang entre / e /en/', () => {
   }
 });
 
-test('sitemap.xml lista todas as páginas indexáveis', async ({ request }) => {
+test('sitemap.xml lista todas as páginas indexáveis', async ({ request, baseURL }) => {
   const resposta = await request.get('/sitemap.xml');
   expect(resposta.status()).toBe(200);
   const xml = await resposta.text();
@@ -87,7 +87,7 @@ test('sitemap.xml lista todas as páginas indexáveis', async ({ request }) => {
   }
   // Nada no sitemap pode apontar para página que não existe no build
   for (const loc of locs) {
-    const local = await request.get(localizar(loc, process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3113'));
+    const local = await request.get(localizar(loc, baseURL));
     expect(local.status(), `${loc} do sitemap não responde`).toBe(200);
   }
 });

@@ -14,6 +14,7 @@ Tempo estimado: 10 minutos. Sessão QA, 23/12/2026.
 - [ ] Criou ou removeu página? `npm run sitemap` e conferir `public/sitemap.xml` (`lastmod` atualizado).
 - [ ] Mudou o currículo? `npm run resume` e conferir o PDF em `public/`.
 - [ ] Commits em Conventional Commits pt-BR, um assunto por commit.
+- [ ] Mais de um worktree na máquina? O Playwright sobe o próprio `vite preview` na porta 3113 e falha se ela estiver ocupada (`--strictPort`, sem reaproveitar servidor). Feche o outro preview ou rode `PORTA_PREVIEW=3123 npm run check`. Testar contra um preview alheio significaria testar o `dist/` de outro branch.
 
 ## 2. No pull request
 
