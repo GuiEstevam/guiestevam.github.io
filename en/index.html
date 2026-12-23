@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+ <head>
+  <title>Guilherme Estevam | Full Stack Developer, Laravel and Vue.js</title>
+  <meta charset="utf-8" />
+  <meta
+   name="viewport"
+   content="width=device-width, initial-scale=1"
+  />
+  <meta name="theme-color" content="#0a0f16" />
+  <meta name="color-scheme" content="dark light" />
+  <!-- Tema sem flash: cópia de assets/js/theme-init.js (Front); alterar lá e colar aqui -->
+  <script>
+   (function () {
+    try {
+     var t = localStorage.getItem('tema');
+     if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+     document.documentElement.classList.toggle('light-mode', t === 'light');
+     document.documentElement.classList.toggle('dark-mode', t !== 'light');
+    } catch (e) {}
+   })();
+  </script>
+  <link rel="canonical" href="https://guiestevam.com.br/en/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://guiestevam.com.br/" />
+  <link rel="alternate" hreflang="en" href="https://guiestevam.com.br/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://guiestevam.com.br/" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <meta
+   name="description"
+   content="Portfolio of Guilherme Estevam, Full Stack developer (Laravel and Vue.js), from backend to deploy. Projects in production, freelance work and a background in IT support."
+  />
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:site_name" content="Guilherme Estevam, portfolio" />
+  <meta property="og:url" content="https://guiestevam.com.br/en/" />
+  <meta property="og:title" content="Guilherme Estevam | Full Stack Developer, Laravel and Vue.js" />
+  <meta
+   property="og:description"
+   content="Portfolio of Guilherme Estevam, Full Stack developer (Laravel and Vue.js), from backend to deploy. Projects in production, freelance work and a background in IT support."
+  />
+  <meta
+   property="og:image"
+   content="https://guiestevam.com.br/images/og/home-en.jpg"
+  />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta
+   property="og:image:alt"
+   content="Guilherme Estevam, Full Stack developer: I build web systems that companies use every day"
+  />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://guiestevam.com.br/en/" />
+  <meta name="twitter:title" content="Guilherme Estevam | Full Stack Developer, Laravel and Vue.js" />
+  <meta
+   name="twitter:description"
+   content="Portfolio of Guilherme Estevam, Full Stack developer (Laravel and Vue.js), from backend to deploy. Projects in production, freelance work and a background in IT support."
+  />
+  <meta
+   name="twitter:image"
+   content="https://guiestevam.com.br/images/og/home-en.jpg"
+  />
+  <meta
+   name="twitter:image:alt"
+   content="Guilherme Estevam, Full Stack developer: I build web systems that companies use every day"
+  />
+  <script type="application/ld+json">
+   {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://guiestevam.com.br/#pessoa",
+    "name": "Guilherme Estevam",
+    "url": "https://guiestevam.com.br/en/",
+    "image": "https://guiestevam.com.br/images/guilherme-estevam.webp",
+    "jobTitle": "Full Stack Developer",
+    "description": "Full Stack developer specialized in Laravel and Vue.js, from backend to deploy, with a background in IT support and projects in production.",
+    "email": "mailto:contato.estevamdelima@gmail.com",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Guarulhos",
+     "addressRegion": "SP",
+     "addressCountry": "BR"
+    },
+    "sameAs": [
+     "https://github.com/GuiEstevam",
+     "https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/"
+    ]
+   }
+  </script>
+  <link rel="preload" href="/images/guilherme-estevam.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link
+   rel="preload"
+   href="../assets/fonts/plus-jakarta-sans-latin.woff2"
+   as="font"
+   type="font/woff2"
+   crossorigin
+  />
+  <link rel="stylesheet" href="../assets/css/fonts.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/toast.css" />
+  <link rel="stylesheet" href="../assets/css/nav.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/hero.css" />
+  <link rel="stylesheet" href="../assets/css/projects.css" />
+  <link rel="stylesheet" href="../assets/css/sections.css" />
+  <link rel="stylesheet" href="../assets/css/about.css" />
+ </head>
+ <body class="is-preload">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Navegação fixa -->
+  <nav
+   id="main-navigation"
+   class="site-nav"
+   aria-label="Main navigation"
+  >
+   <div class="nav-container">
+    <a href="#hero" class="logo"
+     ><span class="logo-mark" aria-hidden="true">&lt;/&gt;</span
+     ><strong>Guilherme Estevam</strong><span class="visually-hidden">, go to the top</span></a
+    >
+    <button type="button" class="theme-toggle theme-toggle--bar" data-theme-toggle aria-label="Light theme" aria-pressed="false">
+     <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+     <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button
+     class="menu-toggle"
+     aria-label="Open menu"
+     aria-expanded="false"
+     aria-controls="nav-menu"
+     type="button"
+    >
+     <span class="menu-toggle-icon">
+      <i class="icon solid fa-bars" aria-hidden="true"></i>
+     </span>
+    </button>
+    <ul class="nav-menu" id="nav-menu">
+     <li class="nav-link-item--mobile-only">
+      <a href="#hero" class="nav-link" aria-label="Go to top">
+       <i class="icon solid fa-home nav-link-icon" aria-hidden="true"></i>
+       <span>Home</span>
+      </a>
+     </li>
+     <li>
+      <a href="#projetos" class="nav-link" aria-label="Go to projects">
+       <i class="icon fa-folder-open nav-link-icon" aria-hidden="true"></i>
+       <span>Projects</span>
+      </a>
+     </li>
+     <li>
+      <a href="#sobre" class="nav-link" aria-label="Go to about">
+       <i class="icon fa-user nav-link-icon" aria-hidden="true"></i>
+       <span>About</span>
+      </a>
+     </li>
+     <li>
+      <a href="#trajetoria" class="nav-link" aria-label="Go to journey">
+       <i class="icon solid fa-code-branch nav-link-icon" aria-hidden="true"></i>
+       <span>Journey</span>
+      </a>
+     </li>
+     <li>
+      <a href="#contato" class="nav-link" aria-label="Go to contact">
+       <i class="icon fa-envelope nav-link-icon" aria-hidden="true"></i>
+       <span>Contact</span>
+      </a>
+     </li>
+     <li>
+      <a href="/" class="nav-link nav-link--lang" lang="pt-BR" hreflang="pt-BR" aria-label="PT, versão em português">
+       <span>PT</span>
+      </a>
+     </li>
+     <li class="nav-menu-icons">
+      <button type="button" class="theme-toggle theme-toggle--drawer" data-theme-toggle aria-label="Light theme" aria-pressed="false">
+       <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+       <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <ul class="nav-menu-social" role="list" aria-label="Professional profiles">
+       <li>
+        <a
+         href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/"
+         class="icon brands fa-linkedin"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="LinkedIn profile"
+        ></a>
+       </li>
+       <li>
+        <a
+         href="https://github.com/GuiEstevam"
+         class="icon brands fa-github"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="GitHub profile"
+        ></a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <div
+   id="nav-overlay"
+   class="nav-overlay"
+   aria-hidden="true"
+  ></div>
+
+  <!-- Conteúdo -->
+  <main id="main" class="site-main">
+
+   <!-- Hero Section -->
+   <section
+    id="hero"
+    class="full-viewport-section hero"
+    data-section="hero"
+    aria-labelledby="hero-heading"
+    aria-describedby="hero-subtitle"
+   >
+    <div class="hero-ambient" aria-hidden="true">
+     <span class="hero-orb hero-orb--primary"></span>
+     <span class="hero-orb hero-orb--secondary"></span>
+     <span class="hero-orb hero-orb--tertiary"></span>
+    </div>
+    <div class="hero-content">
+     <div class="hero-grid">
+      <div class="hero-identity hero-enter hero-enter--0">
+       <img
+        class="hero-avatar"
+        src="../images/guilherme-estevam.webp"
+        srcset="../images/guilherme-estevam-320.webp 320w, ../images/guilherme-estevam.webp 640w"
+        sizes="(min-width: 1024px) 5.5rem, 3.5rem"
+        alt="Photo of Guilherme Estevam"
+        width="640"
+        height="640"
+        fetchpriority="high"
+       />
+       <p class="hero-eyebrow">
+        <span class="hero-eyebrow-name">Guilherme Estevam</span>
+        <span class="hero-eyebrow-role">Full Stack Developer</span>
+       </p>
+      </div>
+      <div class="hero-main">
+       <h1 id="hero-heading" class="hero-title hero-enter">
+        I build web systems that companies use every day.
+       </h1>
+       <p id="hero-subtitle" class="hero-subtitle hero-enter hero-enter--2">
+        I handle everything, from the database to the server, and stay close after it goes live.
+       </p>
+      </div>
+
+      <h2 id="hero-facts-title" class="visually-hidden">Professional summary</h2>
+     <div class="hero-facts-group" role="group" aria-labelledby="hero-facts-title">
+     <dl class="hero-facts">
+       <div class="hero-fact hero-enter hero-enter--3">
+        <dt>Stack</dt>
+        <dd>Laravel, Vue.js and Python</dd>
+       </div>
+       <div class="hero-fact hero-enter hero-enter--4">
+        <dt>In production</dt>
+        <dd><span><span data-metric="live-sites">8</span> projects, including e&#8209;commerce stores, a SaaS and internal systems</span></dd>
+       </div>
+       <div class="hero-fact hero-fact--optional hero-enter hero-enter--5">
+        <dt>Integrations</dt>
+        <dd>WhatsApp, payments, QR Code and PDF document reading</dd>
+       </div>
+       <div class="hero-fact hero-enter hero-enter--6">
+        <dt>Based in</dt>
+        <dd>Guarulhos, Brazil · remote work</dd>
+       </div>
+       <div class="hero-fact hero-enter hero-enter--7">
+        <dt>Availability</dt>
+        <dd><span class="hero-status-dot" aria-hidden="true"></span>Available for new projects</dd>
+       </div>
+      </dl>
+     </div>
+
+      <div class="hero-bar hero-enter hero-enter--8">
+       <div class="hero-actions">
+        <a href="#projetos" class="button hero-button-primary">
+         <span>See projects</span>
+         <i class="icon solid fa-arrow-down" aria-hidden="true"></i>
+        </a>
+        <a
+         href="https://wa.me/5511913438979?text=Hi,%20Guilherme!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk."
+         class="hero-link-secondary"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Get in touch on WhatsApp"
+        >
+         <i class="icon brands fa-whatsapp" aria-hidden="true"></i> Get in touch
+        </a>
+       </div>
+       <ul class="hero-links" aria-label="Resume and profiles">
+        <li>
+         <a href="../curriculo-guilherme-estevam.pdf" download="curriculo-guilherme-estevam.pdf" hreflang="pt-BR">
+          <i class="icon solid fa-file-pdf" aria-hidden="true"></i> Resume <span class="visually-hidden">(PDF, in Portuguese)</span>
+         </a>
+        </li>
+        <li>
+         <a href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/" target="_blank" rel="noopener noreferrer">
+          <i class="icon brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+         </a>
+        </li>
+        <li>
+         <a href="https://github.com/GuiEstevam" target="_blank" rel="noopener noreferrer">
+          <i class="icon brands fa-github" aria-hidden="true"></i> GitHub
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section>
+
+
+   <!-- Projetos Section -->
+   <section
+    id="projetos"
+    class="full-viewport-section projects-section"
+    data-section="projetos"
+    aria-labelledby="projects-heading"
+   >
+    <div class="section-content">
+     <header class="section-header projects-header">
+      <h2 id="projects-heading" class="section-title">Projects</h2>
+      <p class="section-subtitle">
+       A store, a barbershop and a vehicle fleet that now run on systems I built.
+      </p>
+     </header>
+
+     <div id="projects-cases" class="projects-cases"></div>
+
+     <div class="projects-more">
+      <div class="projects-more-head">
+       <h3 id="projects-more-title" class="projects-more-title">Other projects</h3>
+       <div class="projects-carousel-nav">
+        <button type="button" class="projects-carousel-btn" data-dir="-1" aria-controls="projects-list" aria-label="Previous projects" disabled>
+         <i class="icon solid fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="projects-carousel-btn" data-dir="1" aria-controls="projects-list" aria-label="Next projects">
+         <i class="icon solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+       </div>
+      </div>
+      <div id="projects-filters" class="projects-filters" role="group" aria-label="Filter projects by category"></div>
+      <p id="projects-empty" class="projects-empty" aria-live="polite" hidden>No projects in this category.</p>
+      <ul id="projects-list" class="projects-list" aria-labelledby="projects-more-title" tabindex="0"></ul>
+     </div>
+    </div>
+   </section>
+
+
+   <!-- Sobre Section -->
+   <section
+    id="sobre"
+    class="full-viewport-section page-section"
+    data-section="sobre"
+    aria-labelledby="sobre-heading"
+   >
+    <div class="section-content">
+     <header class="section-header page-section-header">
+      <h2 id="sobre-heading" class="section-title">About</h2>
+     </header>
+
+     <div class="about-grid">
+      <div class="about-bio">
+       <p class="about-lead">
+        I started in 2020 in IT support, helping the people who got stuck when a system failed.
+       </p>
+       <p>
+        Today I also build software, and I always start with the people who will use it: what slows their routine, what turns into a ticket and what cannot fail.
+       </p>
+      </div>
+
+      <section class="about-stack" aria-labelledby="about-stack-title">
+       <h3 id="about-stack-title" class="page-label">Everyday tools</h3>
+       <div class="about-stack-group">
+        <span class="about-stack-name">Backend</span>
+        <ul class="about-chips" role="list">
+         <li><i class="icon brands fa-laravel" aria-hidden="true"></i>Laravel</li>
+         <li><i class="icon brands fa-php" aria-hidden="true"></i>PHP</li>
+         <li><i class="icon brands fa-python" aria-hidden="true"></i>Python</li>
+         <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Livewire</li>
+         <li><i class="icon solid fa-flask" aria-hidden="true"></i>Flask</li>
+         <li><i class="icon solid fa-database" aria-hidden="true"></i>MySQL</li>
+         <li><i class="icon solid fa-database" aria-hidden="true"></i>PostgreSQL</li>
+        </ul>
+       </div>
+       <div class="about-stack-group">
+        <span class="about-stack-name">Frontend</span>
+        <ul class="about-chips" role="list">
+         <li><i class="icon brands fa-vuejs" aria-hidden="true"></i>Vue.js</li>
+         <li><i class="icon brands fa-react" aria-hidden="true"></i>React</li>
+         <li><i class="icon brands fa-js-square" aria-hidden="true"></i>TypeScript</li>
+         <li><i class="icon brands fa-js" aria-hidden="true"></i>JavaScript</li>
+         <li><i class="icon brands fa-css3-alt" aria-hidden="true"></i>Tailwind</li>
+        </ul>
+       </div>
+       <div class="about-stack-group">
+        <span class="about-stack-name">Infra and tools</span>
+        <ul class="about-chips" role="list">
+         <li><i class="icon brands fa-docker" aria-hidden="true"></i>Docker</li>
+         <li><i class="icon brands fa-git-alt" aria-hidden="true"></i>Git and GitHub</li>
+         <li><i class="icon solid fa-network-wired" aria-hidden="true"></i>REST APIs</li>
+         <li><i class="icon solid fa-bolt" aria-hidden="true"></i>Vite</li>
+        </ul>
+       </div>
+      </section>
+
+      <ul class="about-traits" role="list" aria-label="How I work">
+       <li class="about-trait">
+        <span class="about-trait-icon" aria-hidden="true"><i class="icon solid fa-heartbeat"></i></span>
+        <h3 class="about-trait-title">A support background</h3>
+        <p>Before shipping, I already think about backups, monitoring and what to do if something goes down.</p>
+       </li>
+       <li class="about-trait">
+        <span class="about-trait-icon" aria-hidden="true"><i class="icon fa-comments"></i></span>
+        <h3 class="about-trait-title">Straight to the developer</h3>
+        <p>You explain the problem to the same person who will write the code.</p>
+       </li>
+       <li class="about-trait">
+        <span class="about-trait-icon" aria-hidden="true"><i class="icon solid fa-vial"></i></span>
+        <h3 class="about-trait-title">Tested before going live</h3>
+        <p>Frota Segura has 512 tests, and Nerdola only comes back online if the post-deploy test passes.</p>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </section>
+
+
+   <!-- Trajetória Section -->
+   <section
+    id="trajetoria"
+    class="full-viewport-section page-section"
+    data-section="trajetoria"
+    aria-labelledby="trajetoria-heading"
+   >
+    <div class="section-content">
+     <header class="section-header page-section-header">
+      <h2 id="trajetoria-heading" class="section-title">Journey</h2>
+     </header>
+
+     <div class="journey-grid">
+      <section class="journey-column journey-column--work" aria-labelledby="journey-work-title">
+       <h3 id="journey-work-title" class="page-label">Experience</h3>
+       <ol id="experience-timeline" class="journey-list" role="list"></ol>
+      </section>
+
+      <section class="journey-column journey-column--study" aria-labelledby="journey-study-title">
+       <h3 id="journey-study-title" class="page-label">Education and publication</h3>
+       <ol id="education-list" class="journey-list" role="list"></ol>
+      </section>
+     </div>
+    </div>
+   </section>
+
+
+   <!-- Contato Section -->
+   <section
+    id="contato"
+    class="full-viewport-section page-section contact-section"
+    data-section="contato"
+    aria-labelledby="contact-heading"
+   >
+    <div class="section-content">
+     <header class="section-header page-section-header">
+      <h2 id="contact-heading" class="section-title">Contact</h2>
+     </header>
+
+     <div class="contact-grid">
+      <div class="contact-intro">
+       <p class="contact-lead">
+        Want to get a system off the ground or have an open position? Reach out.
+       </p>
+       <a
+        href="https://wa.me/5511913438979?text=Hi,%20Guilherme!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk."
+        class="button contact-cta"
+        target="_blank"
+        rel="noopener noreferrer"
+       >
+        <i class="icon brands fa-whatsapp" aria-hidden="true"></i>
+        <span>Chat on WhatsApp</span>
+       </a>
+      </div>
+
+      <ul class="contact-channels" role="list" aria-label="Contact channels">
+       <li class="contact-channel">
+        <span class="page-label contact-channel-label">E-mail</span>
+        <a href="mailto:contato.estevamdelima@gmail.com" class="contact-channel-value">
+         contato.estevamdelima<wbr>@gmail.com
+        </a>
+        <button
+         type="button"
+         class="contact-channel-action"
+         data-copy-text="contato.estevamdelima@gmail.com"
+         aria-label="Copy e-mail"
+         title="Copy e-mail"
+        >
+         <i class="icon fa-copy" aria-hidden="true"></i>
+        </button>
+       </li>
+       <li class="contact-channel">
+        <span class="page-label contact-channel-label">WhatsApp</span>
+        <a
+         href="https://wa.me/5511913438979?text=Hi,%20Guilherme!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk."
+         class="contact-channel-value"
+         target="_blank"
+         rel="noopener noreferrer"
+        >
+         (11) 91343-8979
+        </a>
+       </li>
+       <li class="contact-channel">
+        <span class="page-label contact-channel-label">LinkedIn</span>
+        <a
+         href="https://www.linkedin.com/in/guilherme-estevam-de-lima-407575168/"
+         class="contact-channel-value"
+         target="_blank"
+         rel="noopener noreferrer"
+        >
+         Guilherme Estevam de Lima
+        </a>
+       </li>
+       <li class="contact-channel">
+        <span class="page-label contact-channel-label">GitHub</span>
+        <a
+         href="https://github.com/GuiEstevam"
+         class="contact-channel-value"
+         target="_blank"
+         rel="noopener noreferrer"
+        >
+         GuiEstevam
+        </a>
+       </li>
+      </ul>
+     </div>
+
+     <!-- Formulário: aparece só quando config.js tem um endpoint -->
+     <form class="contact-form" method="post" novalidate hidden aria-labelledby="contact-form-title">
+      <h3 id="contact-form-title" class="page-label contact-form-title">Or send a message here</h3>
+      <div class="contact-form-grid">
+       <div class="form-field">
+        <label for="contato-nome">Name</label>
+        <input id="contato-nome" name="nome" type="text" autocomplete="name" maxlength="80" aria-describedby="erro-nome" />
+        <p id="erro-nome" class="form-error" aria-live="polite"></p>
+       </div>
+       <div class="form-field">
+        <label for="contato-email">E-mail</label>
+        <input id="contato-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="erro-email" />
+        <p id="erro-email" class="form-error" aria-live="polite"></p>
+       </div>
+       <div class="form-field form-field--full">
+        <label for="contato-mensagem">Message</label>
+        <textarea id="contato-mensagem" name="mensagem" rows="5" maxlength="2000" aria-describedby="erro-mensagem"></textarea>
+        <p id="erro-mensagem" class="form-error" aria-live="polite"></p>
+       </div>
+       <div class="form-honeypot" aria-hidden="true">
+        <label for="contato-site">Website</label>
+        <input id="contato-site" name="site" type="text" tabindex="-1" autocomplete="off" />
+       </div>
+       <div class="form-field--full cf-turnstile" data-theme="auto" data-language="en"></div>
+       <div class="form-field--full">
+        <button type="submit" class="contact-cta contact-form-submit">Send message</button>
+       </div>
+      </div>
+     </form>
+    </div>
+   </section>
+
+   <!-- Footer -->
+  </main>
+
+  <footer id="footer" class="site-footer">
+      <div class="site-footer-inner">
+       <p class="copyright">&copy; 2026 Guilherme Estevam</p>
+       <ul class="site-footer-social" role="list" aria-label="Other networks">
+        <li>
+         <a href="https://www.instagram.com/srhiddan" target="_blank" rel="noopener noreferrer" aria-label="Instagram @srhiddan">
+          <i class="icon brands fa-instagram" aria-hidden="true"></i> Instagram
+         </a>
+        </li>
+        <li>
+         <a href="https://www.tiktok.com/@srhiddan" target="_blank" rel="noopener noreferrer" aria-label="TikTok @srhiddan">
+          <i class="icon brands fa-tiktok" aria-hidden="true"></i> TikTok
+         </a>
+        </li>
+       </ul>
+      </div>
+  </footer>
+
+  <!-- Script principal da aplicação (Vite) -->
+  <script type="module" src="../assets/js/app.js"></script>
+  <!-- Cloudflare Web Analytics (sem cookies) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "23a8490041d848aa8afbc4773ba75b97"}'></script>
+ </body>
+</html>

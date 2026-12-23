@@ -3,12 +3,14 @@
  */
 
 /**
- * Formata duração entre duas datas em pt-BR (ex.: "2 anos e 4 meses")
+ * Formata duração entre duas datas (ex.: "2 anos e 4 meses" / "2 years and 4 months")
  * @param {Date|string} startDate - Início do período
  * @param {Date|string|null} [endDate] - Fim (padrão: hoje)
+ * @param {'pt'|'en'} [idioma='pt']
  * @returns {string} Duração formatada
  */
-export function formatDuration(startDate, endDate = null) {
+export function formatDuration(startDate, endDate = null, idioma = 'pt') {
+    const en = idioma === 'en';
     if (!startDate) return '';
 
     const start = new Date(startDate);
@@ -27,16 +29,20 @@ export function formatDuration(startDate, endDate = null) {
     }
 
     if (totalMonths < 1) {
-        return 'menos de 1 mês';
+        return en ? 'under a month' : 'menos de 1 mês';
     }
 
     const years = Math.floor(totalMonths / 12);
     const months = totalMonths % 12;
 
-    const yearLabel = years === 1 ? '1 ano' : `${years} anos`;
-    const monthLabel = months === 1 ? '1 mês' : `${months} meses`;
+    const yearLabel = en
+        ? (years === 1 ? '1 year' : `${years} years`)
+        : (years === 1 ? '1 ano' : `${years} anos`);
+    const monthLabel = en
+        ? (months === 1 ? '1 month' : `${months} months`)
+        : (months === 1 ? '1 mês' : `${months} meses`);
 
     if (years === 0) return monthLabel;
     if (months === 0) return yearLabel;
-    return `${yearLabel} e ${monthLabel}`;
+    return en ? `${yearLabel} and ${monthLabel}` : `${yearLabel} e ${monthLabel}`;
 }

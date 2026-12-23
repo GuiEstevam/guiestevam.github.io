@@ -6,6 +6,7 @@
 import { EXPERIENCE_ITEMS } from './data/experience.js';
 import { EDUCATION_ITEMS } from './data/education.js';
 import { formatDuration } from './utils/formatters.js';
+import { emIngles, textoDoItem, objetoDoItem, t } from './utils/i18n.js';
 
 export function renderExperienceTimeline() {
  const work = document.getElementById('experience-timeline');
@@ -44,7 +45,7 @@ function createMeta(period, extra, current) {
  const meta = el('p', 'journey-meta');
  meta.appendChild(el('span', 'journey-period', period));
  if (extra) meta.appendChild(el('span', 'journey-extra', extra));
- if (current) meta.appendChild(el('span', 'journey-badge', 'Atual'));
+ if (current) meta.appendChild(el('span', 'journey-badge', t('Atual', 'Current')));
  return meta;
 }
 
@@ -62,19 +63,23 @@ function createShell(item, iconName) {
 function createExperienceItem(item) {
  const { li, card } = createShell(item, 'solid fa-briefcase');
 
- const duration = item.startDate ? formatDuration(item.startDate, item.endDate || null) : '';
- card.appendChild(createMeta(item.period, duration, item.current));
- card.appendChild(el('h4', 'journey-title', item.title));
- card.appendChild(el('p', 'journey-org', item.company));
+ const duration = item.startDate
+  ? formatDuration(item.startDate, item.endDate || null, emIngles() ? 'en' : 'pt')
+  : '';
+ card.appendChild(createMeta(textoDoItem(item, 'period'), duration, item.current));
+ card.appendChild(el('h4', 'journey-title', textoDoItem(item, 'title')));
+ card.appendChild(el('p', 'journey-org', textoDoItem(item, 'company')));
 
- if (item.description && !item.compact) {
-  card.appendChild(el('p', 'journey-text', item.description));
+ const description = textoDoItem(item, 'description');
+ if (description && !item.compact) {
+  card.appendChild(el('p', 'journey-text', description));
  }
 
- if (item.link) {
+ const link = objetoDoItem(item, 'link');
+ if (link) {
   const a = el('a', 'journey-link');
-  a.href = item.link.href;
-  a.appendChild(el('span', null, item.link.label));
+  a.href = link.href;
+  a.appendChild(el('span', null, link.label));
   const icon = el('i', 'icon solid fa-arrow-up');
   icon.setAttribute('aria-hidden', 'true');
   a.appendChild(icon);
@@ -87,12 +92,13 @@ function createExperienceItem(item) {
 function createEducationItem(item) {
  const { li, card } = createShell(item, item.current ? 'solid fa-graduation-cap' : 'solid fa-award');
 
- card.appendChild(createMeta(item.period, item.current ? '' : item.status, item.current));
- card.appendChild(el('h4', 'journey-title', item.title));
- card.appendChild(el('p', 'journey-org', item.institution));
+ card.appendChild(createMeta(textoDoItem(item, 'period'), item.current ? '' : textoDoItem(item, 'status'), item.current));
+ card.appendChild(el('h4', 'journey-title', textoDoItem(item, 'title')));
+ card.appendChild(el('p', 'journey-org', textoDoItem(item, 'institution')));
 
- if (item.publication) {
-  card.appendChild(createPublication(item.publication));
+ const publication = objetoDoItem(item, 'publication');
+ if (publication) {
+  card.appendChild(createPublication(publication));
  }
 
  return li;
@@ -113,7 +119,7 @@ function createPublication(pub) {
  body.appendChild(el('span', 'journey-publication-kind', `${pub.kind} · ${pub.venue}`));
  body.appendChild(el('span', 'journey-publication-title', pub.title));
 
- const cta = el('span', 'journey-publication-cta', 'Ler artigo');
+ const cta = el('span', 'journey-publication-cta', t('Ler artigo', 'Read the paper'));
  const icon = el('i', 'icon solid fa-external-link-alt');
  icon.setAttribute('aria-hidden', 'true');
  cta.appendChild(icon);
@@ -121,6 +127,6 @@ function createPublication(pub) {
  a.appendChild(body);
 
  // Nome acessível: o texto visível do card mais o aviso de nova aba
- cta.append(el('span', 'visually-hidden', ' (abre em nova aba)'));
+ cta.append(el('span', 'visually-hidden', t(' (abre em nova aba)', ' (opens in a new tab)')));
  return a;
 }

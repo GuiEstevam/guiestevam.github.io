@@ -7,6 +7,7 @@
  */
 
 import { CASE_STUDIES, OTHER_PROJECTS } from './data/projects.js';
+import { emIngles, textoDoItem, t } from './utils/i18n.js';
 
 /* ---------- Utilidades ---------- */
 
@@ -27,7 +28,7 @@ function externalLink(href, className, label, context) {
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.append(el('span', null, label));
-  link.append(el('span', 'visually-hidden', `${context ? ` ${context}` : ''} (abre em nova aba)`));
+  link.append(el('span', 'visually-hidden', `${context ? ` ${context}` : ''}${t(' (abre em nova aba)', ' (opens in a new tab)')}`));
   const icon = el('i', 'icon solid fa-external-link-alt');
   icon.setAttribute('aria-hidden', 'true');
   link.append(icon);
@@ -56,6 +57,11 @@ function iconEl(classes) {
   return icon;
 }
 
+/** Caminho do catálogo ("images/x.webp") a partir da raiz do site, para valer também em /en/ */
+function fromRoot(path) {
+  return /^(\/|https?:)/.test(path) ? path : `/${path}`;
+}
+
 function truncate(text, max = 90) {
   if (!text || text.length <= max) return text || '';
   return `${text.slice(0, max).replace(/\s+\S*$/, '')}…`;
@@ -80,8 +86,8 @@ function createCaseMedia(project, index) {
     shot.setAttribute('aria-hidden', 'true');
   }
   const img = document.createElement('img');
-  img.src = project.image;
-  img.alt = `Tela do ${project.name}`;
+  img.src = fromRoot(project.image);
+  img.alt = `${t('Tela do', 'Screen of')} ${project.name}`;
   img.width = 1280;
   img.height = 800;
   img.decoding = 'async';
@@ -103,13 +109,13 @@ function createCaseStudy(project, index) {
   const meta = el('p', 'case-meta');
   meta.append(
     el('span', 'case-index', String(index + 1).padStart(2, '0')),
-    el('span', 'case-category', project.category)
+    el('span', 'case-category', textoDoItem(project, 'category'))
   );
 
   const title = el('h3', 'case-title', project.name);
   title.id = headingId;
 
-  const summary = el('p', 'case-summary', project.summary || project.description);
+  const summary = el('p', 'case-summary', textoDoItem(project, 'summary') || textoDoItem(project, 'description'));
 
   const body = el('div', 'case-body');
   body.append(meta, title, summary);
@@ -132,9 +138,11 @@ function createCaseStudy(project, index) {
     const buttons = el('div', 'case-buttons');
     if (project.caseUrl) {
       // Nome acessível = texto visível + complemento oculto (axe label-content-name-mismatch)
-      const caseLink = el('a', 'case-button case-button--primary', 'Ler estudo de caso');
+      const caseLink = el('a', 'case-button case-button--primary', t('Ler estudo de caso', 'Read the case study'));
       caseLink.href = project.caseUrl;
-      caseLink.append(el('span', 'visually-hidden', ` do ${project.name}`), document.createTextNode(' '));
+      caseLink.append(el('span', 'visually-hidden', `${t(' do', ' of')} ${project.name}`));
+      if (emIngles()) caseLink.append(document.createTextNode(' (in Portuguese)'));
+      caseLink.append(document.createTextNode(' '));
       const arrow = el('i', 'icon solid fa-arrow-right');
       arrow.setAttribute('aria-hidden', 'true');
       caseLink.append(arrow);
@@ -143,16 +151,17 @@ function createCaseStudy(project, index) {
     const visit = externalLink(
       project.demoUrl,
       !project.caseUrl && index === 0 ? 'case-button case-button--primary' : 'case-button case-button--ghost',
-      project.linkLabel || 'Visitar site',
-      `do ${project.name}`
+      textoDoItem(project, 'linkLabel') || t('Visitar site', 'Visit the site'),
+      `${t('do', 'of')} ${project.name}`
     );
     buttons.append(visit);
     actions.append(buttons);
-    if (project.linkNote) {
+    const linkNote = textoDoItem(project, 'linkNote');
+    if (linkNote) {
       const note = el('span', 'case-link-note');
       const lock = el('i', 'icon solid fa-lock');
       lock.setAttribute('aria-hidden', 'true');
-      note.append(lock, document.createTextNode(` ${project.linkNote}`));
+      note.append(lock, document.createTextNode(` ${linkNote}`));
       actions.append(note);
     }
     body.append(actions);
@@ -174,9 +183,10 @@ function renderCaseStudies(container) {
 function toListItem(project) {
   return {
     name: project.name,
-    category: project.category,
-    status: project.status || '',
-    tagline: project.tagline || truncate(project.description),
+    category: project.category, // sempre em pt-BR: é a chave do filtro
+    categoryLabel: textoDoItem(project, 'category'),
+    status: textoDoItem(project, 'status') || '',
+    tagline: textoDoItem(project, 'tagline') || truncate(textoDoItem(project, 'description')),
     stack: (project.stack || []).slice(0, 3),
     image: project.image || '',
     demoUrl: project.demoUrl || '',
@@ -190,11 +200,11 @@ function createProjectThumb(item) {
 
   if (item.image) {
     const img = document.createElement('img');
-    img.src = item.image;
+    img.src = fromRoot(item.image);
     // Variante 640x400 gerada por scripts/ (Back): public/images/<nome>-640.webp
-    img.srcset = `${item.image.replace(/\.webp$/, '-640.webp')} 640w, ${item.image} 1280w`;
+    img.srcset = `${fromRoot(item.image).replace(/\.webp$/, '-640.webp')} 640w, ${fromRoot(item.image)} 1280w`;
     img.sizes = '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 80vw';
-    img.alt = `Tela do ${item.name}`;
+    img.alt = `${t('Tela do', 'Screen of')} ${item.name}`;
     img.width = 640;
     img.height = 400;
     img.loading = 'lazy';
@@ -218,7 +228,7 @@ function createProjectTile(item) {
   const body = el('div', 'project-tile-body');
 
   const head = el('div', 'project-tile-head');
-  head.append(el('h4', 'project-tile-title', item.name), el('span', 'project-tile-category', item.category));
+  head.append(el('h4', 'project-tile-title', item.name), el('span', 'project-tile-category', item.categoryLabel));
   if (item.status) head.append(el('span', 'project-tile-status', item.status));
 
   const desc = el('p', 'project-tile-desc', item.tagline);
@@ -226,16 +236,18 @@ function createProjectTile(item) {
 
   const actions = el('div', 'project-tile-actions');
   if (item.demoUrl) {
-    actions.append(externalLink(item.demoUrl, 'project-tile-link', 'Ver site', `do ${item.name}`));
+    actions.append(externalLink(item.demoUrl, 'project-tile-link', t('Ver site', 'See the site'), `${t('do', 'of')} ${item.name}`));
   }
   if (item.repoUrl) {
-    actions.append(externalLink(item.repoUrl, 'project-tile-link', 'Código', `do ${item.name}`));
+    actions.append(externalLink(item.repoUrl, 'project-tile-link', t('Código', 'Code'), `${t('do', 'of')} ${item.name}`));
   }
   if (item.caseUrl) {
     // Página própria do estudo de caso (mesma aba)
-    const caseLink = el('a', 'project-tile-link', 'Estudo de caso');
+    const caseLink = el('a', 'project-tile-link', t('Estudo de caso', 'Case study'));
     caseLink.href = item.caseUrl;
-    caseLink.append(el('span', 'visually-hidden', ` do ${item.name}`), document.createTextNode(' '));
+    caseLink.append(el('span', 'visually-hidden', `${t(' do', ' of')} ${item.name}`));
+    if (emIngles()) caseLink.append(document.createTextNode(' (in Portuguese)'));
+    caseLink.append(document.createTextNode(' '));
     const arrow = el('i', 'icon solid fa-arrow-right');
     arrow.setAttribute('aria-hidden', 'true');
     caseLink.append(arrow);
@@ -246,7 +258,7 @@ function createProjectTile(item) {
     const note = el('span', 'project-tile-note');
     const lock = el('i', 'icon solid fa-lock');
     lock.setAttribute('aria-hidden', 'true');
-    note.append(lock, document.createTextNode('Uso interno, sem link público'));
+    note.append(lock, document.createTextNode(t('Uso interno, sem link público', 'Internal use, no public link')));
     actions.append(note);
   }
 
@@ -272,11 +284,11 @@ function renderOtherProjects(list) {
  * (ex.: SaaS, Integração) só aparece em "Todos".
  */
 const FILTER_GROUPS = [
-  { label: 'Todos' },
-  { label: 'E-commerce', categories: ['E-commerce'] },
-  { label: 'Operação', categories: ['Operação'] },
-  { label: 'Institucional', categories: ['Institucional'] },
-  { label: 'Acadêmico', categories: ['TCC', 'Extensão', 'Open source'] },
+  { label: 'Todos', en: 'All' },
+  { label: 'E-commerce', en: 'E-commerce', categories: ['E-commerce'] },
+  { label: 'Operação', en: 'Operations', categories: ['Operação'] },
+  { label: 'Institucional', en: 'Institutional', categories: ['Institucional'] },
+  { label: 'Acadêmico', en: 'Academic', categories: ['TCC', 'Extensão', 'Open source'] },
 ];
 
 function setupFilters(list) {
@@ -299,7 +311,7 @@ function setupFilters(list) {
   };
 
   FILTER_GROUPS.forEach((group, index) => {
-    const btn = el('button', 'projects-filter', group.label);
+    const btn = el('button', 'projects-filter', t(group.label, group.en));
     btn.type = 'button';
     btn.setAttribute('aria-pressed', String(index === 0));
     btn.addEventListener('click', () => {
