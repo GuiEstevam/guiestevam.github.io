@@ -102,6 +102,12 @@ function createCaseMedia(project, index) {
   }
   const img = document.createElement('img');
   img.src = fromRoot(project.image);
+  // Variante 640x400 (Back): public/images/<nome>-640.webp. Larguras medidas da capa:
+  // destaque 86vw até 1023 e ~46vw depois; demais 42vw de 768 a 1439 e ~19vw a partir de 1440
+  img.srcset = `${fromRoot(project.image).replace(/\.webp$/, '-640.webp')} 640w, ${fromRoot(project.image)} 1280w`;
+  img.sizes = index === 0
+    ? '(min-width: 1024px) 46vw, 86vw'
+    : '(min-width: 1440px) 19vw, (min-width: 768px) 42vw, 86vw';
   // Dentro do link, o nome já diz o que é; sem link, o alt descreve a imagem
   img.alt = target ? '' : `${t('Tela do', 'Screen of')} ${project.name}`;
   img.width = 1280;
