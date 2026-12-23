@@ -43,10 +43,10 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | B-02 | Fontes auto-hospedadas | integrado | Commit `a00a6fa`. 3 WOFF2 variáveis (66 kB), `scripts/build-fonts.py`, OFL junto. Verificado: zero `googleapis` no `dist`, preload com o mesmo hash do CSS | |
 | B-03 | Performance de entrega | integrado | Commit `8ecb64b`. Preload das imagens de LCP (35 a 40 kB cada), `target: es2022`, polyfill de modulepreload desligado (JS 31,5 → 30,6 kB). Lighthouse antes/depois: aguardando números do Back e do QA | Lighthouse antes/depois com o QA |
 | B-04 | SEO dos casos (JSON-LD, OG JPG, sitemap `lastmod`) | integrado | Commit `92f192b`. `scripts/build-og-images.py` (5 JPG 1200×630, 55 a 64 kB), `scripts/build-sitemap.py` (`lastmod` do git), JSON-LD `BreadcrumbList` + `CreativeWork` validado (JSON parseável nas 4 páginas). Pendente no B-06: `fetch-depth: 0` no `deploy.yml` para o sitemap ter datas reais; validação externa (Rich Results/OG) com o QA | |
-| B-05 | `404.html` no build | em andamento | Depende do HTML do Front (F-06) |
-| B-06 | Deploy e CI (`check` no `deploy.yml`, README) | pendente | Depende do `npm run check` (Q-02) |
-| B-07 | Dados (`projects.js`) | pendente | |
-| B-08 | Scripts (`requirements.txt`, docstrings) | pendente | Atalhos em `package.json` via QA |
+| B-05 | `404.html` no build | integrado | Commit `d2f1ede`. Entrada `naoEncontrada` condicional a `existsSync`; vira fixa quando o F-06 chegar. `dist/404.html` ainda não existe |
+| B-06 | Deploy e CI (`check` no `deploy.yml`, README) | em revisão | Commit `edd1619` relatado pelo Back |
+| B-07 | Dados (`projects.js`) | integrado | Commit `7f562d5`. Campos sem uso removidos (`outcome`, `updatedAt`, `mobileImage`, `highlights`, `highlightIcons`, `stats`); `featuredOrder` 1 a 14 na mesma ordem; `countLiveProjects()` comentado, conferido em 8 |
+| B-08 | Scripts (`requirements.txt`, docstrings) | integrado | Commit `1a12496`. Atalhos npm pedidos ao QA: `icons`, `fonts`, `images`, `og`, `sitemap`, `resume` |
 | B-09 | Worker de contato em `worker/contato/` (sem deploy) | pendente | Liberada por D-1. Depois do backlog original |
 | B-10 | Inglês nos dados e no `<head>` (`hreflang`, sitemap, `vite.config.js`) | pendente | Liberada por D-4. Por último, junto com F-11. Estrutura: `en: {...}` por item (ver "Decisões da Orquestração") |
 
