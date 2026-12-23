@@ -32,7 +32,7 @@ referência a algo disso em código ou documento, é resíduo: remova.
 
 | Página | Arquivo | CSS |
 |---|---|---|
-| Home (seções hero, projetos, sobre, trajetória, contato) | `index.html` | `base, toast, custom, dev-theme, hero, projects, sections, about` |
+| Home (seções hero, projetos, sobre, trajetória, contato) | `index.html` | `base, toast, nav, layout, hero, projects, sections, about` |
 | Estudos de caso | `projetos/<slug>/index.html` | `case-page.css` |
 | Página de erro | `404.html` (raiz) | mesmo tema da home |
 
