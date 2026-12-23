@@ -29,6 +29,8 @@ FONTS = ROOT / "assets" / "fonts"
 
 WIDTH, HEIGHT = 1200, 630
 SITE = "guiestevam.com.br"
+# Frase do hero da home em inglês (en/index.html); manter igual ao h1 de lá.
+HERO_PHRASE_EN = "I build web systems that companies use every day."
 
 # Mesmas cores dos tokens de assets/css/dev-theme.css
 BG = "#0a0f16"
@@ -162,7 +164,7 @@ def case_image(project: dict) -> Image.Image:
     return canvas
 
 
-def home_image(name: str, role: str, phrase: str) -> Image.Image:
+def home_image(name: str, role: str, phrase: str, label: str = "Portfólio") -> Image.Image:
     canvas = background()
     # Foto redonda com anel do acento
     diameter = 330
@@ -178,7 +180,7 @@ def home_image(name: str, role: str, phrase: str) -> Image.Image:
     canvas.paste(photo, (cx - diameter // 2, cy - diameter // 2), photo_mask)
 
     draw = ImageDraw.Draw(canvas)
-    header(draw, "Portfólio")
+    header(draw, label)
     name_font = sans(64, 800)
     y = draw_lines(draw, wrap(name, name_font, 640, 2), 72, 168, name_font, TEXT, 72)
     draw.text((72, y + 4), role, font=mono(24, 500), fill=ACCENT)
@@ -234,6 +236,11 @@ def main():
     for project in case_studies():
         save(case_image(project), OUT_DIR / f"{project['slug']}.jpg")
     save(home_image("Guilherme Estevam", "Desenvolvedor Full Stack", hero_phrase()), OUT_DIR / "home.jpg")
+    # Home em inglês (/en/): mesma composição, frase do hero traduzida.
+    save(
+        home_image("Guilherme Estevam", "Full Stack Developer", HERO_PHRASE_EN, label="Portfolio"),
+        OUT_DIR / "home-en.jpg",
+    )
 
 
 if __name__ == "__main__":

@@ -25,6 +25,7 @@ PAGINAS = [
     ("/projetos/pontocorte/", "0.8", ["projetos/pontocorte/index.html"]),
     ("/projetos/frota-segura/", "0.8", ["projetos/frota-segura/index.html"]),
     ("/projetos/pequeno-universo/", "0.8", ["projetos/pequeno-universo/index.html"]),
+    ("/en/", "0.9", ["en/index.html", *DADOS]),
 ]
 
 
@@ -42,6 +43,9 @@ def last_commit_date(files: list) -> str:
 def main():
     entries = []
     for path, priority, files in PAGINAS:
+        if not (ROOT / files[0]).exists():
+            print(f"{path} (página ainda não existe, fora do sitemap)")
+            continue
         lastmod = last_commit_date(files)
         lastmod_tag = f"\n    <lastmod>{lastmod}</lastmod>" if lastmod else ""
         entries.append(

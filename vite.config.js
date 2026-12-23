@@ -12,6 +12,8 @@ const PAGINAS = {
   frotaSegura: 'projetos/frota-segura/index.html',
   // Página de erro do GitHub Pages: precisa sair em dist/404.html, na raiz.
   naoEncontrada: '404.html',
+  // Home em inglês.
+  en: 'en/index.html',
 };
 
 // Só entra no build o que existe no disco: um HTML ainda não criado não

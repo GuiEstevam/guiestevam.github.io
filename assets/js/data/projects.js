@@ -23,6 +23,8 @@
  *   production    false = acadêmico, de estudo ou em implantação; fica fora
  *                 da contagem "Em produção" do hero
  *   ready         false = ainda não exibir (ex.: sem screenshot)
+ *   en            textos em inglês para a home /en/ (tagline, summary,
+ *                 description, category, status); campo ausente cai no pt-BR
  *
  * Números, datas e resultados: só o que foi conferido com o cliente ou no
  * código do projeto. Nada de estimativa.
@@ -43,6 +45,11 @@ const PROJECT_CATALOG = [
   caseStudy: 2,
   summary: 'Agenda, caixa e lembretes no mesmo app, para a barbearia largar a planilha.',
   caseUrl: '/projetos/pontocorte/',
+  en: {
+   category: 'SaaS',
+   description: 'Management SaaS for busy barbershops. Brings real-time booking, cash flow and automatic WhatsApp reminders into one app.',
+   summary: 'Schedule, cash and reminders in one app, so the barbershop can drop the spreadsheet.',
+  },
  },
  {
   id: 'nerdola-miner',
@@ -58,6 +65,11 @@ const PROJECT_CATALOG = [
   caseStudy: 1,
   summary: 'Vendia mineradoras de Bitcoin pelo WhatsApp. Hoje o cliente compra direto no site.',
   caseUrl: '/projetos/nerdola-miner/',
+  en: {
+   category: 'E-commerce',
+   description: 'High-volume e-commerce for Bitcoin mining hardware (ASICs), with payment integration, a structured catalog and live profitability calculators.',
+   summary: 'Used to sell Bitcoin miners over WhatsApp. Today customers buy straight from the site.',
+  },
  },
  {
   id: 'pequeno-universo',
@@ -72,6 +84,11 @@ const PROJECT_CATALOG = [
   stack: ['Laravel', 'Vue.js', 'Filament', 'MySQL'],
   featuredOrder: 4,
   caseUrl: '/projetos/pequeno-universo/',
+  en: {
+   category: 'E-commerce',
+   tagline: 'Kids clothing, from the shop window to PIX, without leaving the store',
+   description: 'Children\'s fashion e-commerce with a full storefront, cart, PIX checkout, payment confirmation and order management in the admin panel.',
+  },
  },
  {
   id: 'whatsapp-api',
@@ -85,6 +102,11 @@ const PROJECT_CATALOG = [
   repoUrl: '',
   stack: ['Python', 'FastAPI', 'Docker'],
   featuredOrder: 5,
+  en: {
+   category: 'Integration',
+   tagline: 'Notifies the customer without sending the same message twice',
+   description: 'Python and FastAPI service running in Docker that sends notifications through the Meta Cloud API, with delivery webhook, idempotency, automatic deduplication and rate control.',
+  },
  },
  {
   id: 'ntinformatica',
@@ -98,6 +120,11 @@ const PROJECT_CATALOG = [
   repoUrl: '',
   stack: ['HTML', 'CSS', 'JavaScript'],
   featuredOrder: 9,
+  en: {
+   category: 'Institutional',
+   tagline: 'Where the IT company receives support requests',
+   description: 'Institutional and lead-generation site for a corporate IT support and infrastructure company, integrated with its ticketing systems.',
+  },
  },
  {
   id: 'frota-segura',
@@ -113,6 +140,11 @@ const PROJECT_CATALOG = [
   caseStudy: 3,
   caseUrl: '/projetos/frota-segura/',
   summary: 'Aponte o celular para o QR Code e saiba na hora se o veículo pode rodar.',
+  en: {
+   category: 'Operations',
+   description: 'Fleet management system with a page per vehicle, QR Code, checklists, accident records and vehicle and driver documents read from PDF, in Portuguese, English and Chinese.',
+   summary: 'Point your phone at the QR Code and know right away whether the vehicle can go out.',
+  },
  },
  {
   id: 'atrio',
@@ -126,6 +158,11 @@ const PROJECT_CATALOG = [
   repoUrl: '',
   stack: ['TypeScript', 'React', 'PostgreSQL'],
   featuredOrder: 6,
+  en: {
+   category: 'Operations',
+   tagline: 'Company chat and phone extension on the same screen',
+   description: 'Internal communication with server-side history, search, audit trail and telephony next to the chat.',
+  },
  },
  {
   id: 'comanda',
@@ -141,6 +178,12 @@ const PROJECT_CATALOG = [
   stack: ['Laravel', 'React', 'Reverb'],
   featuredOrder: 7,
   production: false,
+  en: {
+   category: 'Operations',
+   status: 'Being rolled out',
+   tagline: 'The waiter takes the order on the phone and it shows up in the kitchen',
+   description: 'Restaurant system: the waiter enters the order on the phone, the kitchen sees it and marks it Ready, the cashier closes the bill. Includes a public QR Code menu.',
+  },
  },
  {
   id: 'bucka',
@@ -156,6 +199,12 @@ const PROJECT_CATALOG = [
   stack: ['Laravel', 'React', 'Reverb'],
   featuredOrder: 8,
   production: false,
+  en: {
+   category: 'Operations',
+   status: 'Being rolled out',
+   tagline: 'The truck reaches the gate and the department already knows',
+   description: 'Gate control from arrival to departure: invoice reading at the gate, department alerts, dock release, live yard view and chat between departments.',
+  },
  },
  {
   id: 'lgf-contabilidade',
@@ -169,6 +218,11 @@ const PROJECT_CATALOG = [
   repoUrl: '',
   stack: ['HTML', 'CSS', 'JavaScript'],
   featuredOrder: 10,
+  en: {
+   category: 'Institutional',
+   tagline: 'Answers small-business tax questions before the first call',
+   description: 'Accounting firm site with service pages, contact and guides on registering as a sole proprietor, leaving that regime, simplified-tax obligations and organizing documents.',
+  },
  },
  {
   id: 'transcende',
@@ -182,6 +236,11 @@ const PROJECT_CATALOG = [
   repoUrl: '',
   stack: ['HTML', 'CSS', 'JavaScript'],
   featuredOrder: 11,
+  en: {
+   category: 'Institutional',
+   tagline: 'Yoga, massage and therapy with the time slot picked on the site',
+   description: 'Online presence for a studio in Sumaré, with yoga, massage, therapies, space rental and a flow to pick a time slot.',
+  },
  },
  {
   id: 'conecta-ifsp',
@@ -196,6 +255,11 @@ const PROJECT_CATALOG = [
   stack: ['HTML', 'CSS', 'JavaScript'],
   featuredOrder: 12,
   production: false,
+  en: {
+   category: 'Outreach',
+   tagline: 'Brings IFSP Guarulhos closer to what the region needs',
+   description: 'Site for the Conecta IFSP Guarulhos outreach project, from the Computer Engineering program, connecting the campus with the community and gathering the region\'s demands.',
+  },
  },
  {
   id: 'horientando',
@@ -210,6 +274,11 @@ const PROJECT_CATALOG = [
   stack: ['Laravel', 'Livewire', 'Jetstream'],
   featuredOrder: 13,
   production: false,
+  en: {
+   category: 'Final project',
+   tagline: 'Helps students find the right advisor for their final project',
+   description: 'Final-project platform that matches students and advisors at IFSP Guarulhos, with search, profile affinity and progress tracking.',
+  },
  },
  {
   id: 'syncfinance',
@@ -224,6 +293,11 @@ const PROJECT_CATALOG = [
   stack: ['Laravel', 'Vue.js', 'Inertia'],
   featuredOrder: 14,
   production: false,
+  en: {
+   category: 'Open source',
+   tagline: 'Two people\'s finances in one place',
+   description: 'Collaborative finance system for two people, with transactions, categories, goals, dashboard and reports.',
+  },
  },
 ];
 
