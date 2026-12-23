@@ -60,7 +60,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Q-03 | `ci.yml` | integrado | Commit `57e18da`. PR + push fora de `master`, cache npm e Playwright, relatório só em falha; actionlint sem avisos |
 | Q-04 | Re-auditoria do branch de integração | em andamento | Pedida em 23/12 sobre o commit `9fe5dce` (tudo integrado). Relatório esperado em `qa/02-reauditoria.md`, antes × depois da baseline |
 | Q-05 | Checklist de produção | integrado | Commit `97b5aee`, `qa/03-checklist-producao.md` |
-| Q-06 | Testes de tema, formulário e `/en/` | integrado | Commit `c66a7c5`: `tests/apoio/q06.js` + `tema`, `formulario-contato`, `ingles` e `contraste` (28 testes, pulados com motivo até F-09/F-10/F-11). Seletores e contratos repassados à Front. Commit `ec6a7d3`: `PORTA_PREVIEW` por variável de ambiente, `reuseExistingServer: false`, sitemap pela `baseURL` |
+| Q-06 | Testes de tema, formulário e `/en/` | integrado | Commit `c66a7c5`: `tests/apoio/q06.js` + `tema`, `formulario-contato`, `ingles` e `contraste` (28 testes, pulados com motivo até F-09/F-10/F-11). Seletores e contratos repassados à Front. Commit `ec6a7d3`: `PORTA_PREVIEW` por variável de ambiente, `reuseExistingServer: false`, sitemap pela `baseURL`. Commits `383833f` (tema sem init script no caso nulo; toggle pelo botão visível) e `1e9f3c7` (honeypot conferido como invisível para pessoas): tema 6/6, contraste 12/12, formulário 12/12 na integração |
 
 ## Integração
 
@@ -86,6 +86,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Front (F-09, shims removidos) | ok | 23/12 | lint 0; worker 18; Playwright 58 ok / 17 pulados / 2 falhas (ambas defeito do teste `tema.spec`) | ok | 1280 e 390 em light mode: barra, hero, Contato, gaveta com botão de 44 px |
 | Front (F-10) | ok | 23/12 | Playwright 67 ok / 7 pulados / 3 falhas (2 tema + honeypot, todas do teste) | ok | formulário oculto no build de produção; nenhum script do Turnstile carregado |
 | Front (F-11) + Vite com entradas fixas | ok | 23/12 | Playwright 80 ok / 0 pulados / 5 falhas (2 tema, honeypot, sitemap sem `/en/` [Back], `a.case-shot` sem aviso [Front]) | ok | `/en/` a 1280 e 390: lang, título, chips em inglês, Journey, link PT, sem overflow; `dist/en/index.html` com 3 `hreflang` |
+| QA (ajustes de tema e honeypot) | ok | 23/12 | tema, contraste e formulário: 31 ok / 0 falhas; restam sitemap (Back) e `a.case-shot` (Front) | ok | n/a |
 | Front (F-05, correções do lint) | ok | 23/12 | lint:html 0 erros; worker 18 ok; Playwright 48 ok / 28 pulados / 1 falha (axe `dlitem` por `role="group"` no `dl` do hero, pedido à Front) | ok | caso Nerdola em 390 e 768, PontoCorte em 1280: breadcrumb, vizinhos, 2 colunas nos momentos a 768, sem overflow |
 
 ## Pendências do dono do site
@@ -159,6 +160,7 @@ Preenchido ao fim da integração (feito × precisa do dono do site).
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: QA corrigiu os 3 testes (tema e honeypot); integrado em `a673025`. Faltam só o sitemap com a `/en/` (Back) e o aviso no link de imagem (Front) para o check ficar verde.
 - 23/12/2026: Front F-09, F-10 e F-11 integradas; shims removidos; entradas do Vite fixas (`9fe5dce`). Todas as tarefas F, B e Q-01 a Q-06 integradas. Playwright 80 ok / 5 falhas com dono (3 ajustes de teste da QA, sitemap do Back, 1 span da Front). Q-04 pedido à QA; Back regenera sitemap/OG; Front ajusta o link de imagem.
 - 23/12/2026: Back colou o anti-flash nos 5 heads (`93d1ed8`, integrado em `c4436dc`); Front cola na 404 junto com o toggle.
 - 23/12/2026: Front F-04, F-07 e F-08 integradas (merge `08e7264`); `npm run check` verde pela primeira vez na integração. Script anti-flash (F-09) recebido da Front e repassado ao Back para colar nos 6 heads. Faltam F-09 (toggle), F-10, F-11 e a exclusão dos shims.
