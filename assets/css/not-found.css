@@ -1,0 +1,178 @@
+/* ============================================
+   PÁGINA 404 (404.html)
+   Só o que a página usa: base.css já traz tokens, reset e foco.
+   ============================================ */
+@import url(base.css);
+
+.nf-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra simples: logo e volta para a home */
+.nf-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--nav-border);
+  padding: 0 var(--gutter);
+}
+
+.nf-topbar-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  min-height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.nf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  font-size: var(--fs-15);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nf-brand:hover {
+  color: var(--color-accent-primary);
+}
+
+.nf-topbar-link {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nf-topbar-link:hover {
+  color: var(--color-accent-primary);
+}
+
+/* Conteúdo centralizado */
+.nf-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-12) var(--gutter);
+  position: relative;
+  overflow: hidden;
+}
+
+.nf-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--hero-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.nf-content {
+  position: relative;
+  max-width: 40rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.nf-code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+}
+
+.nf-title {
+  font-size: var(--fs-page-title);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.nf-text {
+  font-size: var(--fs-body-fluid);
+  color: var(--color-text-secondary);
+  max-width: 32rem;
+}
+
+.nf-path {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  color: var(--color-text-tertiary);
+  word-break: break-all;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.nf-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-primary);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: var(--fs-15);
+  text-decoration: none;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.nf-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-primary);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-primary);
+}
+
+.nf-button--primary {
+  background: var(--gradient-accent);
+  border-color: transparent;
+  color: var(--color-text-inverse);
+  box-shadow: 0 4px 14px var(--shadow-accent);
+}
+
+.nf-button--primary:hover {
+  color: var(--color-text-inverse);
+  box-shadow: 0 8px 24px var(--shadow-accent-strong);
+}
+
+.nf-footer {
+  padding: var(--space-6) var(--gutter);
+  border-top: 1px solid var(--color-border-primary);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  color: var(--color-text-tertiary);
+}
+
+@media screen and (min-width: 768px) {
+  .nf-content {
+    gap: var(--space-6);
+  }
+}
