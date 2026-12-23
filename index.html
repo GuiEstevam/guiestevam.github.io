@@ -532,6 +532,36 @@
        </li>
       </ul>
      </div>
+
+     <!-- Formulário: aparece só quando config.js tem um endpoint -->
+     <form class="contact-form" method="post" novalidate hidden aria-labelledby="contact-form-title">
+      <h3 id="contact-form-title" class="page-label contact-form-title">Ou mande uma mensagem por aqui</h3>
+      <div class="contact-form-grid">
+       <div class="form-field">
+        <label for="contato-nome">Nome</label>
+        <input id="contato-nome" name="nome" type="text" autocomplete="name" maxlength="80" aria-describedby="erro-nome" />
+        <p id="erro-nome" class="form-error" aria-live="polite"></p>
+       </div>
+       <div class="form-field">
+        <label for="contato-email">E-mail</label>
+        <input id="contato-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="erro-email" />
+        <p id="erro-email" class="form-error" aria-live="polite"></p>
+       </div>
+       <div class="form-field form-field--full">
+        <label for="contato-mensagem">Mensagem</label>
+        <textarea id="contato-mensagem" name="mensagem" rows="5" maxlength="2000" aria-describedby="erro-mensagem"></textarea>
+        <p id="erro-mensagem" class="form-error" aria-live="polite"></p>
+       </div>
+       <div class="form-honeypot" aria-hidden="true">
+        <label for="contato-site">Site</label>
+        <input id="contato-site" name="site" type="text" tabindex="-1" autocomplete="off" />
+       </div>
+       <div class="form-field--full cf-turnstile" data-theme="auto" data-language="pt-BR"></div>
+       <div class="form-field--full">
+        <button type="submit" class="contact-cta contact-form-submit">Enviar mensagem</button>
+       </div>
+      </div>
+     </form>
     </div>
    </section>
 
