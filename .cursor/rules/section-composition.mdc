@@ -1,6 +1,6 @@
 ---
 description: Composição de seções full-viewport e práticas de layout do portfólio
-globs: "{index.html,assets/css/**/*.css,assets/sass/**/*.scss}"
+globs: "{index.html,projetos/**/*.html,assets/css/**/*.css}"
 alwaysApply: false
 ---
 
