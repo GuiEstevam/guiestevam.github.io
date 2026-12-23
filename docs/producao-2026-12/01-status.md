@@ -58,7 +58,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Q-01 | Auditoria inicial do `master` | integrado | Commit `37eeff3` (refeito sem os 8,5 MB de screenshots, que ficaram na pasta de notas compartilhada). Números no ar: home mobile perf 73, LCP 3,1 s, TBT 780 ms; Nerdola mobile 97; a11y 99/100; SEO 100; 15 defeitos (ver "Defeitos do Q-01"). Commit `5678814` acrescenta a dívida de CSS do `master`: 106 `!important` fora de comentário e 72 regras com seletor por ID (10 IDs distintos), base para medir a F-01 |
 | Q-02 | Testes Playwright + `npm run check` | integrado | Commits `8e7fcd4`, `66cab87`. 30 testes Chromium (páginas, nav, menu, carrossel, links, 404 condicional, overflow em 7 larguras, axe), `.htmlvalidate.js`, scripts `test`, `check` (= build + lint:html + test:worker + playwright), atalhos Python. Commit `71b8673` acrescenta `tests/seo.spec.js` (description, canonical, OG com imagem JPG 1200×630 carregada do build, JSON-LD válido, `hreflang`, sitemap × build): 38 testes. Na integração, em porta livre: lint para em 2 erros da Front; Playwright 34 ok, 3 pulados (404 e 2 de `hreflang`, até a `/en/` existir), 1 falha (D-04). Os 5 testes de SEO passam com o B-04 |
 | Q-03 | `ci.yml` | integrado | Commit `57e18da`. PR + push fora de `master`, cache npm e Playwright, relatório só em falha; actionlint sem avisos |
-| Q-04 | Re-auditoria do branch de integração | em andamento | Pedida em 23/12 sobre o commit `9fe5dce` (tudo integrado). Relatório esperado em `qa/02-reauditoria.md`, antes × depois da baseline |
+| Q-04 | Re-auditoria do branch de integração | integrado | Commit `2c792f9`, `qa/02-integracao.md` (medido em `9fe5dce`; `3205bfa` difere só em testes, sitemap e um span oculto). Home mobile perf 63 → 71, a11y 99 → 100, LCP 3,4 → 2,3 s, transferência 559 → 393 kB, Google Fonts 0; desktop 96 → 99, CLS 0. axe 0 violações em 7 páginas × 2 temas; `!important` 106 → 3, ID em seletor 72 → 0, `style=""` 9 → 0. Sem regressão. Novos: D-16 e D-17 (baixa). Pendente da QA: comparativos lado a lado e Lighthouse no ar depois do deploy |
 | Q-05 | Checklist de produção | integrado | Commit `97b5aee`, `qa/03-checklist-producao.md` |
 | Q-06 | Testes de tema, formulário e `/en/` | integrado | Commit `c66a7c5`: `tests/apoio/q06.js` + `tema`, `formulario-contato`, `ingles` e `contraste` (28 testes, pulados com motivo até F-09/F-10/F-11). Seletores e contratos repassados à Front. Commit `ec6a7d3`: `PORTA_PREVIEW` por variável de ambiente, `reuseExistingServer: false`, sitemap pela `baseURL`. Commits `383833f` (tema sem init script no caso nulo; toggle pelo botão visível) e `1e9f3c7` (honeypot conferido como invisível para pessoas): tema 6/6, contraste 12/12, formulário 12/12 na integração |
 
@@ -88,6 +88,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Front (F-11) + Vite com entradas fixas | ok | 23/12 | Playwright 80 ok / 0 pulados / 5 falhas (2 tema, honeypot, sitemap sem `/en/` [Back], `a.case-shot` sem aviso [Front]) | ok | `/en/` a 1280 e 390: lang, título, chips em inglês, Journey, link PT, sem overflow; `dist/en/index.html` com 3 `hreflang` |
 | QA (ajustes de tema e honeypot) | ok | 23/12 | tema, contraste e formulário: 31 ok / 0 falhas; restam sitemap (Back) e `a.case-shot` (Front) | ok | n/a |
 | Back (sitemap com `/en/`, `cb48c97`) | ok | 23/12 | n/a | ok | 6 `<loc>` no sitemap; OG regenerado sem mudança |
+| Front (`design-system.md`, `ab305d1`) + QA (Q-04, `2c792f9`) | ok | 23/12 | só documentação; build e lint verdes | ok | n/a |
 | Front (link da capa com nome acessível, `de6054b`) | ok | 23/12 | **verde total no `3205bfa`**: build, lint:html 0, worker 18, Playwright 85 ok / 0 pulados / 0 falhas (rodado com `PORTA_PREVIEW=3123`, 3113 ocupada pela QA) | ok | n/a |
 | Front (F-05, correções do lint) | ok | 23/12 | lint:html 0 erros; worker 18 ok; Playwright 48 ok / 28 pulados / 1 falha (axe `dlitem` por `role="group"` no `dl` do hero, pedido à Front) | ok | caso Nerdola em 390 e 768, PontoCorte em 1280: breadcrumb, vizinhos, 2 colunas nos momentos a 768, sem overflow |
 
@@ -117,6 +118,8 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | D-13 | Baixa | Grade 3+2 em 768 nos "cinco momentos" | Front (F-05) | integrado (2 colunas de 768 a 1023) |
 | D-14 | Baixa | 108 `!important`, IDs em seletor, `#dark-mode-toggle` morto | F-01, F-08 | integrado (3 `!important`, zero ID, `#dark-mode-toggle` some com F-09) |
 | D-15 | Baixa | Sem preload da fonte do título | B-02 | integrado |
+| D-16 | Baixa | Capas dos 3 cases em destaque sem `srcset` (1280 px exibidas a ~630 px, 81 KiB a mais no mobile). Achado do Q-04 | Front (`projects-grid.js`) + Back (variante 960 px) | proposto, próxima rodada |
+| D-17 | Baixa | Galeria do Nerdola Miner com imagens grandes para o mobile (101 KiB). Achado do Q-04 | Back (variantes menores da galeria) | proposto, próxima rodada |
 
 ## Decisões em aberto (dono do site)
 
@@ -157,11 +160,40 @@ Ordem de entrada: backlog original → F-09 e F-10/B-09 → F-11/B-10 por últim
 
 ## Melhorias propostas
 
-Preenchido ao fim da integração (feito × precisa do dono do site).
+Feitas nesta rodada (além do backlog original):
+
+| Área | Melhoria | Onde |
+|---|---|---|
+| Performance | Fontes locais, sem Google Fonts; bundle de script de 941 ms para 225 ms; `srcset` nos tiles e avatar; `fetchpriority` na primeira captura dos casos | B-03, F-01, F-05, F-08 |
+| A11y | Nome acessível em todo link de imagem; `aria-pressed` nos chips e no toggle; `aria-live` no estado vazio do filtro e nos erros do formulário; contraste AA nos dois temas | F-01, F-04, F-09, F-10, Q-06 |
+| UX | Filtro por categoria; breadcrumb e vizinhos nos casos; 404 com rotas úteis; light mode sem flash; link EN/PT | F-04, F-05, F-06, F-09, F-11 |
+| Design system | `tokens.css` como fonte única; zero `!important` fora de reduced-motion; zero ID em seletor; `docs/design-system.md` atualizado | F-01, F-02, ab305d1 |
+| Qualidade | `npm run check` (build, html-validate, testes do Worker, 85 testes Playwright) e `ci.yml` em PR | Q-02, Q-03, Q-06 |
+
+Precisam do dono do site:
+
+| # | Melhoria | Por quê |
+|---|---|---|
+| M-1 | Escolher o provedor de e-mail e preencher `CONTACT_ENDPOINT` em `assets/js/config.js` | Liga o formulário (P-2). Sem isso ele fica oculto e só WhatsApp/e-mail aparecem |
+| M-2 | Atualizar `images-src/comanda.png` com a captura que gerou a capa atual | Senão o próximo `npm run images` troca a capa (P-1) |
+| M-3 | Medir Lighthouse e TBT no site no ar (PageSpeed Insights) depois do deploy | O TBT local não é comparável (tarefa longa fora do site); a baseline no ar era 780 ms |
+| M-4 | Aprovar D-16 e D-17 para a próxima rodada (variantes menores das capas em destaque e da galeria) | Ganho de ~180 KiB no mobile; baixa prioridade |
+| M-5 | Depoimentos (D-3) e tradução dos casos para `/en/` | Fora desta rodada por decisão; a estrutura `en: {}` dos dados já suporta |
+
+## Relatório final da integração
+
+- **Branch**: `claude/integracao-producao-e6c047`, commit final com tudo integrado: `8ed1b58` (código igual a `3205bfa`; depois só documentação). Nada foi enviado ao remoto nem a `master`.
+- **Sessões**: Front F-01 a F-11 (11 tarefas + 3 correções), Back B-01 a B-10 (+ anti-flash, head e sitemap), QA Q-01 a Q-06 (+ 3 ajustes de teste e Q-04). Todas integradas; nenhuma pendência nas três.
+- **Evidências**: antes × depois em `qa/02-integracao.md`; baseline em `qa/01-auditoria.md`; screenshots na pasta de notas compartilhada (`qa/screenshots/baseline` e `integracao`). `npm run check` verde em `3205bfa`: build, html-validate 0, worker 18, Playwright 85 ok / 0 falhas / 0 pulados.
+- **Defeitos**: D-01 a D-15 integrados (D-05 com TBT a confirmar no ar); D-16 e D-17 propostos para a próxima rodada.
+- **Decisões em aberto**: P-1 e P-2 (acima), M-1 a M-5.
+- **Como o dono verifica**: `git checkout claude/integracao-producao-e6c047`, `npm install`, `npm run check`, `npx vite preview` e abrir `/`, `/en/`, `/projetos/nerdola-miner/` e `/404.html` nos dois temas. Para ligar o formulário, preencher `CONTACT_ENDPOINT` e publicar o Worker (`worker/contato/README.md`).
+- **Deploy**: merge em `master` publica o site pelo `deploy.yml`. Fica a cargo do dono.
 
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: Q-04 entregue (`2c792f9`) e integrado com a documentação da Front (`ab305d1`) em `8ed1b58`. Sem regressão; D-16 e D-17 propostos. Relatório final e melhorias propostas registrados. Branch pronto para a revisão final da coordenação; `docs/handoff.md` escrito.
 - 23/12/2026: sitemap com `/en/` (Back, `cb48c97`) e link da capa (Front, `de6054b`) integrados. **`npm run check` totalmente verde no `3205bfa`: 85 testes, 0 falhas, 0 pulados.** Resta o Q-04 (em andamento na QA) e o relatório final.
 - 23/12/2026: QA corrigiu os 3 testes (tema e honeypot); integrado em `a673025`. Faltam só o sitemap com a `/en/` (Back) e o aviso no link de imagem (Front) para o check ficar verde.
 - 23/12/2026: Front F-09, F-10 e F-11 integradas; shims removidos; entradas do Vite fixas (`9fe5dce`). Todas as tarefas F, B e Q-01 a Q-06 integradas. Playwright 80 ok / 5 falhas com dono (3 ajustes de teste da QA, sitemap do Back, 1 span da Front). Q-04 pedido à QA; Back regenera sitemap/OG; Front ajusta o link de imagem.
