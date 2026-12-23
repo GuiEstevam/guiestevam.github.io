@@ -1,23 +1,19 @@
 /* ============================================
-   SOBRE — texto, stack complementar (chips) e forma de trabalho (cards)
+   SOBRE — texto e forma de trabalho à esquerda, stack à direita
    Container e rótulos compartilhados em sections.css.
    Foto, base e disponibilidade já estão no hero; não repetir aqui.
+   Mobile-first: empilha; a partir de 1024px vira duas colunas com a
+   coluna de texto preenchendo a altura do painel de stack.
    ============================================ */
 
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(2rem, 4vw, 6rem);
-  row-gap: clamp(3rem, 6vh, 4.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(2.5rem, 6vh, 4rem);
   align-items: start;
 }
 
 /* ---------- Texto ---------- */
-
-.about-bio {
-  grid-column: 1 / span 7;
-  align-self: center;
-}
 
 .about-bio p {
   max-width: 52rem;
@@ -43,8 +39,6 @@
 /* ---------- Stack complementar ---------- */
 
 .about-stack {
-  grid-column: 8 / -1;
-  align-self: center;
   display: grid;
   gap: 1.5rem;
   padding: clamp(1.5rem, 2vw, 2rem);
@@ -110,21 +104,24 @@ html:not(.dark-mode) .about-chips .fa-js { color: #b59f00; }
 /* ---------- Como trabalho ---------- */
 
 .about-traits {
-  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1rem, 1.5vw, 1.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Linha: ícone à esquerda, título e frase à direita */
 .about-trait {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  align-items: center;
   margin: 0;
-  padding: clamp(1.5rem, 2vw, 2rem);
+  padding: clamp(1rem, 1.4vw, 1.375rem) clamp(1.125rem, 1.6vw, 1.5rem);
   border: 1px solid var(--color-border-primary);
   border-radius: 12px;
   background: var(--color-bg-secondary);
@@ -136,12 +133,12 @@ html:not(.dark-mode) .about-chips .fa-js { color: #b59f00; }
 }
 
 .about-trait-icon {
+  grid-row: 1 / 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  margin-bottom: 0.25rem;
   border-radius: 10px;
   background: var(--color-accent-muted);
   color: var(--color-accent-primary);
@@ -150,7 +147,7 @@ html:not(.dark-mode) .about-chips .fa-js { color: #b59f00; }
 
 .about-trait-title {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.3;
   color: var(--color-text-primary);
@@ -159,24 +156,105 @@ html:not(.dark-mode) .about-chips .fa-js { color: #b59f00; }
 .about-trait p {
   margin: 0;
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--color-text-secondary);
 }
 
-@media screen and (max-width: 1023px) {
-  .about-grid {
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 0;
+/* Tablet: os três cards lado a lado, em pé */
+@media screen and (min-width: 768px) {
+  .about-traits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .about-bio,
-  .about-stack {
-    grid-column: 1 / -1;
+  .about-trait {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    row-gap: 0.75rem;
+    align-items: start;
+    padding: clamp(1.5rem, 2vw, 2rem);
+  }
+
+  .about-trait-icon {
+    grid-row: auto;
+    margin-bottom: 0.25rem;
+  }
+
+  .about-trait-title {
+    font-size: 1.125rem;
   }
 }
 
-@media screen and (max-width: 767px) {
+/* Desktop: texto e forma de trabalho à esquerda (ocupando a altura toda),
+   painel de stack à direita */
+@media screen and (min-width: 1024px) {
+  .about-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 6rem);
+    row-gap: clamp(2rem, 4vh, 3rem);
+    align-items: start;
+  }
+
+  .about-bio {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+
   .about-traits {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+    align-self: end;
     grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.75rem, 1vw, 1rem);
+  }
+
+  .about-trait {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    row-gap: 0.25rem;
+    align-items: center;
+    padding: clamp(1rem, 1.4vw, 1.375rem) clamp(1.125rem, 1.6vw, 1.5rem);
+  }
+
+  .about-trait-icon {
+    grid-row: 1 / 3;
+    margin-bottom: 0;
+  }
+
+  .about-trait-title {
+    font-size: clamp(1.0625rem, 1.1vw, 1.25rem);
+  }
+
+  .about-trait p {
+    font-size: clamp(0.9375rem, 0.95vw, 1.0625rem);
+  }
+
+  .about-stack {
+    grid-column: 8 / -1;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+}
+
+/* Full HD: chips e ícones acompanham a tipografia maior */
+@media screen and (min-width: 1920px) {
+  .about-stack {
+    gap: 1.75rem;
+    padding: 2.25rem;
+  }
+
+  .about-stack-name {
+    font-size: 0.9375rem;
+  }
+
+  .about-chips li {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+  }
+
+  .about-trait-icon {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.5rem;
   }
 }

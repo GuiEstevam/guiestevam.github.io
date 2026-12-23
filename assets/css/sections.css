@@ -504,6 +504,14 @@
   color: var(--color-accent-primary);
 }
 
+/* Desktop: respiro à direita para a lista não passar por baixo do botão "voltar ao topo"
+   (mesma reserva do rodapé) */
+@media screen and (min-width: 1024px) {
+  .contact-channels {
+    margin-right: 3rem;
+  }
+}
+
 @media screen and (max-width: 1023px) {
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
