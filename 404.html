@@ -8,6 +8,17 @@
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#0a0f16" />
   <meta name="color-scheme" content="dark light" />
+  <!-- Tema sem flash: cópia de assets/js/theme-init.js (Front); alterar lá e colar aqui -->
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem('tema');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.classList.toggle('light-mode', t === 'light');
+      document.documentElement.classList.toggle('dark-mode', t !== 'light');
+    } catch (e) {}
+  })();
+  </script>
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
   <link
    rel="preload"
