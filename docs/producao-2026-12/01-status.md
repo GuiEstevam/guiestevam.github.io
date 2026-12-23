@@ -118,8 +118,8 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | D-13 | Baixa | Grade 3+2 em 768 nos "cinco momentos" | Front (F-05) | integrado (2 colunas de 768 a 1023) |
 | D-14 | Baixa | 108 `!important`, IDs em seletor, `#dark-mode-toggle` morto | F-01, F-08 | integrado (3 `!important`, zero ID, `#dark-mode-toggle` some com F-09) |
 | D-15 | Baixa | Sem preload da fonte do título | B-02 | integrado |
-| D-16 | Baixa | Capas dos 3 cases em destaque sem `srcset` (1280 px exibidas a ~630 px, 81 KiB a mais no mobile). Achado do Q-04 | Front (`projects-grid.js`) + Back (variante 960 px) | proposto, próxima rodada |
-| D-17 | Baixa | Galeria do Nerdola Miner com imagens grandes para o mobile (101 KiB). Achado do Q-04 | Back (variantes menores da galeria) | proposto, próxima rodada |
+| D-16 | Baixa | Capas dos 3 cases em destaque sem `srcset` (1280 px exibidas a ~630 px, 81 KiB a mais no mobile). Achado do Q-04 | Front (`srcset` + `sizes` em `projects-grid.js`, variantes 640 já existem) | em andamento (pedido 23/12) |
+| D-17 | Baixa | Galeria do Nerdola Miner com imagens grandes para o mobile (101 KiB). Achado do Q-04 | Back (`<nome>-640.webp` das galerias via `convert-project-images.py`) + Front (`srcset` nos `projetos/*/index.html`) | em andamento (pedido 23/12) |
 
 ## Decisões em aberto (dono do site)
 
