@@ -157,10 +157,24 @@ function base64Utf8(texto) {
  return btoa(binario);
 }
 
+/** Separa "Nome <endereco>" em { nome, endereco }; aceita endereço puro. */
+export function extrairEndereco(remetente) {
+ const texto = String(remetente || '').trim();
+ const combinado = texto.match(/^(.*?)\s*<([^>]+)>$/);
+ if (combinado) return { nome: combinado[1].trim().replace(/^"|"$/g, ''), endereco: combinado[2].trim() };
+ return { nome: '', endereco: texto };
+}
+
+/** Cabeçalho de endereço com o nome codificado (RFC 2047) quando houver nome. */
+function cabecalhoEndereco(remetente) {
+ const { nome, endereco } = extrairEndereco(remetente);
+ return nome ? `=?UTF-8?B?${base64Utf8(nome)}?= <${endereco}>` : endereco;
+}
+
 /** Mensagem MIME mínima (texto puro, UTF-8) para o binding de Email Sending. */
 export function montarMime({ de, para, responderPara, assunto, texto }) {
  return [
-  `From: ${de}`,
+  `From: ${cabecalhoEndereco(de)}`,
   `To: ${para}`,
   `Reply-To: ${responderPara}`,
   `Subject: =?UTF-8?B?${base64Utf8(assunto)}?=`,
@@ -192,7 +206,8 @@ export async function enviarEmail(payload, env) {
   try {
    const { EmailMessage } = await import('cloudflare:email');
    const mime = montarMime({ de, para, responderPara: payload.dados.email, assunto, texto });
-   await env.EMAIL.send(new EmailMessage(de, para, mime));
+   // O envelope leva só os endereços; o nome do remetente fica no cabeçalho From do MIME.
+   await env.EMAIL.send(new EmailMessage(extrairEndereco(de).endereco, extrairEndereco(para).endereco, mime));
    return { enviado: true, configurado: true, provedor: 'email-sending' };
   } catch (erro) {
    console.error('Email Sending falhou:', erro);
