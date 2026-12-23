@@ -1,4 +1,0 @@
-/* Compatibilidade temporária: o <head> ainda linka dev-theme.css.
-   O conteúdo foi para layout.css (e os tokens para tokens.css). Quando o
-   <head> passar a linkar layout.css diretamente, apague este arquivo. */
-@import url(layout.css);
