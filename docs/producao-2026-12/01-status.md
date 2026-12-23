@@ -25,7 +25,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 |---|---|---|---|
 | F-01 | Design system consolidado (`tokens.css`, migração, `!important` ≤ 5, sem ID) | pendente | Base: 108 `!important` hoje (78 em `custom.css`) |
 | F-02 | `docs/design-system.md` | pendente | |
-| F-03 | Correções visuais (Contato 1024, Sobre, hero sem `style=""`) | pendente | |
+| F-03 | Correções visuais (Contato 1024, Sobre, hero sem `style=""`) | em andamento | |
 | F-04 | Filtro em "Outros projetos" | pendente | |
 | F-05 | Navegação entre estudos de caso + breadcrumb visual | pendente | JSON-LD do breadcrumb é do Back (B-04) |
 | F-06 | `404.html` | pendente | Back registra no `vite.config.js` (B-05) |
@@ -37,7 +37,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 
 | ID | Tarefa | Estado | Observações |
 |---|---|---|---|
-| B-01 | Reescrever `rules.mdc` + `CLAUDE.md` | pendente | |
+| B-01 | Reescrever `rules.mdc` + `CLAUDE.md` | em andamento | |
 | B-02 | Fontes auto-hospedadas | pendente | |
 | B-03 | Performance de entrega | pendente | Lighthouse antes/depois com o QA |
 | B-04 | SEO dos casos (JSON-LD, OG JPG, sitemap `lastmod`) | pendente | |
@@ -50,7 +50,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 
 | ID | Tarefa | Estado | Observações |
 |---|---|---|---|
-| Q-01 | Auditoria inicial do `master` | pendente | |
+| Q-01 | Auditoria inicial do `master` | em andamento | Preview do QA na porta 3113 (não 3103) |
 | Q-02 | Testes Playwright + `npm run check` | pendente | |
 | Q-03 | `ci.yml` | pendente | |
 | Q-04 | Re-auditoria do branch de integração | pendente | Só quando Front e Back estiverem integrados |
@@ -75,7 +75,12 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 
 ## Pedidos de arquivo entre sessões
 
-Nenhum até agora.
+| Data | Pedido | Decisão |
+|---|---|---|
+| 23/12 | Back cria `assets/css/fonts.css` e o linka no `<head>` antes dos demais CSS; tokens `--font-sans`/`--font-mono` ficam com a Front (podem ir para `tokens.css`, mesmos nomes). | Aprovado; Front avisada. |
+| 23/12 | Front entra com `tokens.css` por `@import` em `base.css` (sem mexer no `<head>`). | Aprovado. |
+| 23/12 | Back registra `404.html` no `vite.config.js` de forma condicional até o HTML da Front existir. | Aprovado com ressalva: vira entrada fixa na integração. |
+| 23/12 | Front entrega texto e URLs do breadcrumb (F-05); Orquestração repassa ao Back para o JSON-LD (B-04). | Combinado. |
 
 ## Melhorias propostas
 
@@ -84,3 +89,4 @@ Preenchido ao fim da integração (feito × precisa do dono do site).
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: as três sessões confirmaram branch e ordem de trabalho. Front: F-03 → F-01 → F-02 → F-06 → F-05 → F-04 → F-07 → F-08. Back: B-01 → B-02 → B-03 → B-04 → B-05 → B-07 → B-08 → B-06. QA: Q-01 → Q-02 → Q-03 → Q-05 → Q-04.
