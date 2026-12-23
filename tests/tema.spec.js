@@ -3,7 +3,7 @@
 // ou quando não há valor salvo e o sistema pede claro. Dark é o padrão.
 import { test, expect } from '@playwright/test';
 import { abrir } from './apoio/paginas.js';
-import { CHAVE_TEMA, fixarTemaSalvo, observarClasseDoHtml, SELETOR_TOGGLE_TEMA } from './apoio/q06.js';
+import { CHAVE_TEMA, fixarTemaSalvo, observarClasseDoHtml, SELETOR_TOGGLE_TEMA, toggleTemaVisivel } from './apoio/q06.js';
 
 const html = (page) => page.locator('html');
 
@@ -55,7 +55,7 @@ test.describe('tema', () => {
     await abrir(page, '/');
     test.skip(!(await temToggle(page)), 'F-09 ainda não entregue: sem toggle de tema na página');
 
-    const botao = page.locator(SELETOR_TOGGLE_TEMA).first();
+    const botao = toggleTemaVisivel(page);
     await expect(botao).toBeVisible();
     await expect(botao).toHaveAttribute('aria-pressed', /true|false/);
     const nome = await botao.evaluate((el) => el.getAttribute('aria-label') || el.textContent.trim());
@@ -70,7 +70,7 @@ test.describe('tema', () => {
     await page.reload({ waitUntil: 'networkidle' });
     await expect(html(page)).toHaveClass(/\blight-mode\b/);
 
-    await page.locator(SELETOR_TOGGLE_TEMA).first().click();
+    await toggleTemaVisivel(page).click();
     await expect(html(page)).toHaveClass(/\bdark-mode\b/);
     expect(await page.evaluate((chave) => localStorage.getItem(chave), CHAVE_TEMA)).toBe('dark');
   });
@@ -81,7 +81,9 @@ test.describe('tema', () => {
     test.skip(!(await temToggle(page)), 'F-09 ainda não entregue: sem toggle de tema na página');
 
     await page.locator('.menu-toggle').click();
-    await expect(page.locator(SELETOR_TOGGLE_TEMA).first()).toBeVisible();
+    const botao = toggleTemaVisivel(page);
+    await expect(botao).toBeVisible();
+    await expect(botao).toHaveAttribute('aria-pressed', /true|false/);
   });
 
   test('o script do tema é o único inline e vem antes do primeiro CSS', async ({ page }) => {

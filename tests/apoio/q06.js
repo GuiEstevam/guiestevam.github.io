@@ -20,15 +20,23 @@ export const TOASTS = {
 
 export const ENDPOINT_FALSO = 'https://contato.teste.invalid/enviar';
 
-/** Fixa o tema salvo antes de qualquer script da página rodar. */
+/**
+ * Fixa o tema salvo antes de qualquer script da página rodar.
+ * Com `null` não faz nada: cada teste já nasce num contexto novo, com
+ * localStorage vazio. (Um init script que apagasse a chave rodaria de novo a
+ * cada navegação, inclusive no reload, e anularia o teste de persistência.)
+ */
 export async function fixarTemaSalvo(page, valor) {
+  if (valor === null) return;
   await page.addInitScript(
-    ({ chave, valor: v }) => {
-      if (v === null) localStorage.removeItem(chave);
-      else localStorage.setItem(chave, v);
-    },
+    ({ chave, valor: v }) => localStorage.setItem(chave, v),
     { chave: CHAVE_TEMA, valor }
   );
+}
+
+/** O botão de tema que está visível no viewport atual (barra no desktop, gaveta no mobile). */
+export function toggleTemaVisivel(page) {
+  return page.locator(SELETOR_TOGGLE_TEMA).filter({ visible: true }).first();
 }
 
 /**
