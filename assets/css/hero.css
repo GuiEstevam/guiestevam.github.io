@@ -58,8 +58,37 @@
   animation-delay: var(--enter-delay, 0ms);
 }
 
+/* O título é o LCP da página: entra sem atraso e só desliza, sem passar por
+   opacity 0 (senão o navegador só conta o LCP quando a animação termina) */
+@keyframes hero-enter-slide {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+.hero-title.hero-enter {
+  animation-name: hero-enter-slide;
+  animation-delay: 0ms;
+}
+
+/* Ordem de entrada: identidade, texto, ficha (linha a linha) e barra de ações */
+.hero-enter--0 { --enter-delay: 0ms; }
+.hero-enter--1 { --enter-delay: 60ms; }
+.hero-enter--2 { --enter-delay: 120ms; }
+.hero-enter--3 { --enter-delay: 180ms; }
+.hero-enter--4 { --enter-delay: 220ms; }
+.hero-enter--5 { --enter-delay: 260ms; }
+.hero-enter--6 { --enter-delay: 300ms; }
+.hero-enter--7 { --enter-delay: 340ms; }
+.hero-enter--8 { --enter-delay: 380ms; }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-enter {
+  .hero-enter,
+  .hero-title.hero-enter {
     animation: none;
   }
 }
