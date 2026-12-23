@@ -26,11 +26,11 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | F-01 | Design system consolidado (`tokens.css`, migração, `!important` ≤ 5, sem ID) | integrado | Commit `d049b0e`. Base: 108 `!important` (78 em `custom.css`); depois: 3, todos no bloco `prefers-reduced-motion` de `base.css`, comentados; zero seletor por ID. `tokens.css` (dark em `:root`/`.dark-mode`, light em `.light-mode`, pronto para F-09), `nav.css` e `layout.css` novos; `custom.css` e `dev-theme.css` viram shims de `@import` até o Back trocar os `<link>` do head. Trouxe junto D-04, D-06 (`srcset`) e o `aria` do hero. Breakpoint 480 de `hero.css` corrigido para 768 em `5d4279a`. Shims trocados no head pelo Back (`4a49b46`); Front ainda apaga `custom.css` e `dev-theme.css` |
 | F-02 | `docs/design-system.md` | integrado | Commit `727833d` |
 | F-03 | Correções visuais (Contato 1024, Sobre, hero sem `style=""`) | integrado | Commit `41ffee9`. Conferido no build: Sobre preenche a altura em 1024/1920 (cards em linha), Contato em 1024 com lista até 897 px e botão em 929, zero `style=""`, sem overflow em 390. `h1` do hero entra sem passar por `opacity: 0` (LCP) | |
-| F-04 | Filtro em "Outros projetos" | pendente | |
+| F-04 | Filtro em "Outros projetos" | integrado | Commit `f35ef58`. Chips Todos / E-commerce / Operação / Institucional / Acadêmico (TCC, Extensão, Open source) em `role="group"` com `aria-pressed`; SaaS e Integração só em "Todos"; estado vazio `aria-live`; setas do carrossel recalculam. Atenção na F-11: o filtro compara `item.category` em pt-BR, não o texto `en` |
 | F-05 | Navegação entre estudos de caso + breadcrumb visual | integrado | Commit `77feb68`. `nav.cp-crumbs` (Início › Projetos › nome, `aria-current`), `nav.cp-neighbors` anterior/próximo em ordem circular com capas `-640`, `fetchpriority="high"` na primeira capa, D-12 e D-13. Conferido em 390/768/1280 |
 | F-06 | `404.html` | integrado | Commit `32eff19`. `404.html` na raiz + `assets/css/not-found.css`; caminhos absolutos; `noindex`; sem JS. Sai em `dist/404.html` pela entrada condicional (B-05). `<!DOCTYPE html>` corrigido em `5d4279a`. Anti-flash entra no head com F-09 |
-| F-07 | Folha de impressão | pendente | |
-| F-08 | Simplificar `back-to-top.js`; `scroll-animations.js` → `navigation.js` | pendente | |
+| F-07 | Folha de impressão | integrado | Commit `c393ce8`. `@media print` na home (7 blocos) e nos casos (2); conferido só no bundle e pela Front (sem emulação de impressão no painel). Trouxe a correção final do D-10: `dl` puro dentro de `div.hero-facts-group[role="group"]` |
+| F-08 | Simplificar `back-to-top.js`; `scroll-animations.js` → `navigation.js` | integrado | Commit `3575f07`. `navigation.js` (155 linhas) no lugar de `scroll-animations.js`, `back-to-top.js` de 350 para 68 linhas, leituras de layout só em `requestAnimationFrame` (D-05), também no carrossel. Import atualizado em `app.js` |
 | F-09 | Light mode (toggle na nav, dark padrão, sem flash) | pendente | Liberada por D-2. Script anti-flash: Front escreve, Back insere no `<head>` (ver "Decisões da Orquestração") |
 | F-10 | Formulário de contato (Turnstile, `assets/js/config.js`, oculto sem endpoint) | pendente | Liberada por D-1. Depois do backlog original. Testável contra o Worker em `wrangler dev` |
 | F-11 | Home em inglês `en/index.html` | pendente | Liberada por D-4. Por último, junto com B-10 |
@@ -81,6 +81,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Front (F-06) | ok | 23/12 | Playwright 41 ok / 2 pulados / 0 falhas (404 entra em 6 testes); lint: 2 erros da Front (`dl`, `doctype`) | ok | 404 em 390 e 1024: fontes locais, 3 links certos, sem overflow |
 | Back (head com `nav.css` e `layout.css`) | ok | 23/12 | n/a | ok | bundle `main-*.css` contém `.site-nav`; shims fora do HTML gerado |
 | QA (Q-06, porta do Playwright) | ok | 23/12 | Playwright 49 ok / 28 pulados / 0 falhas, subindo o próprio preview | ok | n/a |
+| Front (F-04, F-07, F-08, `dl` do hero) | ok | 23/12 | **verde completo**: build, lint:html 0 erros, worker 18 ok, Playwright 49 ok / 28 pulados (Q-06) / 0 falhas | ok | 1024: chips com `aria-pressed`, "Operação" mostra 3, "Acadêmico" 3 e esconde as setas, `[hidden]` respeitado; botão voltar ao topo aparece após 300 px, sem `tabindex`, sobe 92 px acima do rodapé; nav `scrolled` e link ativo "Projetos". 390: chips em duas linhas, sem overflow. Impressão só conferida no bundle |
 | Front (F-05, correções do lint) | ok | 23/12 | lint:html 0 erros; worker 18 ok; Playwright 48 ok / 28 pulados / 1 falha (axe `dlitem` por `role="group"` no `dl` do hero, pedido à Front) | ok | caso Nerdola em 390 e 768, PontoCorte em 1280: breadcrumb, vizinhos, 2 colunas nos momentos a 768, sem overflow |
 
 ## Pendências do dono do site
@@ -98,16 +99,16 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | D-02 | Alta | Google Fonts bloqueia render (~830 ms) | B-02 | integrado |
 | D-03 | Média | Sem landmark `<main>` | Front (`index.html`) | integrado (F-01) |
 | D-04 | Média | 5 links com nome acessível diferente do texto visível | Front (`index.html`, `projects-grid.js`, `experience.js`) | integrado (F-01): texto visível + `visually-hidden`; axe da home passa |
-| D-05 | Média | TBT 780 ms: reflow forçado em `projects-grid.js`, `scroll-animations.js`, `back-to-top.js` | Front (F-08) | enviado |
+| D-05 | Média | TBT 780 ms: reflow forçado em `projects-grid.js`, `scroll-animations.js`, `back-to-top.js` | Front (F-08) | integrado; efeito no TBT a medir no Lighthouse da integração |
 | D-06 | Média | Imagens do carrossel e avatar sem `srcset` (358 KiB a mais no mobile) | Back (variantes `-640`/`-320`) + Front (`srcset`) | integrado (Back + F-01); `srcset` do avatar e das capas conferido no build |
 | D-07 | Média | Sobre a 1024 com vazio | F-03 | integrado |
 | D-08 | Média | Contato a 1024 × botão voltar ao topo | F-03 | integrado |
 | D-09 | Média | Zero testes e zero verificação em PR | Q-02, Q-03, B-06 | B-06, Q-02 e Q-03 integrados; `npm run check` fica verde quando a Front corrigir D-04 e D-10 |
-| D-10 | Baixa | `div.about-stack` com `aria-labelledby`; `dl.hero-facts` com `aria-label`; `&` cru no `<title>` | Front (`section`, `dl`) + Back (`<head>`) | Back integrado; lint ok desde `5d4279a`, mas o `role="group"` no `dl` (sugestão errada da Orquestração) derruba o axe com `dlitem`: pedido tirar o papel do `dl` e, se quiser nome, envolver num `div role="group"` (bloqueia o Playwright) |
+| D-10 | Baixa | `div.about-stack` com `aria-labelledby`; `dl.hero-facts` com `aria-label`; `&` cru no `<title>` | Front (`section`, `dl`) + Back (`<head>`) | integrado. Lint ok desde `5d4279a`; o `role="group"` no `dl` (sugestão errada da Orquestração) derrubou o axe com `dlitem` e foi corrigido em `c393ce8` (`dl` puro dentro de `div[role="group"]`) |
 | D-11 | Baixa | Travessão em `<title>`, `og:title`, description | Back (`<head>`) | integrado |
 | D-12 | Baixa | Nerdola em 320/390: maquete cobre o título da capa | Front (F-05, `case-page.css`) | integrado |
 | D-13 | Baixa | Grade 3+2 em 768 nos "cinco momentos" | Front (F-05) | integrado (2 colunas de 768 a 1023) |
-| D-14 | Baixa | 108 `!important`, IDs em seletor, `#dark-mode-toggle` morto | F-01, F-08 | F-01 integrado (3 `!important`, zero ID); F-08 pendente |
+| D-14 | Baixa | 108 `!important`, IDs em seletor, `#dark-mode-toggle` morto | F-01, F-08 | integrado (3 `!important`, zero ID, `#dark-mode-toggle` some com F-09) |
 | D-15 | Baixa | Sem preload da fonte do título | B-02 | integrado |
 
 ## Decisões em aberto (dono do site)
@@ -152,6 +153,7 @@ Preenchido ao fim da integração (feito × precisa do dono do site).
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: Front F-04, F-07 e F-08 integradas (merge `08e7264`); `npm run check` verde pela primeira vez na integração. Script anti-flash (F-09) recebido da Front e repassado ao Back para colar nos 6 heads. Faltam F-09 (toggle), F-10, F-11 e a exclusão dos shims.
 - 23/12/2026: Back 4a49b46 (head sem shims), QA Q-06 + porta e Front F-05 + correções do lint integrados. `npm run check`: build, lint e worker verdes; Playwright 48 ok / 28 pulados (Q-06) / 1 falha (axe `dlitem`, correção pedida à Front). Faltam F-04, F-07, F-08, F-09, F-10, F-11.
 - 23/12/2026: Front F-01, F-02 e F-06 integradas; Back c8f2367 integrado. Playwright 41 ok / 2 pulados / 0 falhas na integração; `lint:html` com 2 erros da Front (`aria-labelledby` no `dl` do hero e `doctype` minúsculo na 404). Pedido da Front repassado ao Back: trocar `custom.css`/`dev-theme.css` por `nav.css`/`layout.css` no head.
 - 23/12/2026: QA integrou a dívida de CSS do baseline e os testes de SEO (38 testes). Descoberto que a porta fixa 3113 fazia a suíte testar o build de outro worktree; verificação refeita em porta livre (34 ok, 3 pulados, 1 falha D-04). Back autorizado a commitar o `if` do passo Build no `deploy.yml`. Tudo o que resta depende da Front (F-01, F-02, F-04 a F-11 e os defeitos D-03, D-04, D-10).
