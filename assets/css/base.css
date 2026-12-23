@@ -135,6 +135,11 @@ a:hover {
 /* ---------- Utilitários ---------- */
 
 /* Só para leitor de tela */
+/* O atributo hidden vence o display dos componentes (ex.: cards filtrados) */
+[hidden]:not([hidden='until-found']) {
+  display: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
