@@ -120,6 +120,7 @@ function createPublication(pub) {
  body.appendChild(cta);
  a.appendChild(body);
 
- a.setAttribute('aria-label', `Ler o artigo "${pub.title}" (abre em nova aba)`);
+ // Nome acessível: o texto visível do card mais o aviso de nova aba
+ cta.append(el('span', 'visually-hidden', ' (abre em nova aba)'));
  return a;
 }

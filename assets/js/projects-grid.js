@@ -131,9 +131,10 @@ function createCaseStudy(project, index) {
     const actions = el('div', 'case-actions');
     const buttons = el('div', 'case-buttons');
     if (project.caseUrl) {
-      const caseLink = el('a', 'case-button case-button--primary', 'Ler estudo de caso ');
+      // Nome acessível = texto visível + complemento oculto (axe label-content-name-mismatch)
+      const caseLink = el('a', 'case-button case-button--primary', 'Ler estudo de caso');
       caseLink.href = project.caseUrl;
-      caseLink.setAttribute('aria-label', `Ler o estudo de caso do ${project.name}`);
+      caseLink.append(el('span', 'visually-hidden', ` do ${project.name}`), document.createTextNode(' '));
       const arrow = el('i', 'icon solid fa-arrow-right');
       arrow.setAttribute('aria-hidden', 'true');
       caseLink.append(arrow);
@@ -190,6 +191,9 @@ function createProjectThumb(item) {
   if (item.image) {
     const img = document.createElement('img');
     img.src = item.image;
+    // Variante 640x400 gerada por scripts/ (Back): public/images/<nome>-640.webp
+    img.srcset = `${item.image.replace(/\.webp$/, '-640.webp')} 640w, ${item.image} 1280w`;
+    img.sizes = '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 80vw';
     img.alt = `Tela do ${item.name}`;
     img.width = 640;
     img.height = 400;
@@ -228,9 +232,9 @@ function createProjectTile(item) {
   }
   if (item.caseUrl) {
     // Página própria do estudo de caso (mesma aba)
-    const caseLink = el('a', 'project-tile-link', 'Estudo de caso ');
+    const caseLink = el('a', 'project-tile-link', 'Estudo de caso');
     caseLink.href = item.caseUrl;
-    caseLink.setAttribute('aria-label', `Ler o estudo de caso do ${item.name}`);
+    caseLink.append(el('span', 'visually-hidden', ` do ${item.name}`), document.createTextNode(' '));
     const arrow = el('i', 'icon solid fa-arrow-right');
     arrow.setAttribute('aria-hidden', 'true');
     caseLink.append(arrow);

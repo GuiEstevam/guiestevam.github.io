@@ -1,0 +1,271 @@
+/* ============================================
+   TOKENS DO DESIGN SYSTEM
+   Único lugar com variáveis globais. Os outros arquivos só consomem.
+   Tema escuro é o padrão (:root); .light-mode troca as cores.
+   Documentação: docs/design-system.md
+   ============================================ */
+
+:root {
+  /* ---------- Fontes ---------- */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  /* ---------- Escala tipográfica (fixa) ---------- */
+  --fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+  --fs-16: 1rem;
+  --fs-17: 1.0625rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+
+  /* ---------- Escala tipográfica (fluida) ---------- */
+  --fs-display: clamp(2.125rem, 5.2vw, 6.5rem);          /* h1 do hero */
+  --fs-section-title: clamp(2.5rem, 1.5rem + 2vw, 3.5rem); /* h2 das seções */
+  --fs-page-title: clamp(2.5rem, 6vw, 4.5rem);             /* h1 do estudo de caso */
+  --fs-h2: clamp(1.75rem, 2.8vw, 2.5rem);                  /* h2 do estudo de caso */
+  --fs-lead: clamp(1.5rem, 2.1vw, 2.25rem);                /* frase de abertura (Sobre) */
+  --fs-lead-xl: clamp(1.625rem, 2.6vw, 2.75rem);           /* frase de abertura (Contato) */
+  --fs-body-fluid: clamp(1rem, 1.05vw, 1.1875rem);        /* parágrafo de seção */
+  --fs-body-fluid-sm: clamp(0.9375rem, 0.95vw, 1.0625rem);
+  --fs-card-title: clamp(1.125rem, 1.3vw, 1.375rem);
+
+  /* ---------- Espaçamento (fixo) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---------- Espaçamento (responsivo) ---------- */
+  --gutter: clamp(1rem, 4vw, 3rem);     /* margem lateral das seções e da navegação */
+  --space-section: 3rem;                /* distância entre seções */
+  --content-max: 110rem;                /* largura máxima do conteúdo */
+  --content-pad: clamp(0.25rem, 2vw, 1.5rem); /* respiro interno abaixo de 1024px */
+  --section-header-gap: clamp(2.5rem, 6vh, 4.5rem); /* título → conteúdo da seção */
+  --nav-height: 4.5rem;
+  --card-pad: clamp(1.25rem, 1.6vw, 2rem);
+
+  /* ---------- Raios ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-3xl: 18px;
+  --radius-pill: 999px;
+
+  /* ---------- Movimento ---------- */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-drawer: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* ---------- Camadas (z-index) ---------- */
+  --z-content: 1;
+  --z-topbar: 5;
+  --z-overlay: 90;
+  --z-nav: 100;
+  --z-back-to-top: 110;
+  --z-drawer: 120;
+  --z-menu-toggle: 130;
+  --z-skip-link: 1000;
+  --z-toast: 99999999; /* regra do projeto: nunca abaixo disso */
+
+  /* ---------- Cores de marca nas etiquetas de stack ---------- */
+  --brand-php: #8f9fe8;
+  --brand-laravel: #f9322c;
+  --brand-python: #ffd43b;
+  --brand-vue: #42b883;
+  --brand-react: #61dafb;
+  --brand-typescript: #3b82f6;
+  --brand-javascript: #f7df1e;
+  --brand-css: #38bdf8;
+  --brand-docker: #2496ed;
+  --brand-git: #f05032;
+
+  /* ---------- Moldura de celular nas capturas ---------- */
+  --color-device-frame: #05080c;
+}
+
+/* Tablet (768px+) */
+@media screen and (min-width: 768px) {
+  :root {
+    --space-section: 4rem;
+  }
+}
+
+/* Desktop (1024px+): margem lateral fixa, conteúdo sem respiro extra */
+@media screen and (min-width: 1024px) {
+  :root {
+    --gutter: 4rem;
+    --content-pad: 0;
+    --space-section: 6rem;
+  }
+}
+
+/* Desktop largo (1280px+) */
+@media screen and (min-width: 1280px) {
+  :root {
+    --gutter: 5rem;
+    --space-section: 8rem;
+  }
+}
+
+/* ============================================
+   CORES — tema escuro (padrão)
+   ============================================ */
+
+:root,
+.dark-mode {
+  color-scheme: dark;
+
+  --color-bg-primary: #0a0f16;
+  --color-bg-secondary: #111823;
+  --color-bg-tertiary: #1a2332;
+  --color-bg-card: #161e2b;
+
+  --color-text-primary: #e6edf3;
+  --color-text-secondary: #8b949e;
+  --color-text-tertiary: #848d97; /* ~5.6:1 sobre o fundo (AA) */
+  --color-text-muted: #484f58;
+  --color-text-inverse: #0a0f16;
+
+  --color-accent-primary: #22d3ee;
+  --color-accent-secondary: #0891b2;
+  --color-accent-hover: #06b6d4;
+  --color-accent-muted: rgba(34, 211, 238, 0.12);
+  --color-accent-light: rgba(34, 211, 238, 0.15);
+  --color-accent-medium: rgba(34, 211, 238, 0.25);
+
+  --color-border-primary: #2a3441;
+  --color-border-secondary: #3d4f61;
+  --color-border-focus: #22d3ee;
+
+  --color-success: #34d399;
+  --color-error: #f87171;
+  --color-warning: #fbbf24;
+  --color-info: #22d3ee;
+
+  --color-overlay: rgba(10, 15, 22, 0.6);
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 30px 60px rgba(0, 0, 0, 0.35); /* capturas de tela flutuando */
+  --shadow-accent: rgba(34, 211, 238, 0.25);
+  --shadow-accent-strong: rgba(34, 211, 238, 0.3);
+
+  --gradient-accent: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%);
+  --gradient-text: linear-gradient(135deg, #22d3ee, #0891b2);
+
+  /* Navegação translúcida */
+  --nav-bg: rgba(10, 15, 22, 0.65);
+  --nav-bg-scrolled: rgba(10, 15, 22, 0.75);
+  --nav-border: rgba(255, 255, 255, 0.04);
+  --nav-border-scrolled: rgba(34, 211, 238, 0.15);
+  --nav-shadow-scrolled: 0 4px 30px rgba(0, 0, 0, 0.25);
+  --topbar-bg: rgba(10, 15, 22, 0.85);
+
+  /* Ambiente do hero */
+  --hero-dot: rgba(34, 211, 238, 0.06);
+  --hero-orb-opacity: 0.38;
+  --hero-orb-1: rgba(34, 211, 238, 0.38);
+  --hero-orb-2: rgba(8, 145, 178, 0.3);
+  --hero-orb-3: rgba(168, 85, 247, 0.24);
+
+  /* Textura dos cards sem captura */
+  --stripe-color: rgba(255, 255, 255, 0.02);
+
+  /* Toast */
+  --toast-bg: var(--color-bg-card);
+  --toast-success-bg: rgba(16, 185, 129, 0.12);
+  --toast-error-bg: rgba(239, 68, 68, 0.12);
+  --toast-warning-bg: rgba(245, 158, 11, 0.12);
+  --toast-info-bg: rgba(34, 211, 238, 0.12);
+
+  /* Marca com contraste no tema escuro */
+  --brand-python-chip: var(--brand-python);
+  --brand-javascript-chip: var(--brand-javascript);
+}
+
+/* ============================================
+   CORES — tema claro (.light-mode no <html>)
+   ============================================ */
+
+.light-mode {
+  color-scheme: light;
+
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f6f8fa;
+  --color-bg-tertiary: #eef1f4;
+  --color-bg-card: #ffffff;
+
+  --color-text-primary: #1f2937;
+  --color-text-secondary: #4b5563;
+  --color-text-tertiary: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-text-inverse: #ffffff;
+
+  --color-accent-primary: #0e7490;
+  --color-accent-secondary: #0891b2;
+  --color-accent-hover: #0c6378;
+  --color-accent-muted: rgba(14, 116, 144, 0.1);
+  --color-accent-light: rgba(14, 116, 144, 0.12);
+  --color-accent-medium: rgba(14, 116, 144, 0.2);
+
+  --color-border-primary: #d1d9e0;
+  --color-border-secondary: #c5cdd6;
+  --color-border-focus: #0e7490;
+
+  --color-success: #059669;
+  --color-error: #dc2626;
+  --color-warning: #d97706;
+  --color-info: #0e7490;
+
+  --color-overlay: rgba(15, 23, 42, 0.4);
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-float: 0 30px 60px rgba(15, 23, 42, 0.18);
+  --shadow-accent: rgba(14, 116, 144, 0.25);
+  --shadow-accent-strong: rgba(14, 116, 144, 0.3);
+
+  --gradient-accent: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
+  --gradient-text: linear-gradient(135deg, #0e7490, #0891b2);
+
+  --nav-bg: rgba(255, 255, 255, 0.65);
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.75);
+  --nav-border: rgba(0, 0, 0, 0.04);
+  --nav-border-scrolled: rgba(14, 116, 144, 0.15);
+  --nav-shadow-scrolled: 0 4px 30px rgba(0, 0, 0, 0.05);
+  --topbar-bg: rgba(255, 255, 255, 0.85);
+
+  --hero-dot: rgba(14, 116, 144, 0.07);
+  --hero-orb-opacity: 0.55;
+  --hero-orb-1: rgba(14, 116, 144, 0.22);
+  --hero-orb-2: rgba(8, 145, 178, 0.18);
+  --hero-orb-3: rgba(168, 85, 247, 0.15);
+
+  --stripe-color: rgba(15, 23, 42, 0.03);
+
+  --toast-bg: #ffffff;
+  --toast-success-bg: #f0f9f4;
+  --toast-error-bg: #fff5f5;
+  --toast-warning-bg: #fffbf0;
+  --toast-info-bg: #f0f9fb;
+
+  --brand-python-chip: #3776ab;
+  --brand-javascript-chip: #b59f00;
+}

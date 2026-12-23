@@ -60,7 +60,7 @@
                     if (targetElement) {
                         e.preventDefault();
 
-                        const headerHeight = document.querySelector('.sticky-nav')?.offsetHeight || 0;
+                        const headerHeight = document.querySelector('.site-nav')?.offsetHeight || 0;
                         const targetPosition = Math.max(0, targetElement.offsetTop - headerHeight);
 
                         window.scrollTo({
@@ -111,7 +111,7 @@
                 return;
             }
 
-            const headerHeight = document.querySelector('.sticky-nav')?.offsetHeight || 0;
+            const headerHeight = document.querySelector('.site-nav')?.offsetHeight || 0;
             const probeY = headerHeight + (viewportHeight - headerHeight) * 0.45;
 
             let activeId = sections[0].getAttribute('data-section');
@@ -144,8 +144,7 @@
      * Adiciona efeito de scroll no header (fundo mais opaco e auto-hide)
      */
     function initHeaderScrollEffect() {
-        const nav = document.querySelector('#main-navigation.sticky-nav')
-            || document.querySelector('.sticky-nav');
+        const nav = document.querySelector('.site-nav');
         if (!nav) return;
 
         const getScrollY = () => Math.max(
