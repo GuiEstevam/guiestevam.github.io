@@ -62,10 +62,10 @@
 
         // Ícone baseado no tipo
         const icons = {
-            success: '<i class="fas fa-check-circle" aria-hidden="true"></i>',
-            error: '<i class="fas fa-exclamation-circle" aria-hidden="true"></i>',
-            warning: '<i class="fas fa-exclamation-triangle" aria-hidden="true"></i>',
-            info: '<i class="fas fa-info-circle" aria-hidden="true"></i>'
+            success: '<i class="icon solid fa-check-circle" aria-hidden="true"></i>',
+            error: '<i class="icon solid fa-exclamation-circle" aria-hidden="true"></i>',
+            warning: '<i class="icon solid fa-exclamation-triangle" aria-hidden="true"></i>',
+            info: '<i class="icon solid fa-info-circle" aria-hidden="true"></i>'
         };
 
         // Conteúdo do toast
@@ -74,7 +74,7 @@
                 <span class="toast-icon">${icons[type] || icons.info}</span>
                 <span class="toast-message">${escapeHtml(message)}</span>
                 <button class="toast-close" aria-label="Fechar notificação">
-                    <i class="fas fa-times" aria-hidden="true"></i>
+                    <i class="icon solid fa-times" aria-hidden="true"></i>
                 </button>
             </div>
         `;

@@ -11,6 +11,7 @@ import './mobile-menu.js';
 import './darkmode.js';
 import './back-to-top.js';
 import { renderExperienceTimeline } from './experience.js';
+import { initContactForm } from './contact-form.js';
 
 function initCopyButtons() {
   document.querySelectorAll('[data-copy-text]').forEach((button) => {
@@ -38,6 +39,7 @@ function initApp() {
   renderExperienceTimeline();
   initProjectsSection();
   initCopyButtons();
+  initContactForm();
 }
 
 if (document.readyState === 'loading') {
