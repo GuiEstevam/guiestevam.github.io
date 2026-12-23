@@ -31,7 +31,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | F-06 | `404.html` | integrado | Commit `32eff19`. `404.html` na raiz + `assets/css/not-found.css`; caminhos absolutos; `noindex`; sem JS. Sai em `dist/404.html` pela entrada condicional (B-05). `<!DOCTYPE html>` corrigido em `5d4279a`. Anti-flash entra no head com F-09 |
 | F-07 | Folha de impressão | integrado | Commit `c393ce8`. `@media print` na home (7 blocos) e nos casos (2); conferido só no bundle e pela Front (sem emulação de impressão no painel). Trouxe a correção final do D-10: `dl` puro dentro de `div.hero-facts-group[role="group"]` |
 | F-08 | Simplificar `back-to-top.js`; `scroll-animations.js` → `navigation.js` | integrado | Commit `3575f07`. `navigation.js` (155 linhas) no lugar de `scroll-animations.js`, `back-to-top.js` de 350 para 68 linhas, leituras de layout só em `requestAnimationFrame` (D-05), também no carrossel. Import atualizado em `app.js` |
-| F-09 | Light mode (toggle na nav, dark padrão, sem flash) | pendente | Liberada por D-2. Script anti-flash: Front escreve, Back insere no `<head>` (ver "Decisões da Orquestração") |
+| F-09 | Light mode (toggle na nav, dark padrão, sem flash) | em andamento | Liberada por D-2. Anti-flash: Front escreveu `assets/js/theme-init.js`; Back colou inline nos heads da home e dos 4 casos (`93d1ed8`, integrado) e no `back-en-head.html`; a 404 recebe o mesmo bloco pela Front. Falta o toggle (`darkmode.js`, home) |
 | F-10 | Formulário de contato (Turnstile, `assets/js/config.js`, oculto sem endpoint) | pendente | Liberada por D-1. Depois do backlog original. Testável contra o Worker em `wrangler dev` |
 | F-11 | Home em inglês `en/index.html` | pendente | Liberada por D-4. Por último, junto com B-10 |
 
@@ -82,6 +82,7 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Back (head com `nav.css` e `layout.css`) | ok | 23/12 | n/a | ok | bundle `main-*.css` contém `.site-nav`; shims fora do HTML gerado |
 | QA (Q-06, porta do Playwright) | ok | 23/12 | Playwright 49 ok / 28 pulados / 0 falhas, subindo o próprio preview | ok | n/a |
 | Front (F-04, F-07, F-08, `dl` do hero) | ok | 23/12 | **verde completo**: build, lint:html 0 erros, worker 18 ok, Playwright 49 ok / 28 pulados (Q-06) / 0 falhas | ok | 1024: chips com `aria-pressed`, "Operação" mostra 3, "Acadêmico" 3 e esconde as setas, `[hidden]` respeitado; botão voltar ao topo aparece após 300 px, sem `tabindex`, sobe 92 px acima do rodapé; nav `scrolled` e link ativo "Projetos". 390: chips em duas linhas, sem overflow. Impressão só conferida no bundle |
+| Back (anti-flash nos 5 heads) | ok | 23/12 | lint 0 erros; `tema.spec` 1 ok / 5 pulados (toggle) | ok | script nas 5 páginas do `dist` |
 | Front (F-05, correções do lint) | ok | 23/12 | lint:html 0 erros; worker 18 ok; Playwright 48 ok / 28 pulados / 1 falha (axe `dlitem` por `role="group"` no `dl` do hero, pedido à Front) | ok | caso Nerdola em 390 e 768, PontoCorte em 1280: breadcrumb, vizinhos, 2 colunas nos momentos a 768, sem overflow |
 
 ## Pendências do dono do site
@@ -153,6 +154,7 @@ Preenchido ao fim da integração (feito × precisa do dono do site).
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: Back colou o anti-flash nos 5 heads (`93d1ed8`, integrado em `c4436dc`); Front cola na 404 junto com o toggle.
 - 23/12/2026: Front F-04, F-07 e F-08 integradas (merge `08e7264`); `npm run check` verde pela primeira vez na integração. Script anti-flash (F-09) recebido da Front e repassado ao Back para colar nos 6 heads. Faltam F-09 (toggle), F-10, F-11 e a exclusão dos shims.
 - 23/12/2026: Back 4a49b46 (head sem shims), QA Q-06 + porta e Front F-05 + correções do lint integrados. `npm run check`: build, lint e worker verdes; Playwright 48 ok / 28 pulados (Q-06) / 1 falha (axe `dlitem`, correção pedida à Front). Faltam F-04, F-07, F-08, F-09, F-10, F-11.
 - 23/12/2026: Front F-01, F-02 e F-06 integradas; Back c8f2367 integrado. Playwright 41 ok / 2 pulados / 0 falhas na integração; `lint:html` com 2 erros da Front (`aria-labelledby` no `dl` do hero e `doctype` minúsculo na 404). Pedido da Front repassado ao Back: trocar `custom.css`/`dev-theme.css` por `nav.css`/`layout.css` no head.
