@@ -278,16 +278,8 @@
 
     // Event delegation no menu para links
     navMenu.addEventListener('click', (e) => {
-      // Verificar se é o botão de dark mode - não processar aqui, deixar o darkmode.js processar
-      const darkModeToggle = e.target.closest('#dark-mode-toggle');
-      if (darkModeToggle) {
-        // Não fazer nada aqui, deixar o darkmode.js processar o clique
-        // O menu será fechado após um delay para dar tempo do toggle funcionar
-        setTimeout(() => {
-          if (isMenuOpen) {
-            closeMenu();
-          }
-        }, 300);
+      // Botão de tema (darkmode.js cuida do clique): o menu continua aberto
+      if (e.target.closest('[data-theme-toggle]')) {
         return;
       }
       

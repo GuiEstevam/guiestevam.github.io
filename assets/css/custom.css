@@ -1,4 +1,0 @@
-/* Compatibilidade temporária: o <head> ainda linka custom.css.
-   O conteúdo foi para nav.css. Quando o <head> passar a linkar nav.css
-   diretamente, apague este arquivo. */
-@import url(nav.css);
