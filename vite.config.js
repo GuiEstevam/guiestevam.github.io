@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite';
-import { existsSync } from 'fs';
 import { resolve } from 'path';
 
 // Uma entrada por página HTML. Páginas novas (ex.: en/index.html) entram aqui;
@@ -16,15 +15,10 @@ const PAGINAS = {
   en: 'en/index.html',
 };
 
-// Só entra no build o que existe no disco: um HTML ainda não criado não
-// pode derrubar o build dos outros. ATENÇÃO: isso vale só durante o
-// desenvolvimento em paralelo. Depois da integração, 404.html e en/index.html
-// passam a entradas fixas (sem existsSync): se um arquivo sumir, o build deve
-// quebrar, e não publicar o site em silêncio sem a página.
+// Entradas fixas: se um desses arquivos sumir, o build quebra, em vez de
+// publicar o site em silêncio sem a página.
 const entradas = Object.fromEntries(
-  Object.entries(PAGINAS)
-    .filter(([, caminho]) => existsSync(resolve(__dirname, caminho)))
-    .map(([nome, caminho]) => [nome, resolve(__dirname, caminho)])
+  Object.entries(PAGINAS).map(([nome, caminho]) => [nome, resolve(__dirname, caminho)])
 );
 
 export default defineConfig({
