@@ -72,22 +72,38 @@ function truncate(text, max = 90) {
 function createCaseMedia(project, index) {
   const media = el('div', 'case-media');
 
-  // A imagem leva ao estudo de caso (ou ao site, sem estudo); fica fora da
-  // ordem de tab porque os botões já cumprem isso
+  // A imagem leva ao estudo de caso (ou ao site, sem estudo). O link tem nome
+  // próprio (texto oculto) e fica fora da ordem de tab, porque o botão ao lado
+  // já leva ao mesmo lugar; o leitor de tela ainda o encontra pelo nome.
   const target = project.caseUrl || project.demoUrl;
   const shot = el(target ? 'a' : 'div', 'case-shot');
   if (target) {
     shot.href = target;
-    if (!project.caseUrl) {
+    if (project.caseUrl) {
+      shot.append(
+        el(
+          'span',
+          'visually-hidden',
+          `${t('Ler o estudo de caso do', 'Read the case study of')} ${project.name}${t('', ' (in Portuguese)')}`
+        )
+      );
+    } else {
       shot.target = '_blank';
       shot.rel = 'noopener noreferrer';
+      shot.append(
+        el(
+          'span',
+          'visually-hidden',
+          `${t('Visitar o site do', 'Visit the site of')} ${project.name}${t(' (abre em nova aba)', ' (opens in a new tab)')}`
+        )
+      );
     }
     shot.tabIndex = -1;
-    shot.setAttribute('aria-hidden', 'true');
   }
   const img = document.createElement('img');
   img.src = fromRoot(project.image);
-  img.alt = `${t('Tela do', 'Screen of')} ${project.name}`;
+  // Dentro do link, o nome já diz o que é; sem link, o alt descreve a imagem
+  img.alt = target ? '' : `${t('Tela do', 'Screen of')} ${project.name}`;
   img.width = 1280;
   img.height = 800;
   img.decoding = 'async';
