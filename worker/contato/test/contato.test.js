@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import worker, { validarCampos, origensPermitidas, montarMime } from '../src/index.js';
+import worker, { validarCampos, origensPermitidas, montarMime, extrairEndereco } from '../src/index.js';
 
 const ORIGEM = 'https://guiestevam.com.br';
 
@@ -87,9 +87,18 @@ test('origensPermitidas só libera localhost em dev e aceita ORIGENS_EXTRA', () 
  assert.deepEqual(origensPermitidas({ ORIGENS_EXTRA: 'https://a.test, https://b.test' }), [ORIGEM, 'https://a.test', 'https://b.test']);
 });
 
-test('montarMime codifica assunto e corpo em UTF-8', () => {
- const mime = montarMime({ de: 'a@x.com', para: 'b@x.com', responderPara: 'c@x.com', assunto: 'Olá', texto: 'Ação' });
+test('extrairEndereco separa nome e endereço', () => {
+ assert.deepEqual(extrairEndereco('Portfólio <contato@x.com>'), { nome: 'Portfólio', endereco: 'contato@x.com' });
+ assert.deepEqual(extrairEndereco('contato@x.com'), { nome: '', endereco: 'contato@x.com' });
+ assert.deepEqual(extrairEndereco(undefined), { nome: '', endereco: '' });
+});
+
+test('montarMime codifica assunto, corpo e nome do remetente em UTF-8', () => {
+ const mime = montarMime({ de: 'Portfólio <a@x.com>', para: 'b@x.com', responderPara: 'c@x.com', assunto: 'Olá', texto: 'Ação' });
  assert.match(mime, /^Subject: =\?UTF-8\?B\?.+\?=$/m);
+ assert.match(mime, /^From: =\?UTF-8\?B\?.+\?= <a@x.com>$/m);
+ assert.equal(Buffer.from(mime.match(/^From: =\?UTF-8\?B\?(.+)\?= </m)[1], 'base64').toString('utf8'), 'Portfólio');
+ assert.doesNotMatch(mime, /[^\x00-\x7f]/, 'cabeçalhos e corpo só com ASCII');
  assert.match(mime, /Reply-To: c@x.com/);
  assert.match(mime, /Content-Transfer-Encoding: base64/);
  const corpo = mime.split('\r\n\r\n')[1];
