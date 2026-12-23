@@ -150,3 +150,42 @@
     transform: translateY(0);
   }
 }
+
+/* ---------- Impressão ---------- */
+@media print {
+  .site-main {
+    padding-top: 0;
+  }
+
+  .back-to-top-button {
+    display: none;
+  }
+
+  .full-viewport-section,
+  .hero {
+    min-height: 0;
+    height: auto;
+    padding: 0;
+  }
+
+  .full-viewport-section + .full-viewport-section {
+    margin-top: 2rem;
+    page-break-before: auto;
+  }
+
+  .section-title::after {
+    background: #0e7490;
+  }
+
+  /* Trilho horizontal vira grade na folha */
+  .projects-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .project-tile {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}

@@ -684,3 +684,22 @@
     white-space: nowrap;
   }
 }
+
+/* ---------- Impressão ---------- */
+@media print {
+  .projects-carousel-nav,
+  .projects-filters {
+    display: none;
+  }
+
+  /* Botões viram links simples com a URL ao lado */
+  .case-button,
+  .project-tile-link {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #0e7490;
+  }
+}

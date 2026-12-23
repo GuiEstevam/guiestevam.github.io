@@ -955,3 +955,51 @@ a:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Impressão ---------- */
+@media print {
+  .cp-skip,
+  .cp-topbar,
+  .cp-actions,
+  .cp-cta,
+  .cp-neighbors {
+    display: none;
+  }
+
+  .cp-hero {
+    display: block;
+    padding-top: 0;
+  }
+
+  /* As media queries de tela não valem na folha: grades mais estreitas aqui */
+  .cp-steps,
+  .cp-gallery,
+  .cp-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cp-meta,
+  .cp-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cp-shot {
+    padding-bottom: 0;
+  }
+
+  .cp-shot .cp-shot-phone {
+    display: none;
+  }
+
+  .cp-card,
+  .cp-step,
+  .cp-compare-card,
+  .cp-gallery-item {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .cp-footer {
+    margin-top: 2rem;
+  }
+}
