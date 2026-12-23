@@ -251,6 +251,12 @@
   transform: translateY(0);
 }
 
+/* Troca de idioma (PT/EN): sigla em mono */
+.nav-link--lang span {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
 /* ---------- Alternância de tema (sol/lua) ---------- */
 
 .theme-toggle {

@@ -8,22 +8,26 @@
  */
 
 import { contatoConfig } from './config.js';
+import { t } from './utils/i18n.js';
 
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
 
 const TOASTS = {
-  ok: 'Mensagem enviada. Respondo em breve.',
-  turnstile: 'Confirme que você não é um robô.',
-  limite: 'Muitas tentativas. Tente de novo em alguns minutos.',
-  envio: 'Não consegui enviar. Use o WhatsApp ou o e-mail.',
+  ok: () => t('Mensagem enviada. Respondo em breve.', 'Message sent. I will reply soon.'),
+  turnstile: () => t('Confirme que você não é um robô.', 'Please confirm you are not a robot.'),
+  limite: () => t('Muitas tentativas. Tente de novo em alguns minutos.', 'Too many attempts. Try again in a few minutes.'),
+  envio: () => t('Não consegui enviar. Use o WhatsApp ou o e-mail.', 'Could not send. Use WhatsApp or e-mail.'),
 };
 
 const REGRAS = {
-  nome: (v) => (v.length < 2 || v.length > 80 ? 'Informe seu nome, de 2 a 80 letras.' : ''),
+  nome: (v) =>
+    v.length < 2 || v.length > 80 ? t('Informe seu nome, de 2 a 80 letras.', 'Enter your name, 2 to 80 letters.') : '',
   email: (v) =>
-    v.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Informe um e-mail válido.' : '',
+    v.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? t('Informe um e-mail válido.', 'Enter a valid e-mail.') : '',
   mensagem: (v) =>
-    v.length < 10 || v.length > 2000 ? 'Escreva uma mensagem de 10 a 2000 caracteres.' : '',
+    v.length < 10 || v.length > 2000
+      ? t('Escreva uma mensagem de 10 a 2000 caracteres.', 'Write a message of 10 to 2000 characters.')
+      : '',
 };
 
 const toast = (texto, tipo) => window.showToast?.(texto, tipo);
@@ -87,7 +91,7 @@ async function enviar(form, config) {
   const turnstileToken = tokenInput ? tokenInput.value : '';
 
   if (config.turnstileSiteKey && !turnstileToken) {
-    toast(TOASTS.turnstile, 'warning');
+    toast(TOASTS.turnstile(), 'warning');
     return;
   }
 
@@ -100,7 +104,7 @@ async function enviar(form, config) {
   };
 
   botao.disabled = true;
-  botao.textContent = 'Enviando...';
+  botao.textContent = t('Enviando...', 'Sending...');
 
   try {
     const resposta = await fetch(config.endpoint, {
@@ -113,20 +117,20 @@ async function enviar(form, config) {
     if (resposta.ok && corpo.ok) {
       form.reset();
       window.turnstile?.reset?.();
-      toast(TOASTS.ok, 'success');
+      toast(TOASTS.ok(), 'success');
     } else if (resposta.status === 400 && corpo.campos) {
       Object.entries(corpo.campos).forEach(([nome, texto]) => mostrarErro(form, nome, String(texto)));
       form.querySelector('[aria-invalid="true"]')?.focus();
     } else if (resposta.status === 403) {
       window.turnstile?.reset?.();
-      toast(TOASTS.turnstile, 'warning');
+      toast(TOASTS.turnstile(), 'warning');
     } else if (resposta.status === 429) {
-      toast(TOASTS.limite, 'warning');
+      toast(TOASTS.limite(), 'warning');
     } else {
-      toast(TOASTS.envio, 'error');
+      toast(TOASTS.envio(), 'error');
     }
   } catch {
-    toast(TOASTS.envio, 'error');
+    toast(TOASTS.envio(), 'error');
   } finally {
     botao.disabled = false;
     botao.textContent = textoBotao;
