@@ -48,17 +48,18 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | B-07 | Dados (`projects.js`) | integrado | Commit `7f562d5`. Campos sem uso removidos (`outcome`, `updatedAt`, `mobileImage`, `highlights`, `highlightIcons`, `stats`); `featuredOrder` 1 a 14 na mesma ordem; `countLiveProjects()` comentado, conferido em 8 |
 | B-08 | Scripts (`requirements.txt`, docstrings) | integrado | Commit `1a12496`. Atalhos npm pedidos ao QA: `icons`, `fonts`, `images`, `og`, `sitemap`, `resume` |
 | B-09 | Worker de contato em `worker/contato/` (sem deploy) | integrado | Commit `1ae15f5`. Arquivo único sem dependências, 17 testes `node:test` passando na integração, README com contrato e passo a passo. Limite real: 5 envios por IP por minuto. Ajustes pedidos (não bloqueiam): envelope do `EmailMessage` com endereço puro e `From:` codificado. Publicação pela coordenadora |
-| B-10 | Inglês nos dados e no `<head>` (`hreflang`, sitemap, `vite.config.js`) | pendente | Liberada por D-4. Por último, junto com F-11. Estrutura: `en: {...}` por item (ver "Decisões da Orquestração") |
+| B-10 | Inglês nos dados e no `<head>` (`hreflang`, sitemap, `vite.config.js`) | integrado (base) | Commits `4978175`, `884403d`. Campos `en` nos 3 arquivos de dados, `hreflang` na home pt, `/en/` no sitemap e entrada `en` condicional no Vite, `og/home-en.jpg`. `<head>` da `en/index.html` pronto em `back-en-head.html` na pasta de notas; falta a Front criar a página (F-11) |
+| D-06/D-10/D-11 (QA) | Variantes `-640`/`-320`, título sem `&`, head sem travessão | integrado | Commits `d16dbb3`, `31a92bc`. Também `0575fb8` (envelope do Email Sending) e `2603fbd` (README do worker). Back ficou sem pendências próprias; aguarda o script anti-flash (F-09) |
 
 ## QA
 
 | ID | Tarefa | Estado | Observações |
 |---|---|---|---|
-| Q-01 | Auditoria inicial do `master` | em revisão | Commit `4aa6162` com `qa/01-baseline.md` e 39 screenshots (8,5 MB). Pedido: refazer o commit sem os screenshots (ficam na pasta de notas compartilhada) antes do merge. Números no ar: home mobile perf 73, LCP 3,1 s, TBT 780 ms; Nerdola mobile 97; a11y 99/100; SEO 100; 15 defeitos (ver "Defeitos do Q-01") |
-| Q-02 | Testes Playwright + `npm run check` | pendente | |
-| Q-03 | `ci.yml` | pendente | |
+| Q-01 | Auditoria inicial do `master` | integrado | Commit `37eeff3` (refeito sem os 8,5 MB de screenshots, que ficaram na pasta de notas compartilhada). Números no ar: home mobile perf 73, LCP 3,1 s, TBT 780 ms; Nerdola mobile 97; a11y 99/100; SEO 100; 15 defeitos (ver "Defeitos do Q-01") |
+| Q-02 | Testes Playwright + `npm run check` | integrado | Commits `8e7fcd4`, `66cab87`. 30 testes Chromium (páginas, nav, menu, carrossel, links, 404 condicional, overflow em 7 larguras, axe), `.htmlvalidate.js`, scripts `test`, `check` (= build + lint:html + test:worker + playwright), atalhos Python. Na integração: lint para em 2 erros da Front; Playwright 28 ok, 1 pulado, 1 falha (D-04) |
+| Q-03 | `ci.yml` | integrado | Commit `57e18da`. PR + push fora de `master`, cache npm e Playwright, relatório só em falha; actionlint sem avisos |
 | Q-04 | Re-auditoria do branch de integração | pendente | Só quando Front e Back estiverem integrados |
-| Q-05 | Checklist de produção | pendente | |
+| Q-05 | Checklist de produção | integrado | Commit `97b5aee`, `qa/03-checklist-producao.md` |
 | Q-06 | Testes de tema, formulário e `/en/` | pendente | Entram no `npm run check` conforme as funcionalidades chegam |
 
 ## Integração
@@ -71,7 +72,16 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | Back (B-05, B-06, B-07, B-08) | ok | 23/12 | n/a | ok | seção Projetos conferida após o catálogo novo |
 | Front (F-03) | ok | 23/12 | n/a | ok | 390, 1024, 1920 conferidos (Sobre, Contato) |
 | Back (B-09) | ok | 23/12 | `node --test`: 17 ok | ok | n/a (sem interface) |
-| QA (Q-01) | ok | aguarda commit sem screenshots | | | |
+| Back (D-06, D-10, D-11, ajuste do Worker) | ok | 23/12 | `node --test`: 18 ok | ok | título conferido no `dist`; 15 variantes `-640` + `-320` |
+| QA (Q-01, Q-02, Q-03, Q-05) | ok | 23/12 | lint: 2 erros da Front; Playwright 28 ok / 1 pulado / 1 falha (D-04) | ok | n/a |
+| Back (B-10 base, README do worker) | ok | 23/12 | `node --test`: 18 ok | ok | `hreflang` no `dist` |
+
+## Pendências do dono do site
+
+| # | Item | Origem |
+|---|---|---|
+| P-1 | `images-src/comanda.png` não corresponde à capa `public/images/comanda.webp` publicada: a próxima rodada de `npm run images` trocaria a capa. Atualizar a captura em `images-src/` com a que gerou a capa atual (o Back restaurou a publicada e derivou a `-640` dela). | Back, D-06 |
+| P-2 | Provedor de e-mail do Worker de contato (Resend ou DNS na Cloudflare para Email Sending). Até lá o formulário fica oculto (`CONTACT_ENDPOINT` vazio). | Decisão D-1 |
 
 ## Defeitos do Q-01 (baseline do `master`) e encaminhamento
 
@@ -82,12 +92,12 @@ Base de todos: `master` em `dd373ac`. Ninguém faz push; só o dono do site deci
 | D-03 | Média | Sem landmark `<main>` | Front (`index.html`) | enviado |
 | D-04 | Média | 5 links com nome acessível diferente do texto visível | Front (`index.html`, `projects-grid.js`, `experience.js`) | enviado |
 | D-05 | Média | TBT 780 ms: reflow forçado em `projects-grid.js`, `scroll-animations.js`, `back-to-top.js` | Front (F-08) | enviado |
-| D-06 | Média | Imagens do carrossel e avatar sem `srcset` (358 KiB a mais no mobile) | Back (variantes `-640`/`-320`) + Front (`srcset`) | enviado aos dois |
+| D-06 | Média | Imagens do carrossel e avatar sem `srcset` (358 KiB a mais no mobile) | Back (variantes `-640`/`-320`) + Front (`srcset`) | Back integrado; Front pendente |
 | D-07 | Média | Sobre a 1024 com vazio | F-03 | integrado |
 | D-08 | Média | Contato a 1024 × botão voltar ao topo | F-03 | integrado |
 | D-09 | Média | Zero testes e zero verificação em PR | Q-02, Q-03, B-06 | B-06 integrado; Q-02/Q-03 em andamento |
-| D-10 | Baixa | `div.about-stack` com `aria-labelledby`; `&` cru no `<title>` | Front (`section`) + Back (`<head>`) | enviado aos dois |
-| D-11 | Baixa | Travessão em `<title>`, `og:title`, description | Back (`<head>`) | enviado |
+| D-10 | Baixa | `div.about-stack` com `aria-labelledby`; `dl.hero-facts` com `aria-label`; `&` cru no `<title>` | Front (`section`, `dl`) + Back (`<head>`) | Back integrado; Front pendente (bloqueia o `lint:html`) |
+| D-11 | Baixa | Travessão em `<title>`, `og:title`, description | Back (`<head>`) | integrado |
 | D-12 | Baixa | Nerdola em 320/390: maquete cobre o título da capa | Front (F-05, `case-page.css`) | enviado |
 | D-13 | Baixa | Grade 3+2 em 768 nos "cinco momentos" | Front (F-05) | enviado |
 | D-14 | Baixa | 108 `!important`, IDs em seletor, `#dark-mode-toggle` morto | F-01, F-08 | em andamento |
@@ -134,6 +144,7 @@ Preenchido ao fim da integração (feito × precisa do dono do site).
 ## Diário
 
 - 23/12/2026: branch de integração criado; backlog copiado para o repositório; sessões contatadas.
+- 23/12/2026: Back fechou B-01 a B-10 (B-10 na parte que não depende da Front) e os defeitos D-06/D-10/D-11; QA integrou Q-01, Q-02, Q-03 e Q-05. `npm run check` roda na integração e fica vermelho só por itens da Front (D-04, D-10). Worker publicado pela coordenadora.
 - 23/12/2026: F-03 (Front) e B-05 a B-08 (Back) revisadas e integradas; Q-01 recebido (merge aguarda o commit sem screenshots); 15 defeitos da baseline encaminhados.
 - 23/12/2026: dono decidiu adiar o provedor de e-mail: formulário entra oculto (`CONTACT_ENDPOINT` vazio); sessões avisadas.
 - 23/12/2026: B-04 revisada e integrada; contrato do breadcrumb repassado à Front; Lighthouse parcial do Back registrado.
