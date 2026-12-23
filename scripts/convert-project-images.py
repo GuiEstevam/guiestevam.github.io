@@ -9,7 +9,8 @@ Alvo: 1280x800 (16:10) com qualidade 82. Regras por arquivo:
   - padrão: corta ao centro no topo e redimensiona para 1280x800.
 Cada capa sai em duas larguras: <nome>.webp (1280) e <nome>-640.webp (para o
 srcset no celular). A foto do hero ganha guilherme-estevam-320.webp a partir
-da versão de 640 já publicada (mesmo enquadramento).
+da versão de 640 já publicada (mesmo enquadramento). As galerias em
+public/images/<pasta>/ ganham <nome>-640.webp derivado do WebP publicado.
 Capturas novas entram em FILES; depois rode também build-og-images.py se a
 capa for de um estudo de caso.
 
@@ -59,6 +60,9 @@ TARGET_W, TARGET_H = 1280, 800  # 16:10
 SMALL_W = 640  # variante para telas estreitas (srcset)
 HERO_PHOTO = OUT_DIR / "guilherme-estevam.webp"
 HERO_SMALL_W = 320
+# Galerias dos estudos de caso (public/images/<pasta>/*.webp): cada imagem publicada
+# ganha <nome>-640.webp ao lado, derivado dela mesma (a publicada não muda).
+GALLERY_DIRS = ["nerdola", "pontocorte", "pequeno-universo", "frota-segura"]
 TARGET_RATIO = TARGET_W / TARGET_H
 
 
@@ -119,6 +123,18 @@ def build_hero_variant() -> None:
         save_small_variant(hero.convert("RGB"), OUT_DIR / f"{HERO_PHOTO.stem}-{HERO_SMALL_W}.webp", HERO_SMALL_W)
 
 
+def build_gallery_variants() -> None:
+    """Variantes -640 das imagens de galeria, a partir dos WebP já publicados."""
+    for folder in GALLERY_DIRS:
+        for source in sorted((OUT_DIR / folder).glob("*.webp")):
+            if source.stem.endswith(f"-{SMALL_W}"):
+                continue
+            with Image.open(source) as img:
+                if img.width <= SMALL_W:
+                    continue  # já é estreita (ex.: prints de celular): sem upscale
+                save_small_variant(img.convert("RGB"), source.with_name(f"{source.stem}-{SMALL_W}.webp"), SMALL_W)
+
+
 def main() -> None:
     for name in FILES:
         src = SRC_DIR / name
@@ -147,6 +163,7 @@ def main() -> None:
             print(f"{out.name}: {kb:.1f} KB ({w}x{h} -> {final.size[0]}x{final.size[1]})")
             save_small_variant(final, OUT_DIR / f"{src.stem}-{SMALL_W}.webp", SMALL_W)
     build_hero_variant()
+    build_gallery_variants()
 
 
 if __name__ == "__main__":
