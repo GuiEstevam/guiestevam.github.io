@@ -71,7 +71,7 @@ npx wrangler secret put RESEND_API_KEY         # só se o envio for pelo Resend
 Tudo passa por `enviarEmail(payload, env)` em `src/index.js`, que escolhe o provedor pelo ambiente:
 
 1. **Cloudflare Email Sending** (binding `EMAIL`): exige `guiestevam.com.br` no DNS da Cloudflare com o domínio de envio verificado. Para ligar: descomente `send_email` em `wrangler.jsonc`, ajuste `EMAIL_REMETENTE` para um endereço do domínio verificado e publique de novo. Nenhum secret.
-2. **Resend** (`RESEND_API_KEY`): crie a chave em resend.com, grave com `wrangler secret put RESEND_API_KEY`. Sem domínio verificado no Resend, use `EMAIL_REMETENTE = "Portfólio <onboarding@resend.dev>"` (só envia para o e-mail da própria conta Resend); com domínio verificado, qualquer remetente do domínio.
+2. **Resend** (`RESEND_API_KEY`): crie a chave em resend.com, grave com `wrangler secret put RESEND_API_KEY`. Enquanto não houver domínio verificado no Resend, `EMAIL_REMETENTE` **precisa** virar `Portfólio <onboarding@resend.dev>` (o valor atual, `contato@guiestevam.com.br`, é recusado pelo Resend) e o envio só chega ao e-mail da própria conta Resend; com domínio verificado, qualquer remetente do domínio.
 3. **Nenhum**: o Worker responde `503 { ok: false, erro: "envio" }` e registra "Envio ainda não configurado" no log. É o estado inicial: o formulário fica oculto no site (`CONTACT_ENDPOINT` vazio) até o dono escolher o provedor.
 
 Trocar de provedor depois é só mexer em `enviarEmail`.
@@ -111,7 +111,9 @@ node --test worker/contato/test/contato.test.js
 
 ## Publicar
 
-O código é um ES module único, sem bundler: pode ser publicado pela API da Cloudflare (upload do script com os bindings de `wrangler.jsonc`) ou com o Wrangler:
+O deploy de produção é feito **pela API da Cloudflare** (upload de `src/index.js` como módulo ES com os bindings e vars de `wrangler.jsonc`), não pelo Wrangler. O Worker está no ar em `https://contato-portfolio.guiestevam.workers.dev` com LIMITE, as quatro vars e o secret `TURNSTILE_SECRET_KEY`.
+
+`wrangler deploy` também funciona, mas sobrescreve os bindings com o que está em `wrangler.jsonc`: só use com o arquivo igual ao da publicação (mesmas vars, mesmo `ratelimits`, `send_email` no mesmo estado), senão a configuração da conta é trocada.
 
 ```bash
 cd worker/contato
