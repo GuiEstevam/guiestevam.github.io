@@ -135,6 +135,11 @@ a:hover {
 /* ---------- Utilitários ---------- */
 
 /* Só para leitor de tela */
+/* O atributo hidden vence o display dos componentes (ex.: cards filtrados) */
+[hidden]:not([hidden='until-found']) {
+  display: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -197,5 +202,84 @@ a:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   IMPRESSÃO (home e estudos de caso)
+   Fundo claro, sem navegação, sem botões e com o destino dos links.
+   ============================================ */
+@media print {
+  :root,
+  .dark-mode,
+  .light-mode {
+    color-scheme: light;
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #ffffff;
+    --color-bg-tertiary: #f3f4f6;
+    --color-bg-card: #ffffff;
+    --color-text-primary: #111827;
+    --color-text-secondary: #374151;
+    --color-text-tertiary: #4b5563;
+    --color-text-muted: #6b7280;
+    --color-accent-primary: #0e7490;
+    --color-accent-secondary: #0891b2;
+    --color-border-primary: #d1d5db;
+    --color-border-secondary: #9ca3af;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-float: none;
+    --gradient-text: none;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    color: #111827;
+    min-width: 0;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  /* Cada componente esconde o que é seu no próprio arquivo (nav, botões, orbes).
+     Aqui só o que base.css define. */
+  .skip-link {
+    display: none;
+  }
+
+  /* Links mostram para onde vão (só os externos; âncoras e rotas internas não) */
+  a {
+    color: #0e7490;
+    text-decoration: underline;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: #4b5563;
+    word-break: break-all;
+  }
+
+  /* O número do WhatsApp já está impresso em Contato */
+  a[href*='wa.me']::after {
+    content: none;
+  }
+
+  img {
+    max-width: 100%;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    page-break-after: avoid;
+    break-after: avoid;
   }
 }

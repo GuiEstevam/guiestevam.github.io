@@ -344,3 +344,11 @@
     transition: opacity 0.15s ease;
   }
 }
+
+/* ---------- Impressão ---------- */
+@media print {
+  .site-nav,
+  .nav-overlay {
+    display: none;
+  }
+}

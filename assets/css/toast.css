@@ -115,3 +115,10 @@
     font-size: var(--fs-14);
   }
 }
+
+/* ---------- Impressão ---------- */
+@media print {
+  .global-toast-container {
+    display: none;
+  }
+}

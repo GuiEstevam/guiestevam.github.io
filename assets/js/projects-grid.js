@@ -213,6 +213,7 @@ function createProjectThumb(item) {
 
 function createProjectTile(item) {
   const tile = el('li', 'project-tile');
+  tile.dataset.category = item.category;
 
   const body = el('div', 'project-tile-body');
 
@@ -260,7 +261,53 @@ function renderOtherProjects(list) {
   items.forEach((item) => list.append(createProjectTile(item)));
   list.closest('.projects-more')?.toggleAttribute('hidden', items.length === 0);
   setupCarousel(list);
+  setupFilters(list);
   list._updateCarousel?.();
+}
+
+/* ---------- Filtro por categoria ---------- */
+
+/**
+ * Grupos do filtro. Uma categoria do catálogo que não esteja aqui
+ * (ex.: SaaS, Integração) só aparece em "Todos".
+ */
+const FILTER_GROUPS = [
+  { label: 'Todos' },
+  { label: 'E-commerce', categories: ['E-commerce'] },
+  { label: 'Operação', categories: ['Operação'] },
+  { label: 'Institucional', categories: ['Institucional'] },
+  { label: 'Acadêmico', categories: ['TCC', 'Extensão', 'Open source'] },
+];
+
+function setupFilters(list) {
+  const wrap = list.closest('.projects-more')?.querySelector('.projects-filters');
+  const empty = list.closest('.projects-more')?.querySelector('.projects-empty');
+  if (!wrap || wrap.childElementCount) return;
+
+  const tiles = () => list.querySelectorAll('.project-tile');
+
+  const apply = (group) => {
+    let visible = 0;
+    tiles().forEach((tile) => {
+      const show = !group.categories || group.categories.includes(tile.dataset.category);
+      tile.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (empty) empty.hidden = visible > 0;
+    list.scrollTo({ left: 0, behavior: 'auto' });
+    list._updateCarousel?.();
+  };
+
+  FILTER_GROUPS.forEach((group, index) => {
+    const btn = el('button', 'projects-filter', group.label);
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', String(index === 0));
+    btn.addEventListener('click', () => {
+      wrap.querySelectorAll('.projects-filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      apply(group);
+    });
+    wrap.append(btn);
+  });
 }
 
 /* ---------- Carrossel dos outros projetos ---------- */
@@ -275,8 +322,11 @@ function setupCarousel(list) {
   list.dataset.carousel = 'true';
 
   const buttons = nav.querySelectorAll('.projects-carousel-btn');
+  let frame = 0;
 
+  // Leituras de layout só dentro de requestAnimationFrame (uma por quadro)
   const update = () => {
+    frame = 0;
     const max = list.scrollWidth - list.clientWidth;
     nav.hidden = max <= 4;
     buttons.forEach((btn) => {
@@ -292,8 +342,12 @@ function setupCarousel(list) {
     });
   });
 
-  list.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  list.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
   list._updateCarousel = update;
   update();
 }
