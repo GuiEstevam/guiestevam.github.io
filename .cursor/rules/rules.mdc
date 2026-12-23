@@ -67,8 +67,10 @@ window.showToast('E-mail copiado!', 'success', 3000);
 ### 3. Nada inline
 
 - Sem `<style>` no HTML. Sem `<script>` inline, com duas exceções: o JSON-LD
-  (`type="application/ld+json"`) no `<head>` e, se um dia houver alternância de tema, um
-  script mínimo anti-flash comentado.
+  (`type="application/ld+json"`) no `<head>` e o script anti-flash do tema, colado no
+  `<head>` de cada página logo após `<meta name="color-scheme">` e antes do primeiro
+  `<link rel="stylesheet">`, com comentário apontando para a fonte
+  (`assets/js/theme-init.js`). Mudou a fonte, cola de novo em todas as páginas.
 - Evitar `style=""`: preferir classes. Sem `onclick=""`; listeners ficam no JS.
 
 ### 4. Idioma e copy
@@ -96,8 +98,12 @@ dono do site, não placeholder.
   [section-composition.mdc](./section-composition.mdc).
 - Tokens (`var(--...)`) e `clamp()` em vez de números mágicos. Tokens de cor, tipografia e
   espaçamento ficam no arquivo de tokens do design system (ver `docs/design-system.md`).
-- Dark mode pelos tokens: a classe `dark-mode` é aplicada em `<html>` e no `<body>`
-  (`darkmode.js`). Tema fixo escuro hoje; qualquer alternância é decisão do dono do site.
+- Tema pelos tokens: `darkmode.js` aplica `dark-mode` ou `light-mode` em `<html>`, com
+  toggle na navegação, `prefers-color-scheme` como padrão e a escolha salva em
+  `localStorage` na chave `tema`; o script anti-flash inline no `<head>` (fonte em
+  `assets/js/theme-init.js`) aplica a classe antes do CSS. Dark é o padrão quando o
+  sistema não indica nada. Toda cor passa por token e precisa de contraste AA nos dois
+  temas.
 - **Proibido:** `!important` novo; ID em seletor novo (`#hero {}`); `max-width` em novo
   estilo responsivo; estilo "seco" só com filetes e faixa colorida na borda esquerda de
   callouts.
