@@ -2,575 +2,174 @@
 alwaysApply: true
 ---
 
-# Regras Fundamentais do Portfólio
+# Regras do portfólio guiestevam.com.br
 
-## Contexto do Projeto
+## O que o projeto é
 
-**Portfólio de Guilherme Estevam** é um site estático hospedado no **GitHub Pages** para apresentar projetos, habilidades e experiências. Adaptado das regras do GJ Finance Hub para um projeto HTML/CSS/JS estático.
+Site estático de **Guilherme Estevam**, desenvolvedor Full Stack, publicado em
+[guiestevam.com.br](https://guiestevam.com.br/) pelo GitHub Pages.
 
-### Stack Tecnológica
+### Stack real (não há nada além disto)
 
-- **Frontend**: HTML5, CSS3 (SASS), JavaScript (ES6+)
-- **Build Tool**: Vite 5
-- **Assets**: Font Awesome + Ionicons (ícones)
-- **Template Base**: HTML5 UP Editorial
-- **Hospedagem**: GitHub Pages
-- **Integrações**: GitHub API (para projetos dinâmicos)
-- **Localização**: Português do Brasil (pt-BR)
+- **HTML5 + CSS puro + JavaScript ES6 (módulos)**. Sem framework de UI, sem pré-processador.
+- **Vite 5**: dev server (`npm run dev`) e build (`npm run build`). Cada página HTML é uma
+  entrada em `vite.config.js`.
+- **Font Awesome 5 Free local**: só o subset de ícones que o site usa, gerado por
+  `python scripts/build-icons.py` em `assets/fonts/fa-*.woff2` + `assets/css/icons.css`.
+- **Fontes de texto auto-hospedadas** (Plus Jakarta Sans e JetBrains Mono) em
+  `assets/fonts/`, declaradas em `assets/css/fonts.css`. Nada de Google Fonts.
+- **Dados em módulos JS**: `assets/js/data/projects.js`, `experience.js`, `education.js`.
+  Não há chamada a API nenhuma (nem à do GitHub). O que aparece no site é o que está nesses
+  arquivos.
+- **Deploy**: push em `master` dispara `.github/workflows/deploy.yml` (build + Pages).
+- **Scripts Python** em `scripts/` (Pillow e fontTools, ver `requirements.txt`).
+- **Analytics**: Cloudflare Web Analytics (beacon sem cookies), único script externo.
+
+Não existe: backend, SASS, Ionicons, Vue, GitHub API, `main.js`, `github.js`. Se encontrar
+referência a algo disso em código ou documento, é resíduo: remova.
+
+### Páginas
+
+| Página | Arquivo | CSS |
+|---|---|---|
+| Home (seções hero, projetos, sobre, trajetória, contato) | `index.html` | `base, toast, custom, dev-theme, hero, projects, sections, about` |
+| Estudos de caso | `projetos/<slug>/index.html` | `case-page.css` |
+| Página de erro | `404.html` (raiz) | mesmo tema da home |
 
 ---
 
-## REGRAS CRÍTICAS (NUNCA VIOLAR)
+## Regras críticas (nunca violar)
 
-### 1. Sistema de Assets Vite - REGRA CRÍTICA
+### 1. Arquivos novos e o Vite
 
-**CRÍTICO**: Qualquer arquivo CSS ou JS criado em `assets/` DEVE ser adicionado ao `vite.config.js` (se necessário para bundling)
+- Um HTML novo só entra no build se for registrado em `rollupOptions.input` no
+  `vite.config.js`.
+- Um CSS novo precisa de `<link rel="stylesheet">` no HTML que o usa. Um JS novo precisa de
+  `import` em `assets/js/app.js` (ou `<script type="module">` na página).
+- Sempre rodar `npx vite build` depois de criar arquivo. O dono do site pode estar com
+  `npm run dev` na porta 3000: em worktrees, use outra porta (`npx vite --port 31xx`).
 
-- Sem isso, pode funcionar em dev mas causar **erro 500 em produção**
-- **CHECKLIST OBRIGATÓRIO:**
-  1. [ ] Criar o arquivo
-  2. [ ] Verificar se precisa ser adicionado ao `vite.config.js` (para módulos ES6)
-  3. [ ] Importar no arquivo principal (`app.js`) quando necessário
-  4. [ ] Testar com `npm run build` (nunca pular este passo)
+### 2. Notificações: só `window.showToast()`
 
-### 2. Sistema de Toast Global - REGRA CRÍTICA
-
-**O portfólio possui um sistema de toast global unificado que DEVE ser usado para TODAS as notificações.**
-
-#### Arquivos do Sistema
-
-- `assets/js/toast.js` - JavaScript global
-- `assets/css/toast.css` - Estilos CSS globais
-- Container HTML: `<div id="toast-container" class="global-toast-container"></div>`
-
-#### Uso OBRIGATÓRIO
+Sistema global em `assets/js/toast.js` + `assets/css/toast.css`. O container é criado pelo
+JS.
 
 ```javascript
-// ÚNICA FORMA CORRETA
-window.showToast('Mensagem', 'success', 5000);
-window.showToast('Mensagem', 'error', 5000);
-window.showToast('Mensagem', 'warning', 5000);
-window.showToast('Mensagem', 'info', 5000);
+window.showToast('E-mail copiado!', 'success', 3000);
+// tipos: success | error | warning | info
 ```
 
-#### Tipos Disponíveis
+- Proibido `alert()`, `confirm()`, `prompt()`.
+- Proibido criar outro sistema de toast, biblioteca externa ou CSS/JS inline para isso.
+- Sem emoji nas mensagens (o ícone vem do CSS).
+- Não reduzir o `z-index` do container nem trocar `overflow: visible`.
 
-- `success` - Verde, confirmações (Projeto carregado com sucesso!)
-- `error` - Vermelho, erros (Erro ao carregar projetos)
-- `warning` - Amarelo, avisos (Aviso de API rate limit)
-- `info` - Azul, informações (Nenhum projeto adicional encontrado)
+### 3. Nada inline
 
-**Nota**: Os ícones visuais dos toasts são gerenciados automaticamente pelo sistema. Não adicionar emojis nas mensagens de toast.
+- Sem `<style>` no HTML. Sem `<script>` inline, com duas exceções: o JSON-LD
+  (`type="application/ld+json"`) no `<head>` e, se um dia houver alternância de tema, um
+  script mínimo anti-flash comentado.
+- Evitar `style=""`: preferir classes. Sem `onclick=""`; listeners ficam no JS.
 
-#### Regras Críticas do Toast
+### 4. Idioma e copy
 
-- **PROIBIDO** criar novos sistemas de toast
-- **PROIBIDO** implementar CSS/JS inline para toasts
-- **PROIBIDO** usar bibliotecas externas de toast
-- **NUNCA** modificar `toast.css` sem testar empilhamento
-- **SEMPRE** manter `overflow: visible` e `max-height: none`
-- **NUNCA** reduzir `z-index` abaixo de 99999999
+- Tudo em **pt-BR**: nomes de variáveis descritivos, comentários, commits, documentos.
+- Copy visível: frases curtas e diretas. Cada informação em um lugar só. Sem travessão (—)
+  em texto visível; usar vírgula, ponto ou dois-pontos. Sem "CLT/PJ". Não repetir
+  "em produção" fora do hero. Cards com uma frase.
+- Datas `DD/MM/AAAA`; números com `Intl.NumberFormat('pt-BR')`.
 
-### 3. Proibição de CSS/JS Inline e Alerts Nativos
+### 5. Dados reais
 
-**PROIBIDO:**
-
-- Tags `<style>` sem `scoped` ou sem ser em componente Vue
-- Tags `<script>` inline no HTML (exceto quando absolutamente necessário)
-- **PROIBIDO `window.alert()`, `window.confirm()`, `window.prompt()`** - sempre usar modais ou toasts
-- **EVITAR atributos `style=""`** (preferir classes CSS sempre que possível)
-
-**PERMITIDO:**
-
-- Atributos `onclick=""`, `onload=""` quando necessário (pragmatismo, especialmente para passar dados dinâmicos)
-- Atributos `style=""` quando absolutamente necessário (evitar quando possível)
-
-**Alternativas aos Alerts Nativos:**
-
-```javascript
-// Em vez de window.alert() → usar toast
-window.showToast('Projeto carregado!', 'success'); // ✅ CORRETO
-
-// Em vez de window.confirm() → usar modal de confirmação (criar componente se necessário)
-// Em vez de window.prompt() → usar modal com input (criar componente se necessário)
-```
-
-### 4. Público-alvo: Brasil
-
-- **Idioma**: Português do Brasil (pt-BR)
-- **Formato de datas**: DD/MM/YYYY
-- **Localização JavaScript**: Configurada para pt-BR
-- **Formatação numérica**: Usar `Intl.NumberFormat('pt-BR')` para valores
-- **Exemplos PT-BR**: "usuário", "celular", "projeto"
-
-### 5. NÃO executar automaticamente
-
-- **NÃO rodar `npm run build`** (usuário já está com `npm run dev` ativo)
-- **NÃO fazer commits automáticos** (só quando explicitamente solicitado)
+Nunca inventar número, depoimento, cliente ou resultado. Dado que falta vira pergunta ao
+dono do site, não placeholder.
 
 ---
 
-## ARQUITETURA E ORGANIZAÇÃO
+## CSS
 
-### Princípio da Responsabilidade Única
+- Arquivos em `assets/css/`. Classes em kebab-case, descritivas (`.project-tile-status`,
+  não `.red-badge`). BEM para componentes compostos (`.case-button--primary`).
+- **Mobile-first com `min-width`.** Breakpoints: 320 e 390 (base), 768, 1024, 1280, 1440 e
+  **1920** (em Full HD escalar tipografia, padding, ícones e cards, não só o `max-width`).
+  Detalhes em [responsive-layout.mdc](./responsive-layout.mdc) e
+  [section-composition.mdc](./section-composition.mdc).
+- Tokens (`var(--...)`) e `clamp()` em vez de números mágicos. Tokens de cor, tipografia e
+  espaçamento ficam no arquivo de tokens do design system (ver `docs/design-system.md`).
+- Dark mode pelos tokens: a classe `dark-mode` é aplicada em `<html>` e no `<body>`
+  (`darkmode.js`). Tema fixo escuro hoje; qualquer alternância é decisão do dono do site.
+- **Proibido:** `!important` novo; ID em seletor novo (`#hero {}`); `max-width` em novo
+  estilo responsivo; estilo "seco" só com filetes e faixa colorida na borda esquerda de
+  callouts.
+- Imagens: WebP com `width`/`height` e `loading="lazy"` fora da primeira dobra; a foto do
+  hero leva `fetchpriority="high"`.
 
-- **Utils**: funções utilitárias reutilizáveis
-- **Modules**: funcionalidades específicas (github.js, toast.js)
-- **CSS**: apenas estilos, em arquivos `.css`
-- **HTML**: apenas estrutura e semântica
+## JavaScript
 
-### Padrão de Organização
+- Módulos ES6 (`import`/`export`), `const`/`let`, sem `var`. Entry point `assets/js/app.js`.
+- Um arquivo por responsabilidade (`projects-grid.js`, `experience.js`, `mobile-menu.js`...).
+  Utilitários em `assets/js/utils/`. Dados em `assets/js/data/`.
+- Sem globais além de `window.showToast`. Sem `console.log` esquecido.
+- Links externos: `target="_blank" rel="noopener noreferrer"` e texto `(abre em nova aba)`
+  para leitor de tela. Em JS, usar o helper `externalLink()` de `projects-grid.js`.
+- Texto de dado nunca entra por `innerHTML`; usar `textContent` ou criar elementos.
 
-- **CSS**: `assets/css/` - APENAS estilos, em arquivos `.css`
-- **JS**: `assets/js/` - APENAS comportamento, em arquivos `.js`
-- **SASS**: `assets/sass/` - organização modular
-- **NUNCA misturar responsabilidades**
+## Acessibilidade
 
----
+- Skip link, landmarks, `aria-label` em ícones sem texto ou `aria-hidden="true"` em
+  decorativos, foco visível, navegação por teclado (Tab, Enter, Esc), contraste WCAG AA.
+- Validar em 320, 390, 768, 1024, 1280, 1440 e 1920. Sem overflow horizontal.
 
-## PADRÕES JAVASCRIPT
+## Ícones
 
-### Estrutura
+Só Font Awesome 5 Free local: `<i class="icon solid fa-check" aria-hidden="true"></i>`
+(prefixos `solid`, `regular`, `brands`). Depois de usar um ícone novo:
 
-- **Módulos ES6** quando possível (`import`/`export`)
-- **Funções modulares**
-- **Evitar variáveis globais** (exceto utilitários como `window.showToast`)
-- **`const` e `let`** (NUNCA `var`)
-- **PROIBIDO `window.alert()`, `window.confirm()`, `window.prompt()`**
-
-### Organização de Código JS
-
-```javascript
-// Exemplo: assets/js/utils/formatters.js
-export function formatDate(date) {
- return new Intl.DateTimeFormat('pt-BR', {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
- }).format(new Date(date));
-}
+```bash
+python scripts/build-icons.py
 ```
 
----
+O script lê as classes `fa-*` do HTML e do JS e regrava o subset. Sem isso o ícone novo não
+aparece.
 
-## FORMATACAO E LOCALIZACAO
+## Performance
 
-### Valores e Datas
+- Fontes locais com `font-display: swap`; preload só da fonte do título.
+- Nenhum CSS de terceiro bloqueando render. Nenhuma requisição a `fonts.googleapis.com`.
+- Novas imagens passam por `python scripts/convert-project-images.py` (WebP) e, se forem
+  capa de estudo de caso, por `python scripts/build-og-images.py` (OG 1200×630).
 
-**SEMPRE** usar `Intl` para formatação:
+## SEO
 
-```javascript
-// ✅ CORRETO: Formatação de data
-import { formatDate } from '@/utils/formatters';
-
-formatDate(new Date()); // "15/03/2025"
-```
-
-**Nota**: Todas as formatações devem usar `pt-BR` como locale.
-
-**Helper global** em `assets/js/utils/formatters.js`:
-
-- `formatDate(date)` - Formatação de datas
-- `formatDateTime(date)` - Formatação de datas e horas
-- `formatRelativeDate(date)` - Formatação relativa (há 2 dias)
-- `formatNumber(number, decimals)` - Formatação numérica
-- `truncateText(text, maxLength)` - Truncar texto
+Cada página tem `<title>`, `description`, `canonical`, Open Graph com imagem JPG 1200×630
+em `public/images/og/`, Twitter card e JSON-LD (Person na home; `BreadcrumbList` +
+`CreativeWork` nos casos). `public/sitemap.xml` é gerado por `python scripts/build-sitemap.py`
+(datas do git); não editar à mão.
 
 ---
 
-## UX/UI E ACESSIBILIDADE
-
-### Feedback Visual
-
-**SEMPRE** fornecer feedback visual para ações do usuário:
-
-1. **Loading States**: Mostrar indicadores durante requisições
-2. **Success States**: Toast de sucesso após ações
-3. **Error States**: Mensagens de erro claras e acionáveis
-4. **Empty States**: Mensagens quando não há dados
-5. **Disabled States**: Desabilitar botões durante processamento
-
-### Acessibilidade (A11y)
-
-**SEMPRE** implementar:
-
-- **Labels**: Todos os inputs devem ter `<label>` associado
-- **ARIA**: Usar atributos ARIA quando necessário (`aria-label`, `aria-describedby`, `aria-live`)
-- **Keyboard Navigation**: Suportar navegação por teclado (Tab, Enter, Esc)
-- **Focus States**: Indicadores visuais claros de foco
-- **Contraste**: Manter contraste adequado (WCAG AA mínimo)
-- **Screen Readers**: Textos alternativos para ícones e imagens
-
-```html
-<!-- ✅ CORRETO: Input acessível -->
-<label for="description" class="block text-sm font-medium"> Descrição * </label>
-<input
- id="description"
- type="text"
- aria-describedby="description-error"
- :aria-invalid="!!form.errors.description"
-/>
-<div v-if="form.errors.description" id="description-error" class="text-red-600">
- {{ form.errors.description }}
-</div>
-```
-
-### Responsividade
-
-**Breakpoints e escala (Full HD incluso):** ver regra [responsive-layout.mdc](./responsive-layout.mdc).  
-**Composição de seções:** ver [section-composition.mdc](./section-composition.mdc).
-
-**SEMPRE** validar em:
-
-- Mobile: 320px, 390px
-- Tablet: 768px
-- Desktop: 1024px, 1280px
-- Large: 1440px
-- **Full HD: 1920×1080** — tipografia, paddings, ícones e cards devem **crescer**; não só o `max-width`
-
-**Padrão mobile-first:**
-
-```css
-/* base = mobile */
-.bloco { padding: 1rem; font-size: 0.875rem; }
-
-@media screen and (min-width: 1024px) {
-  .bloco { padding: 1.5rem; font-size: 1rem; }
-}
-
-@media screen and (min-width: 1920px) {
-  .bloco { padding: 2rem 2.5rem; font-size: 1.125rem; }
-}
-```
-
-**PROIBIDO** em telas grandes: container largo + UI “miúda”; `min-height: 100vh` com área interna vazia sem escala de conteúdo.
-
-### Dark Mode
-
-**SEMPRE** implementar suporte a dark mode:
-
-- Usar `@media (prefers-color-scheme: dark)`
-- Testar ambos os temas (light e dark)
-- Manter contraste adequado em ambos os temas
-
-### Ícones - Abordagem Híbrida (Font Awesome + Ionicons)
-
-**O projeto usa duas bibliotecas de ícones complementares:**
-
-#### Font Awesome
-
-**Quando usar:**
-
-- Ícones de marcas/redes sociais (GitHub, LinkedIn, etc.)
-- Ícones já existentes no template HTML5 UP
-- Ícones gerais que não precisam de estilo específico
-
-**Como usar:**
-
-```html
-<!-- ✅ CORRETO: Ícones Font Awesome -->
-<i class="fas fa-check-circle"></i>
-<!-- Solid -->
-<i class="far fa-star"></i>
-<!-- Regular -->
-<i class="fab fa-github"></i>
-<!-- Brands (redes sociais) -->
-<span class="icon brands fa-github"></span>
-```
-
-#### Ionicons
-
-**Quando usar:**
-
-- Placeholders e elementos visuais modernos
-- Interface de aplicativo/app-like
-- Ícones que precisam de animação ou interação
-- Elementos novos da interface
-
-**Como usar:**
-
-```html
-<!-- ✅ CORRETO: Ícones Ionicons -->
-<ion-icon name="code-outline"></ion-icon>
-<!-- Outline (preferencial) -->
-<ion-icon name="folder"></ion-icon>
-<!-- Filled -->
-<ion-icon name="cube-sharp"></ion-icon>
-<!-- Sharp -->
-```
-
-#### Diretrizes
-
-- **Font Awesome**: Use para redes sociais, ícones do template existente, e ícones gerais
-- **Ionicons**: Use para placeholders, novos elementos de interface, e elementos modernos
-- **Consistência**: Mantenha consistência visual dentro de cada seção/componente
-- **Acessibilidade**: Sempre adicionar `aria-label` ou `aria-hidden="true"` conforme necessário
-
-#### Exemplos Práticos
-
-```html
-<!-- ✅ CORRETO: Font Awesome para redes sociais -->
-<a
- href="https://github.com"
- class="icon brands fa-github"
- aria-label="GitHub"
-></a>
-
-<!-- ✅ CORRETO: Ionicons para placeholder de projeto -->
-<div class="placeholder">
- <ion-icon name="code-outline" aria-hidden="true"></ion-icon>
- <span>Nome do Projeto</span>
-</div>
-
-<!-- ✅ CORRETO: Font Awesome para toasts (já implementado) -->
-<i class="fas fa-check-circle" aria-hidden="true"></i>
-```
-
----
-
-## INTEGRAÇÃO GITHUB API
-
-### Regras de Uso
-
-- **SEMPRE** tratar erros de requisição
-- **SEMPRE** mostrar estados de loading
-- **SEMPRE** implementar fallback para erros de rede
-- **NUNCA** expor tokens de API no frontend
-- **SEMPRE** filtrar projetos relevantes (excluir forks, privados)
-
-### Exemplo de Implementação
-
-```javascript
-async function fetchRepositories() {
- try {
-  const response = await fetch(GITHUB_API_URL);
-  if (!response.ok) {
-   throw new Error(`Erro: ${response.status}`);
-  }
-  const repos = await response.json();
-  return repos.filter((repo) => !repo.fork && !repo.private);
- } catch (error) {
-  window.showToast('Erro ao carregar projetos', 'error');
-  throw error;
- }
-}
-```
-
----
-
-## VALIDACAO E TRATAMENTO DE ERROS
-
-### Tratamento de Erros
-
-**SEMPRE** tratar erros adequadamente:
-
-```javascript
-// ✅ CORRETO: Tratamento de erros
-try {
- const repos = await fetchRepositories();
- renderRepositories(container, repos);
-} catch (error) {
- console.error('Erro ao carregar repositórios:', error);
- window.showToast('Erro ao carregar projetos do GitHub', 'error');
- showErrorState(container, error);
-}
-```
-
----
-
-## PERFORMANCE
-
-### Lazy Loading
-
-**SEMPRE** usar lazy loading para imagens:
-
-```html
-<!-- ✅ CORRETO: Lazy loading de imagens -->
-<img src="image.jpg" alt="Descrição" loading="lazy" />
-```
-
-### Otimização de Imagens
-
-- Usar formatos modernos (WebP, AVIF)
-- Implementar lazy loading de imagens
-- Usar tamanhos apropriados
-
-### Debounce e Throttle
-
-**SEMPRE** usar debounce para buscas e filtros:
-
-```javascript
-// ✅ CORRETO: Debounce em busca
-function debounce(func, wait) {
- let timeout;
- return function executedFunction(...args) {
-  const later = () => {
-   clearTimeout(timeout);
-   func(...args);
-  };
-  clearTimeout(timeout);
-  timeout = setTimeout(later, wait);
- };
-}
-```
-
----
-
-## SEGURANCA
-
-### Validação
-
-- **SEMPRE sanitizar inputs** (se houver formulários)
-- **Validação client-side** é apenas UX (não segurança)
-
-### Proteção
-
-- **XSS**: sempre escapar HTML (`escapeHtml()`)
-- **Links externos**: sempre usar `target="_blank" rel="noopener noreferrer"`
-- **Dados sensíveis**: **NUNCA** expor tokens ou chaves de API no frontend
-
----
-
-## ESTRUTURA DE ARQUIVOS
-
-### Organização de Assets
-
-```
-assets/
-├── css/
-│   ├── main.css          # CSS compilado do SASS
-│   ├── toast.css         # Sistema de toast
-│   └── custom.css        # Customizações adicionais
-├── js/
-│   ├── app.js            # JS principal (entry point)
-│   ├── main.js           # UI/interações do template
-│   ├── github.js         # Integração GitHub API
-│   ├── toast.js          # Sistema de toast
-│   └── utils/            # Utilitários
-│       └── formatters.js
-└── sass/                 # Fonte SASS (manter estrutura)
-```
-
-### Nomenclatura de Arquivos
-
-- **Descritiva**: `github-api-integration.js` (não `api.js`)
-- **Kebab-case**: `project-list-renderer.js`
-- **Por feature/página**: um arquivo por funcionalidade principal
-
----
-
-## PADROES DE CSS
-
-### Nomenclatura de Classes
-
-- **Kebab-case**: `.project-card`, `.technology-item`
-- **Prefixos por contexto**: `.portfolio-`, `.project-`, `.technology-`
-- **BEM para componentes complexos**: `.card__header--highlighted`
-- **Descritivas**: `.project-status-badge` (não `.red-badge`)
-
-### Variáveis CSS
-
-- **Definir em**: `assets/css/custom.css` ou arquivo de variáveis
-- **Usar**: `var(--primary-color)`, `var(--bg-card)`
-- **Sempre implementar Dark Mode**: `@media (prefers-color-scheme: dark) { ... }`
-
-### Evitar
-
-- ❌ IDs para estilização (usar classes)
-- ❌ `!important` (resolver especificidade corretamente)
-- ❌ Magic numbers (usar variáveis CSS)
-
----
-
-## EVITAR DUPLICATAS
-
-### Antes de Criar Código Novo
-
-1. **Procurar se já existe funcionalidade similar**
-2. **Verificar se há código duplicado**
-3. **Reutilizar código existente** (Utils, Helpers)
-4. **Refatorar em vez de duplicar**
-
-### Usar
-
-- **Utils**: para funções utilitárias simples (formatters, validators)
-- **Modules**: para funcionalidades específicas (github.js, toast.js)
-
----
-
-## GIT E COMMITS
-
-### Commits
-
-- **NUNCA `git add .`** (sempre verificar arquivos específicos)
-- **Conventional Commits**:
-  - `feat: Adiciona integração com GitHub API`
-  - `fix: Corrige erro ao carregar projetos`
-  - `refactor: Modulariza JavaScript de projetos`
-  - `style: Remove CSS inline`
-  - `docs: Atualiza README`
-
-### Antes de Commitar
-
-1. [ ] Verificar arquivos alterados (`git status`)
-2. [ ] Adicionar apenas arquivos relevantes
-3. [ ] Testar `npm run build` (não executar, apenas mencionar)
-4. [ ] Verificar linter errors
-5. [ ] Escrever mensagem descritiva
-
----
-
-## CHECKLIST DE QUALIDADE
-
-- [ ] Código segue padrões ES6+
-- [ ] **CSS está em arquivo externo** (ZERO inline, exceto quando absolutamente necessário)
-- [ ] **JavaScript está em arquivo externo** (ZERO inline)
-- [ ] **Novos arquivos CSS/JS adicionados ao `vite.config.js`** (se necessário)
-- [ ] **`npm run build` executa SEM ERROS** (verificar, não executar)
-- [ ] Sem `console.log()` esquecidos em produção
-- [ ] Variáveis e funções com nomes descritivos em PT-BR
-- [ ] Comentários onde necessário (lógica complexa)
-- [ ] Dark mode implementado (se aplicável)
-- [ ] Responsivo: 320 / 390 / 768 / 1024 / 1280 / 1440 / **1920**
-- [ ] Em Full HD, tipografia e espaçamento escalados (não só `max-width`)
-- [ ] Tratamento de erros adequado
-- [ ] Sem duplicatas de código
-- [ ] Acessibilidade (labels, ARIA, keyboard navigation)
-- [ ] Loading states implementados
-- [ ] Formatação de valores usando Intl.NumberFormat
-- [ ] Toast usado em vez de alerts nativos
-- [ ] Links externos com `rel="noopener noreferrer"`
-
----
-
-## RESUMO: O Que NUNCA Fazer
-
-1. ❌ Tags `<style>` inline e tags `<script>` inline no HTML (ZERO tolerância)
-2. ❌ Criar CSS/JS sem verificar necessidade de adicionar ao `vite.config.js`
-3. ❌ `window.alert()`, `window.confirm()`, `window.prompt()` (usar toasts/modais)
-4. ❌ Criar novos sistemas de toast (usar apenas `window.showToast()`)
-5. ❌ Usar `git add .` (sempre específico)
-6. ❌ Executar `npm run build` automaticamente
-7. ❌ Código duplicado (verificar se já existe)
-8. ❌ Português de Portugal (usar PT-BR)
-9. ❌ Commits sem testar build
-10. ❌ Misturar responsabilidades (CSS em arquivos .css, JS em arquivos .js)
-11. ❌ IDs para estilização (usar classes)
-12. ❌ Expor tokens de API no frontend
-13. ❌ Componentes sem estados de loading
-14. ❌ Links externos sem `rel="noopener noreferrer"`
-15. ❌ Full HD com container largo e UI miúda / `100vh` cheio de vazio sem escala de conteúdo
-
-## O Que é PERMITIDO (com bom senso)
-
-1. ✅ Atributos `onclick=""`, `onload=""` quando necessário
-2. ✅ Atributos `style=""` quando absolutamente necessário (evitar quando possível)
-3. ✅ `window.showToast()` para notificações (sistema global)
-4. ✅ Módulos ES6 com `import`/`export`
-5. ✅ JavaScript Vanilla moderno (ES6+)
-
----
-
-**Estas regras são OBRIGATÓRIAS para manter a qualidade, consistência e funcionamento correto do projeto em produção.**
-
-**Última atualização**: 2025
+## Git
+
+- **Conventional Commits em pt-BR**: `feat:`, `fix:`, `refactor:`, `style:`, `docs:`,
+  `test:`, `chore:`. Ex.: `feat: adiciona filtro por categoria nos outros projetos`.
+- `git add` por arquivo. **Nunca `git add .`**.
+- Antes de comitar: `git status`, `npx vite build` sem erro, nada de `console.log`.
+- Push em `master` publica o site. Trabalho em andamento fica em branch.
+
+## Checklist antes de entregar
+
+- [ ] Build passa (`npx vite build`); arquivo novo registrado no Vite / linkado / importado
+- [ ] CSS e JS em arquivos externos, sem inline
+- [ ] Sem `!important` novo, sem ID em seletor novo, sem número mágico
+- [ ] Responsivo em 320 / 390 / 768 / 1024 / 1280 / 1440 / 1920, sem overflow-x
+- [ ] Acessível: labels, ARIA, teclado, foco, contraste
+- [ ] Links externos com `rel="noopener noreferrer"` e aviso de nova aba
+- [ ] Toast em vez de alert; sem `console.log`
+- [ ] Copy em pt-BR, curta, sem travessão, sem dado inventado
+- [ ] Ícone novo: `build-icons.py` rodado
+- [ ] Commit pequeno, Conventional Commits em pt-BR, `git add` por arquivo
+
+Documentos de apoio: `CLAUDE.md` (como rodar e estrutura), `docs/design-system.md` (tokens e
+componentes), `README.md` (scripts e deploy).
+
+**Última atualização**: 23/12/2026
