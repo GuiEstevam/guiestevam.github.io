@@ -69,6 +69,35 @@ Próxima rodada (baixa prioridade, aprovadas pelo dono antes):
 Da QA, se voltar: comparativos lado a lado dos screenshots (pasta de notas
 compartilhada, `qa/screenshots/`).
 
+## Como retomar
+
+No checkout do dono, com o branch de integração mesclado:
+
+```powershell
+claude --agent orquestrador
+```
+
+Os subagentes `orquestrador`, `front`, `back` e `qa` ficam em `.claude/agents/` no
+checkout do dono, fora deste branch. O `CLAUDE.md` traz as regras de economia de
+contexto (uma sessão por sprint, `docs/handoff.md` ao validar, `/clear`).
+
+## Infraestrutura já criada (conta Cloudflare do dono)
+
+Registrado a partir do relato da sessão de coordenação em 23/12/2026.
+
+- **Worker `contato-portfolio`** em `https://contato-portfolio.guiestevam.workers.dev`,
+  publicado pela API a partir de `worker/contato/src/index.js` (commit `0575fb8`).
+  Binding de rate limit 5 por minuto por IP; vars `AMBIENTE`, `EMAIL_DESTINO`,
+  `EMAIL_REMETENTE`, `ORIGENS_EXTRA`; secret `TURNSTILE_SECRET_KEY`. Responde 503 em
+  envio real até haver provedor de e-mail.
+- **Turnstile**: site key `0x4AAAAAAG9nvg2IKWzyUgEB`, domínios `guiestevam.com.br`,
+  `www` e `localhost`. Já preenchida em `assets/js/config.js`.
+- **Para ligar o e-mail** (P-2 / M-1), uma das duas:
+  1. Resend: o dono cola `RESEND_API_KEY` como secret no painel do Worker e troca
+     `EMAIL_REMETENTE` para `Portfólio <onboarding@resend.dev>`.
+  2. Migrar o DNS para a Cloudflare e ativar `send_email` no `wrangler.jsonc`.
+  Depois, preencher `CONTACT_ENDPOINT` em `assets/js/config.js` com a URL do Worker.
+
 ## Como verificar
 
 ```powershell
