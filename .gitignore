@@ -24,3 +24,12 @@ pnpm-debug.log*
 .env.local
 .env.*.local
 
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Screenshots da QA (ficam na pasta compartilhada das sessões, fora do git)
+docs/producao-2026-12/qa/screenshots/
