@@ -49,6 +49,13 @@
   <main id="conteudo">
    <section class="cp-hero cp-wrap" aria-labelledby="cp-title">
     <div class="cp-hero-text">
+     <nav class="cp-crumbs" aria-label="Caminho da página">
+      <ol>
+       <li><a href="/">Início</a></li>
+       <li><span class="cp-crumbs-sep" aria-hidden="true">›</span><a href="/#projetos">Projetos</a></li>
+       <li><span class="cp-crumbs-sep" aria-hidden="true">›</span><a href="/projetos/frota-segura/" aria-current="page">Frota Segura</a></li>
+      </ol>
+     </nav>
      <p class="cp-eyebrow">Estudo de caso <span aria-hidden="true">·</span> Operação</p>
      <h1 id="cp-title" class="cp-title">Frota Segura</h1>
      <p class="cp-lead">
@@ -87,6 +94,7 @@
       width="1280"
       height="611"
       decoding="async"
+      fetchpriority="high"
      />
      <img
       class="cp-shot-phone"
@@ -335,6 +343,26 @@
      </div>
     </div>
    </section>
+
+   <!-- Outros estudos de caso -->
+   <nav class="cp-wrap cp-neighbors" aria-label="Outros estudos de caso">
+    <a class="cp-neighbor cp-neighbor--prev" href="/projetos/pontocorte/">
+     <img src="/images/pontocorte-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async" />
+     <span class="cp-neighbor-body">
+      <span class="cp-neighbor-kind">Anterior</span>
+      <span class="cp-neighbor-name">PontoCorte</span>
+      <span class="cp-neighbor-text">Agenda, caixa e lembretes no mesmo app, para a barbearia largar a planilha.</span>
+     </span>
+    </a>
+    <a class="cp-neighbor cp-neighbor--next" href="/projetos/pequeno-universo/">
+     <img src="/images/pequeno-universo-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async" />
+     <span class="cp-neighbor-body">
+      <span class="cp-neighbor-kind">Próximo</span>
+      <span class="cp-neighbor-name">Pequeno Universo</span>
+      <span class="cp-neighbor-text">Roupa de criança, da vitrine ao PIX, sem sair da loja.</span>
+     </span>
+    </a>
+   </nav>
   </main>
 
   <footer class="cp-footer">
