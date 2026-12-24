@@ -227,10 +227,13 @@
     font-size: var(--fs-body-fluid-sm);
   }
 
+  /* O painel ocupa a altura toda da coluna da esquerda, alinhado pelo topo
+     e pela base; os grupos se distribuem para não sobrar vazio dentro dele */
   .about-stack {
     grid-column: 8 / -1;
     grid-row: 1 / 3;
-    align-self: center;
+    align-self: stretch;
+    align-content: space-between;
   }
 }
 
